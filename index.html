@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сверка МТРиО ↔ Спецификация</title>
+  <!-- Иконка приложения (Favicon): справочник МТРиО + Спецификация + лупа сканирования -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23162B4D'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='url(%23bg)'/%3E%3Cg transform='rotate(-6 23 28)'%3E%3Crect x='11' y='11' width='24' height='32' rx='3.5' fill='%23F8FAFC'/%3E%3Cpath d='M11 14.5A3.5 3.5 0 0 1 14.5 11h17A3.5 3.5 0 0 1 35 14.5V18H11v-3.5z' fill='%2316A34A'/%3E%3Crect x='14' y='22' width='18' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3Crect x='14' y='27' width='18' height='2.2' rx='1' fill='%2386EFAC'/%3E%3Crect x='14' y='32' width='14' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3C/g%3E%3Cg transform='rotate(5 41 35)'%3E%3Crect x='28' y='18' width='25' height='33' rx='3.5' fill='%23FFFFFF'/%3E%3Cpath d='M28 21.5A3.5 3.5 0 0 1 31.5 18h18A3.5 3.5 0 0 1 53 21.5V25H28v-3.5z' fill='%232563EB'/%3E%3Crect x='31' y='29' width='19' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3Crect x='31' y='34' width='19' height='2.2' rx='1' fill='%23FDA4AF'/%3E%3Crect x='31' y='39' width='15' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='10.5' fill='%2338BDF8' fill-opacity='0.22' stroke='%23E2E8F0' stroke-width='2.6'/%3E%3Cline x1='39.5' y1='39.5' x2='45.5' y2='45.5' stroke='%23E2E8F0' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='28' r='7.5' fill='%2316A34A' stroke='%23162B4D' stroke-width='1.8'/%3E%3Cpolyline points='10.8,28.2 13,30.4 17.4,25.8' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='48' r='8' fill='%23F43F5E' stroke='%23162B4D' stroke-width='1.8'/%3E%3Cline x1='46.6' y1='46.2' x2='53.4' y2='46.2' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='46.6' y1='49.8' x2='53.4' y2='49.8' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='52' y1='44' x2='48' y2='52' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- SheetJS с поддержкой стилей при экспорте в Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1b365d;
+      --primary-hover: #254b80;
+      --primary-soft: rgba(27, 54, 93, 0.08);
+
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --danger-border: #fecaca;
+
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+
+      --info-bg: #eff6ff;
+      --info-text: #1e40af;
+      --info-border: #bfdbfe;
+
+      --purple-bg: #f5f3ff;
+      --purple-text: #5b21b6;
+      --purple-border: #ddd6fe;
+
+      --ok-bg: #f0fdf4;
+      --ok-text: #166534;
+      --ok-border: #bbf7d0;
+
+      --neutral-bg: #f1f5f9;
+      --neutral-text: #475569;
+      --neutral-border: #cbd5e1;
+
+      /* Розовая подсветка строк с явным несовпадением */
+      --row-pink-bg: #ffe4e6;
+      --row-pink-hover: #fecdd3;
+      --row-pink-border: #fda4af;
+
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #090e1a;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+
+      --danger-bg: rgba(153, 27, 27, 0.32);
+      --danger-text: #fca5a5;
+      --danger-border: rgba(248, 113, 113, 0.4);
+
+      --warn-bg: rgba(146, 64, 14, 0.30);
+      --warn-text: #fcd34d;
+      --warn-border: rgba(251, 191, 36, 0.38);
+
+      --info-bg: rgba(30, 64, 175, 0.30);
+      --info-text: #93c5fd;
+      --info-border: rgba(96, 165, 250, 0.35);
+
+      --purple-bg: rgba(91, 33, 182, 0.30);
+      --purple-text: #c4b5fd;
+      --purple-border: rgba(167, 139, 250, 0.35);
+
+      --ok-bg: rgba(22, 101, 52, 0.28);
+      --ok-text: #86efac;
+      --ok-border: rgba(74, 222, 128, 0.35);
+
+      --neutral-bg: rgba(51, 65, 85, 0.45);
+      --neutral-text: #cbd5e1;
+      --neutral-border: rgba(148, 163, 184, 0.3);
+
+      --row-pink-bg: rgba(225, 29, 72, 0.22);
+      --row-pink-hover: rgba(225, 29, 72, 0.32);
+      --row-pink-border: rgba(251, 113, 133, 0.35);
+
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1620px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Шапка */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, #1b365d, #3b82f6);
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.25);
+    }
+
+    .header-title h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .header-title p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button.btn-accent {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    button.btn-accent:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Сетка карточек загрузки */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1020px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .badge.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .badge.err {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .file-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .file-meta strong {
+      color: var(--text);
+    }
+
+    .dropzone {
+      position: relative;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 12px;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dropzone p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dropzone strong {
+      color: var(--primary);
+    }
+
+    .settings-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .settings-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      background: var(--surface-2);
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Панель слов-исключений */
+    .exceptions-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .exceptions-bar label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .exceptions-bar input {
+      flex: 1;
+      min-width: 240px;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      background: var(--surface-2);
+      outline: none;
+    }
+
+    .exceptions-bar input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .exceptions-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Превью файлов */
+    .preview-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .preview-title {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preview-legend {
+      display: flex;
+      gap: 9px;
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .preview-scroll {
+      overflow-x: auto;
+      max-height: 215px;
+    }
+
+    .preview-empty {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .preview-error {
+      padding: 13px 15px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-left: 4px solid #dc2626;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    table.preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    table.preview-table th,
+    table.preview-table td {
+      border: 1px solid var(--border);
+      padding: 4px 7px;
+      text-align: left;
+      max-width: 170px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    table.preview-table thead th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    table.preview-table tr.is-header-row td {
+      background: var(--neutral-bg);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    table.preview-table td.col-code,
+    table.preview-table th.col-code {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    table.preview-table td.col-name,
+    table.preview-table th.col-name {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    table.preview-table td.col-unit,
+    table.preview-table th.col-unit {
+      background: var(--purple-bg);
+      color: var(--purple-text);
+    }
+
+    table.preview-table tr.is-header-row td.col-code,
+    table.preview-table tr.is-header-row td.col-name,
+    table.preview-table tr.is-header-row td.col-unit {
+      opacity: 0.65;
+    }
+
+    /* 6 KPI-карточек */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 1120px) {
+      .kpi-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .kpi:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .kpi .label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi .val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .kpi .sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Панель фильтров */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      min-width: 260px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Таблица результатов */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-height: 68vh;
+    }
+
+    table.results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.results-table th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    table.results-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.results-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.results-table tbody tr:hover td {
+      background: var(--primary-soft);
+    }
+
+    /* Розовая подсветка всей строки при явном несовпадении */
+    table.results-table tbody tr.row-mismatch td {
+      background-color: var(--row-pink-bg);
+      border-bottom-color: var(--row-pink-border);
+    }
+
+    table.results-table tbody tr.row-mismatch:hover td {
+      background-color: var(--row-pink-hover);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .norm-code-hint {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .name-cell {
+      min-width: 210px;
+      max-width: 310px;
+      word-break: break-word;
+    }
+
+    .unit-cell {
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .unit-diff-mark {
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    .diff-cell {
+      min-width: 220px;
+      max-width: 320px;
+      word-break: break-word;
+    }
+
+    .diff-group {
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .diff-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .diff-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .diff-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 1px 3px 1px 0;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      border: 1px solid transparent;
+    }
+
+    .diff-chip-spec {
+      background: var(--surface);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .diff-chip-ref {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-color: var(--info-border);
+    }
+
+    .diff-chip-unit {
+      background: var(--purple-bg);
+      color: var(--purple-text);
+      border-color: var(--purple-border);
+    }
+
+    .has-tooltip {
+      cursor: help;
+      border-bottom: 1px dashed var(--muted);
+      display: inline;
+    }
+
+    .ref-item {
+      padding: 3px 0;
+    }
+
+    .ref-item + .ref-item {
+      border-top: 1px dashed var(--border);
+      margin-top: 4px;
+      padding-top: 5px;
+    }
+
+    .ref-row-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0 5px;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+
+    /* Статус-теги */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .st-match { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .st-diff { background: var(--surface); color: var(--danger-text); border-color: var(--danger-border); }
+    .st-missing { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .st-empty { background: var(--neutral-bg); color: var(--neutral-text); border-color: var(--neutral-border); }
+
+    .pct-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .pct-tag.high {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    /* Пагинация */
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 0 12px;
+    }
+
+    /* Плавающий тултип */
+    #normTooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 440px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      word-break: break-word;
+    }
+
+    #normTooltip .tt-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+
+    #normTooltip .tt-body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #e2e8f0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Шапка -->
+    <header>
+      <div class="header-title">
+        <div class="title-row">
+          <!-- Иконка приложения: МТРиО (зелёный лист) ↔ Спецификация (синий лист) + лупа сканирования -->
+          <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="appIconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#162B4D" />
+                <stop offset="100%" stop-color="#2563EB" />
+              </linearGradient>
+            </defs>
+            <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#appIconBg)" />
+            <!-- Лист справочника МТРиО -->
+            <g transform="rotate(-6 23 28)">
+              <rect x="11" y="11" width="24" height="32" rx="3.5" fill="#F8FAFC" />
+              <path d="M11 14.5A3.5 3.5 0 0 1 14.5 11h17A3.5 3.5 0 0 1 35 14.5V18H11v-3.5z" fill="#16A34A" />
+              <rect x="14" y="22" width="18" height="2.2" rx="1" fill="#CBD5E1" />
+              <rect x="14" y="27" width="18" height="2.2" rx="1" fill="#86EFAC" />
+              <rect x="14" y="32" width="14" height="2.2" rx="1" fill="#CBD5E1" />
+            </g>
+            <!-- Лист Спецификации -->
+            <g transform="rotate(5 41 35)">
+              <rect x="28" y="18" width="25" height="33" rx="3.5" fill="#FFFFFF" />
+              <path d="M28 21.5A3.5 3.5 0 0 1 31.5 18h18A3.5 3.5 0 0 1 53 21.5V25H28v-3.5z" fill="#2563EB" />
+              <rect x="31" y="29" width="19" height="2.2" rx="1" fill="#CBD5E1" />
+              <rect x="31" y="34" width="19" height="2.2" rx="1" fill="#FDA4AF" />
+              <rect x="31" y="39" width="15" height="2.2" rx="1" fill="#CBD5E1" />
+            </g>
+            <!-- Центральная лупа -->
+            <circle cx="32" cy="32" r="10.5" fill="#38BDF8" fill-opacity="0.22" stroke="#E2E8F0" stroke-width="2.6" />
+            <line x1="39.5" y1="39.5" x2="45.5" y2="45.5" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" />
+            <!-- Бейдж совпадения (✓) -->
+            <circle cx="14" cy="28" r="7.5" fill="#16A34A" stroke="#162B4D" stroke-width="1.8" />
+            <polyline points="10.8,28.2 13,30.4 17.4,25.8" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Бейдж расхождения (≠) -->
+            <circle cx="50" cy="48" r="8" fill="#F43F5E" stroke="#162B4D" stroke-width="1.8" />
+            <line x1="46.6" y1="46.2" x2="53.4" y2="46.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="46.6" y1="49.8" x2="53.4" y2="49.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="52" y1="44" x2="48" y2="52" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <h1>Сравнение спецификации со справочником МТРиО</h1>
+        </div>
+        <p>Локальная сверка кодов, наименований и единиц измерения с интеллектуальной нормализацией текста</p>
+      </div>
+
+      <div class="header-controls">
+        <button id="btnCompare" class="btn-primary" disabled>Сравнить таблицы</button>
+        <button id="btnExport" class="btn-accent" disabled>Отчёт в Excel (.xlsx)</button>
+        <button id="themeBtn" title="Переключить тему">Тёмная тема</button>
+      </div>
+    </header>
+
+    <!-- Блоки загрузки файлов -->
+    <div class="grid-2">
+      <!-- 1. Справочник МТРиО -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">1. Справочник МТРиО</span>
+          <span id="refBadge" class="badge warn">Не загружен</span>
+        </div>
+        <div id="refMeta" class="file-meta">Загрузите файл справочника (.xlsx, .xls, .csv)</div>
+
+        <div class="dropzone" id="refDropzone">
+          <input type="file" id="refFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" />
+          <p>Перетащите файл справочника <strong>.xlsx</strong> сюда или <strong>нажмите для выбора</strong></p>
+        </div>
+
+        <div class="settings-row">
+          <div class="field">
+            <label for="refCodeCol">Код</label>
+            <input type="text" id="refCodeCol" value="A" placeholder="A" />
+          </div>
+          <div class="field">
+            <label for="refNameCol">Наименование</label>
+            <input type="text" id="refNameCol" value="B" placeholder="B" />
+          </div>
+          <div class="field">
+            <label for="refUnitCol">Ед. изм.</label>
+            <input type="text" id="refUnitCol" value="C" placeholder="C" />
+          </div>
+          <div class="field">
+            <label for="refHeaderRows">Строк шапки</label>
+            <input type="number" id="refHeaderRows" value="2" min="0" max="100" />
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <div class="preview-title">
+            <span>Превью (первые 8 строк)</span>
+            <div class="preview-legend">
+              <span><i class="legend-dot" style="background:var(--info-bg);border:1px solid var(--info-border);"></i>Код</span>
+              <span><i class="legend-dot" style="background:var(--ok-bg);border:1px solid var(--ok-border);"></i>Наим.</span>
+              <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.изм.</span>
+              <span><i class="legend-dot" style="background:var(--neutral-bg);border:1px solid var(--neutral-border);"></i>Шапка</span>
+            </div>
+          </div>
+          <div id="refPreview" class="preview-scroll">
+            <div class="preview-empty">Загрузите файл для предпросмотра структуры</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Спецификация -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">2. Спецификация</span>
+          <span id="specBadge" class="badge">Ожидание файла</span>
+        </div>
+        <div id="specMeta" class="file-meta">Загрузите файл спецификации (.xlsx, .xls, .csv)</div>
+
+        <div class="dropzone" id="specDropzone">
+          <input type="file" id="specFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" />
+          <p>Перетащите файл спецификации <strong>.xlsx</strong> сюда или <strong>нажмите для выбора</strong></p>
+        </div>
+
+        <div class="settings-row">
+          <div class="field">
+            <label for="specCodeCol">Код</label>
+            <input type="text" id="specCodeCol" value="D" placeholder="D" />
+          </div>
+          <div class="field">
+            <label for="specNameCols">Наименование</label>
+            <input type="text" id="specNameCols" value="B, C" placeholder="B, C" />
+          </div>
+          <div class="field">
+            <label for="specUnitCol">Ед. изм.</label>
+            <input type="text" id="specUnitCol" value="F" placeholder="F" />
+          </div>
+          <div class="field">
+            <label for="specHeaderRows">Строк шапки</label>
+            <input type="number" id="specHeaderRows" value="1" min="0" max="100" />
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <div class="preview-title">
+            <span>Превью (первые 8 строк)</span>
+            <div class="preview-legend">
+              <span><i class="legend-dot" style="background:var(--info-bg);border:1px solid var(--info-border);"></i>Код</span>
+              <span><i class="legend-dot" style="background:var(--ok-bg);border:1px solid var(--ok-border);"></i>Наим.</span>
+              <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.изм.</span>
+              <span><i class="legend-dot" style="background:var(--neutral-bg);border:1px solid var(--neutral-border);"></i>Шапка</span>
+            </div>
+          </div>
+          <div id="specPreview" class="preview-scroll">
+            <div class="preview-empty">Загрузите файл для предпросмотра структуры</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Настройка слов-исключений -->
+    <div class="exceptions-bar">
+      <label for="stopWordsInput">Слова-исключения при сравнении:</label>
+      <input type="text" id="stopWordsInput" value="электропайп" placeholder="Введите слова через запятую..." />
+      <span class="exceptions-hint">Эти слова игнорируются в наименованиях обеих таблиц и не вызывают расхождений</span>
+    </div>
+
+    <!-- KPI сводка (6 карточек) -->
+    <div class="card hidden" id="summaryCard">
+      <div class="kpi-row">
+        <div class="kpi" data-filter="all">
+          <div class="label">Всего в спецификации</div>
+          <div class="val" id="statTotal">0</div>
+          <div class="sub">строк без шапки</div>
+        </div>
+        <div class="kpi" data-filter="match">
+          <div class="label">✓ Совпадает</div>
+          <div class="val" id="statMatch" style="color:var(--ok-text);">0</div>
+          <div class="sub" id="statMatchPct">0%</div>
+        </div>
+        <div class="kpi" data-filter="diff">
+          <div class="label">≠ Расхождение</div>
+          <div class="val" id="statDiff" style="color:var(--danger-text);">0</div>
+          <div class="sub" id="statDiffPct">0%</div>
+        </div>
+        <div class="kpi" data-filter="missing">
+          <div class="label">✗ Нет в справочнике</div>
+          <div class="val" id="statMissing" style="color:var(--danger-text);">0</div>
+          <div class="sub" id="statMissingPct">0%</div>
+        </div>
+        <div class="kpi" data-filter="empty">
+          <div class="label">— Пустой код</div>
+          <div class="val" id="statEmpty" style="color:var(--neutral-text);">0</div>
+          <div class="sub" id="statEmptyPct">0%</div>
+        </div>
+        <div class="kpi" data-filter="onlyref">
+          <div class="label">Только в справочнике</div>
+          <div class="val" id="statOnlyRef" style="color:var(--purple-text);">0</div>
+          <div class="sub">не использованы</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Таблица результатов -->
+    <div class="card hidden" id="resultsCard">
+      <div class="toolbar">
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="all">Все (0)</button>
+          <button class="pill" data-filter="match">✓ Совпадает (0)</button>
+          <button class="pill" data-filter="diff">≠ Расхождение (0)</button>
+          <button class="pill" data-filter="missing">✗ Нет в справочнике (0)</button>
+          <button class="pill" data-filter="empty">— Пустой код (0)</button>
+          <button class="pill" data-filter="onlyref">Только в справочнике (0)</button>
+        </div>
+
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по коду, названию, причине..." />
+      </div>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead id="resultsThead"></thead>
+          <tbody id="resultsTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <div id="paginationInfo">Показано 0 из 0</div>
+        <div class="pagination-controls">
+          <button id="btnPrevPage">← Назад</button>
+          <span id="pageIndicator">Стр. 1 / 1</span>
+          <button id="btnNextPage">Вперёд →</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Сверка таблиц Excel: Справочник МТРиО ↔ Спецификация &bull; Все вычисления выполняются локально в браузере
+    </footer>
+  </div>
+
+  <!-- Плавающий тултип нормализации -->
+  <div id="normTooltip" role="tooltip">
+    <div class="tt-title">После нормализации (сортировка слов):</div>
+    <div class="tt-body" id="normTooltipBody"></div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Предотвращаем случайное открытие перетаскиваемого файла браузером
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => e.preventDefault());
+
+      // =========================================================================
+      // ПЕРЕКЛЮЧЕНИЕ ТЕМЫ (СВЕТЛАЯ / ТЁМНАЯ)
+      // =========================================================================
+      const STORAGE_KEY_THEME = 'mtrio_compare_theme_v2';
+      const themeBtn = document.getElementById('themeBtn');
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      themeBtn.textContent = savedTheme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+
+      themeBtn.addEventListener('click', () => {
+        const curr = document.documentElement.getAttribute('data-theme');
+        const next = curr === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(STORAGE_KEY_THEME, next);
+        themeBtn.textContent = next === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+      });
+
+      // =========================================================================
+      // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+      // =========================================================================
+      const state = {
+        ref: { fileName: null, sheetName: null, rows: null, error: null },
+        spec: { fileName: null, sheetName: null, rows: null, error: null },
+        comparison: [],
+        onlyInRef: [],
+        stats: { total: 0, match: 0, diff: 0, missing: 0, empty: 0, onlyref: 0 },
+        activeFilter: 'all',
+        searchQuery: '',
+        page: 1,
+        pageSize: 100
+      };
+
+      const els = {
+        refDropzone: document.getElementById('refDropzone'),
+        refFileInput: document.getElementById('refFileInput'),
+        refCodeCol: document.getElementById('refCodeCol'),
+        refNameCol: document.getElementById('refNameCol'),
+        refUnitCol: document.getElementById('refUnitCol'),
+        refHeaderRows: document.getElementById('refHeaderRows'),
+        refBadge: document.getElementById('refBadge'),
+        refMeta: document.getElementById('refMeta'),
+        refPreview: document.getElementById('refPreview'),
+
+        specDropzone: document.getElementById('specDropzone'),
+        specFileInput: document.getElementById('specFileInput'),
+        specCodeCol: document.getElementById('specCodeCol'),
+        specNameCols: document.getElementById('specNameCols'),
+        specUnitCol: document.getElementById('specUnitCol'),
+        specHeaderRows: document.getElementById('specHeaderRows'),
+        specBadge: document.getElementById('specBadge'),
+        specMeta: document.getElementById('specMeta'),
+        specPreview: document.getElementById('specPreview'),
+
+        stopWordsInput: document.getElementById('stopWordsInput'),
+
+        btnCompare: document.getElementById('btnCompare'),
+        btnExport: document.getElementById('btnExport'),
+
+        summaryCard: document.getElementById('summaryCard'),
+        resultsCard: document.getElementById('resultsCard'),
+        filterPills: document.getElementById('filterPills'),
+        searchInput: document.getElementById('searchInput'),
+        resultsThead: document.getElementById('resultsThead'),
+        resultsTbody: document.getElementById('resultsTbody'),
+
+        paginationInfo: document.getElementById('paginationInfo'),
+        pageIndicator: document.getElementById('pageIndicator'),
+        btnPrevPage: document.getElementById('btnPrevPage'),
+        btnNextPage: document.getElementById('btnNextPage'),
+
+        tooltip: document.getElementById('normTooltip'),
+        tooltipBody: document.getElementById('normTooltipBody')
+      };
+
+      // =========================================================================
+      // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+      // =========================================================================
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function colLetterToIndex(letter) {
+        if (!letter) return -1;
+        const clean = String(letter).trim().toUpperCase();
+        if (!/^[A-Z]+$/.test(clean)) return -1;
+        let index = 0;
+        for (let i = 0; i < clean.length; i++) {
+          index = index * 26 + (clean.charCodeAt(i) - 64);
+        }
+        return index - 1;
+      }
+
+      function indexToColLetter(index) {
+        let letter = '';
+        let n = index;
+        while (n >= 0) {
+          letter = String.fromCharCode((n % 26) + 65) + letter;
+          n = Math.floor(n / 26) - 1;
+        }
+        return letter;
+      }
+
+      function parseColumnsList(input) {
+        if (!input) return [];
+        return String(input)
+          .split(/[,;\s]+/)
+          .map(colLetterToIndex)
+          .filter(idx => idx >= 0);
+      }
+
+      function isRowNotEmpty(row) {
+        if (!Array.isArray(row)) return false;
+        return row.some(cell => cell !== null && cell !== undefined && String(cell).trim() !== '');
+      }
+
+      function joinRowColumns(row, colIndices) {
+        const parts = [];
+        for (const idx of colIndices) {
+          const val = row[idx];
+          if (val !== null && val !== undefined) {
+            const str = String(val).trim();
+            if (str !== '') parts.push(str);
+          }
+        }
+        return parts.join(' ');
+      }
+
+      function getCellString(row, colIdx) {
+        if (colIdx < 0 || !row) return '';
+        const val = row[colIdx];
+        return (val !== null && val !== undefined) ? String(val).trim() : '';
+      }
+
+      // =========================================================================
+      // КРИТИЧЕСКАЯ ЛОГИКА: НОРМАЛИЗАЦИЯ КОДА, НАИМЕНОВАНИЯ И ЕД. ИЗМ.
+      // =========================================================================
+
+      /**
+       * Нормализация кода материала/позиции перед сопоставлением.
+       *
+       * Правила очистки:
+       * 1. Удаляем все пробельные символы (обычные пробелы, табуляции, неразрывные \u00A0).
+       * 2. Удаляем хвостовые ".0", ".00" и т.п. (если Excel сохранил код как число с дробной частью).
+       * 3. Удаляем ведущие нули ("0000081124" -> "81124"), сохраняя "0", если весь код состоял из нулей.
+       *
+       * @param {*} rawValue - Исходное значение из ячейки Excel.
+       * @returns {string} Нормализованный код.
+       */
+      function normalizeCode(rawValue) {
+        if (rawValue === null || rawValue === undefined) return '';
+
+        let code = String(rawValue).replace(/[\s\u00A0]+/g, '');
+        if (code === '') return '';
+
+        code = code.replace(/\.0+$/, '');
+
+        const startsWithZero = code.startsWith('0');
+        code = code.replace(/^0+/, '');
+
+        if (code === '' && startsWithZero) {
+          return '0';
+        }
+
+        return code;
+      }
+
+      /**
+       * Карта визуально одинаковых латинских и кириллических букв (омоглифов).
+       * Приводим латинские символы к кириллическим аналогам, чтобы разная раскладка
+       * ("3x25" и "3х25", "CAS" и "САS", "mm" и "мм") не вызывала ложных расхождений.
+       */
+      const LATIN_TO_CYR_MAP = {
+        a: 'а',
+        c: 'с',
+        e: 'е',
+        h: 'н',
+        k: 'к',
+        m: 'м',
+        o: 'о',
+        p: 'р',
+        t: 'т',
+        x: 'х'
+      };
+
+      function unifyHomoglyphs(str) {
+        return str.replace(/[acehkmoptx]/g, ch => LATIN_TO_CYR_MAP[ch] || ch);
+      }
+
+      /**
+       * Формирует множество нормализованных слов-исключений из текстового поля интерфейса
+       * (по умолчанию содержит слово "электропайп").
+       */
+      function getStopWordsSet() {
+        const raw = els.stopWordsInput ? els.stopWordsInput.value : 'электропайп';
+        const set = new Set();
+        if (!raw) return set;
+
+        const tokens = String(raw)
+          .toLowerCase()
+          .replace(/ё/g, 'е')
+          .split(/[,;\s\u00A0]+/);
+
+        for (const t of tokens) {
+          const cleaned = unifyHomoglyphs(t).replace(/^[\p{P}]+|[\p{P}]+$/gu, '');
+          if (cleaned) set.add(cleaned);
+        }
+        return set;
+      }
+
+      /**
+       * Умная нормализация наименования для сравнения как множества слов (без учёта порядка).
+       *
+       * Правила очистки:
+       * 1. Приводим строку к нижнему регистру, заменяем "ё" на "е" и удаляем неразрывные/лишние пробелы.
+       * 2. Унифицируем визуально одинаковые латинские и кириллические буквы ("x" -> "х", "c" -> "с" и т.д.).
+       * 3. Разделяем пробелом склеенные префиксы стандартов перед цифрами:
+       *    "ГОСТ30136-95" -> "гост 30136-95", "ТУ16-505" -> "ту 16-505".
+       * 4. Разделяем пробелом единицы измерения, приклеенные вплотную к числам:
+       *    "2380х400х580мм" -> "2380х400х580 мм", "100х100х4мм" -> "100х100х4 мм", "0,4кВ" -> "0,4 кв".
+       * 5. Заменяем дефисы и тире ("-", "–", "—") на пробелы, чтобы варианты
+       *    "СЕ 15-150-СКАТ" и "СЕ 15-150 СКАТ" формировали одинаковый набор слов.
+       * 6. Обрезаем знаки препинания СТРОГО по краям каждого слова (^[\p{P}]+|[\p{P}]+$),
+       *    сохраняя знаки внутри слов (например, запятую в "3х2,5" или "16,0").
+       * 7. Исключаем слова из списка исключений (по умолчанию "электропайп").
+       * 8. Формируем множество уникальных слов (Set) и отсортированную строку для тултипа.
+       *
+       * @param {*} rawValue - Исходное наименование.
+       * @param {Set<string>} stopWordsSet - Множество игнорируемых слов.
+       * @returns {{ wordsSet: Set<string>, sortedString: string }}
+       */
+      function normalizeName(rawValue, stopWordsSet = new Set()) {
+        if (rawValue === null || rawValue === undefined) {
+          return { wordsSet: new Set(), sortedString: '' };
+        }
+
+        // 1. Нижний регистр, ё -> е, нормализация пробелов (включая \u00A0)
+        let cleaned = String(rawValue)
+          .toLowerCase()
+          .replace(/ё/g, 'е')
+          .replace(/[\s\u00A0]+/g, ' ')
+          .trim();
+
+        if (cleaned === '') {
+          return { wordsSet: new Set(), sortedString: '' };
+        }
+
+        // 2. Унификация латинских и кириллических букв-двойников
+        cleaned = unifyHomoglyphs(cleaned);
+
+        // 3. Отделяем пробелом склеенные префиксы стандартов перед цифрами (ГОСТ30136 -> гост 30136)
+        cleaned = cleaned.replace(/(^|[\s(\["«])(гост|ту|ост|дин|din|isо|исо|ен)(\d)/giu, '$1$2 $3');
+
+        // 4. Отделяем пробелом приклеенные к числам единицы измерения (2380х400х580мм -> 2380х400х580 мм)
+        cleaned = cleaned.replace(
+          /(\d+(?:[.,]\d+)?)(мм2|мм²|мм3|мм³|мм|см2|см²|см3|см³|см|дм|м2|м²|м3|м³|м|км|кг|мг|г|т|квт|вт|мвт|кв|в|ма|ка|а|мл|л|дан|кн|мпа|кпа|па|мгц|кгц|гц|шт|уп|компл)(?=$|[\s,.;:)\]»"'-–—])/giu,
+          '$1 $2'
+        );
+
+        // 5. Заменяем дефисы и тире на пробелы ("15-150-СКАТ" -> "15 150 скат")
+        cleaned = cleaned.replace(/[-–—]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+        // 6-7. Разбиваем на слова, обрезаем пунктуацию по краям и отфильтровываем слова-исключения
+        const rawWords = cleaned.split(' ');
+        const wordsSet = new Set();
+
+        for (const token of rawWords) {
+          const trimmedWord = token.replace(/^[\p{P}]+|[\p{P}]+$/gu, '');
+          if (trimmedWord !== '' && !stopWordsSet.has(trimmedWord)) {
+            wordsSet.add(trimmedWord);
+          }
+        }
+
+        // 8. Отсортированная строка для отображения в тултипе
+        const sortedString = Array.from(wordsSet)
+          .sort((a, b) => a.localeCompare(b, 'ru'))
+          .join(' ');
+
+        return { wordsSet, sortedString };
+      }
+
+      /**
+       * Нормализация единиц измерения ("ШТ", "шт.", " шт " -> "шт", "м²" -> "м2").
+       */
+      function normalizeUnit(rawValue) {
+        if (rawValue === null || rawValue === undefined) return '';
+        let s = String(rawValue)
+          .toLowerCase()
+          .replace(/ё/g, 'е')
+          .replace(/[\s\u00A0]+/g, '')
+          .replace(/\.+$/, '');
+
+        s = unifyHomoglyphs(s);
+
+        const map = {
+          'шт': 'шт',
+          'штук': 'шт',
+          'штука': 'шт',
+          'м': 'м',
+          'метр': 'м',
+          'м2': 'м2',
+          'м²': 'м2',
+          'квм': 'м2',
+          'м3': 'м3',
+          'м³': 'м3',
+          'кубм': 'м3',
+          'кг': 'кг',
+          'т': 'т',
+          'тн': 'т',
+          'уп': 'упак',
+          'упак': 'упак',
+          'компл': 'компл',
+          'к-т': 'компл',
+          'к-кт': 'компл',
+          'л': 'л',
+          'км': 'км'
+        };
+
+        return map[s] || s;
+      }
+
+      function areWordSetsEqual(setA, setB) {
+        if (setA.size !== setB.size) return false;
+        for (const word of setA) {
+          if (!setB.has(word)) return false;
+        }
+        return true;
+      }
+
+      function calculateJaccardPercent(setA, setB) {
+        if (setA.size === 0 && setB.size === 0) return 100;
+        if (setA.size === 0 || setB.size === 0) return 0;
+
+        let intersection = 0;
+        for (const word of setA) {
+          if (setB.has(word)) intersection++;
+        }
+
+        const union = setA.size + setB.size - intersection;
+        return Math.round((intersection / union) * 100);
+      }
+
+      function getWordDifferences(specSet, refSet) {
+        const onlyInSpec = [];
+        const onlyInRef = [];
+
+        for (const w of specSet) {
+          if (!refSet.has(w)) onlyInSpec.push(w);
+        }
+        for (const w of refSet) {
+          if (!specSet.has(w)) onlyInRef.push(w);
+        }
+
+        onlyInSpec.sort((a, b) => a.localeCompare(b, 'ru'));
+        onlyInRef.sort((a, b) => a.localeCompare(b, 'ru'));
+
+        return { onlyInSpec, onlyInRef };
+      }
+
+      // =========================================================================
+      // ЧТЕНИЕ EXCEL-ФАЙЛОВ (DENSE MODE + ИГНОРИРОВАНИЕ БИТОГО <dimension>)
+      // =========================================================================
+
+      function extractAllRowsFromSheet(sheet) {
+        if (!sheet) return [];
+
+        const dataSource = Array.isArray(sheet['!data']) ? sheet['!data'] : sheet;
+        let maxRow = -1;
+
+        for (const key of Object.keys(dataSource)) {
+          if (/^\d+$/.test(key)) {
+            const r = Number(key);
+            if (r > maxRow) maxRow = r;
+          }
+        }
+
+        if (maxRow >= 0) {
+          const rows = new Array(maxRow + 1);
+          for (let r = 0; r <= maxRow; r++) {
+            const rawRow = dataSource[r];
+            if (!rawRow) {
+              rows[r] = [];
+              continue;
+            }
+            const rowArr = new Array(rawRow.length);
+            for (let c = 0; c < rawRow.length; c++) {
+              const cell = rawRow[c];
+              rowArr[c] = (cell && cell.v !== undefined && cell.v !== null) ? cell.v : '';
+            }
+            rows[r] = rowArr;
+          }
+          return rows;
+        }
+
+        let sparseMaxR = -1;
+        let sparseMaxC = -1;
+        const coords = [];
+
+        for (const key of Object.keys(sheet)) {
+          if (key[0] === '!') continue;
+          const pos = XLSX.utils.decode_cell(key);
+          if (pos.r > sparseMaxR) sparseMaxR = pos.r;
+          if (pos.c > sparseMaxC) sparseMaxC = pos.c;
+          coords.push([pos.r, pos.c, sheet[key]]);
+        }
+
+        if (sparseMaxR < 0) return [];
+
+        const rows = Array.from({ length: sparseMaxR + 1 }, () => new Array(sparseMaxC + 1).fill(''));
+        for (const [r, c, cell] of coords) {
+          rows[r][c] = (cell && cell.v !== undefined && cell.v !== null) ? cell.v : '';
+        }
+        return rows;
+      }
+
+      async function readExcelFile(file) {
+        if (typeof XLSX === 'undefined') {
+          throw new Error('Библиотека SheetJS (xlsx) не загрузилась. Проверьте подключение к интернету.');
+        }
+
+        let arrayBuffer;
+        try {
+          arrayBuffer = await file.arrayBuffer();
+        } catch (err) {
+          throw new Error('Не удалось прочитать файл с диска.');
+        }
+
+        if (!arrayBuffer || arrayBuffer.byteLength === 0) {
+          throw new Error('Файл пуст (0 байт).');
+        }
+
+        let workbook;
+        try {
+          workbook = XLSX.read(arrayBuffer, { type: 'array', dense: true });
+        } catch (err) {
+          throw new Error(`Ошибка парсинга Excel: ${err.message || 'повреждённый или неподдерживаемый формат файла'}`);
+        }
+
+        if (!workbook || !Array.isArray(workbook.SheetNames) || workbook.SheetNames.length === 0) {
+          throw new Error('В книге Excel не найдено ни одного листа.');
+        }
+
+        for (const sheetName of workbook.SheetNames) {
+          const sheet = workbook.Sheets[sheetName];
+          if (!sheet) continue;
+
+          const rows = extractAllRowsFromSheet(sheet);
+
+          while (rows.length > 0 && !isRowNotEmpty(rows[rows.length - 1])) {
+            rows.pop();
+          }
+
+          if (rows.some(isRowNotEmpty)) {
+            return { sheetName, rows };
+          }
+        }
+
+        throw new Error('Все листы в файле пусты — данных для анализа не обнаружено.');
+      }
+
+      // =========================================================================
+      // ПРЕВЬЮ ФАЙЛОВ И СЧЁТЧИК СТРОК
+      // =========================================================================
+
+      function getSettings(type) {
+        if (type === 'ref') {
+          return {
+            codeColIdx: colLetterToIndex(els.refCodeCol.value),
+            nameColIndices: parseColumnsList(els.refNameCol.value),
+            unitColIdx: colLetterToIndex(els.refUnitCol.value),
+            headerRows: Math.max(0, parseInt(els.refHeaderRows.value, 10) || 0)
+          };
+        }
+        return {
+          codeColIdx: colLetterToIndex(els.specCodeCol.value),
+          nameColIndices: parseColumnsList(els.specNameCols.value),
+          unitColIdx: colLetterToIndex(els.specUnitCol.value),
+          headerRows: Math.max(0, parseInt(els.specHeaderRows.value, 10) || 0)
+        };
+      }
+
+      function renderFilePreview(type) {
+        const fileState = state[type];
+        const badgeEl = type === 'ref' ? els.refBadge : els.specBadge;
+        const metaEl = type === 'ref' ? els.refMeta : els.specMeta;
+        const previewEl = type === 'ref' ? els.refPreview : els.specPreview;
+
+        if (fileState.error) {
+          badgeEl.textContent = 'Ошибка чтения';
+          badgeEl.className = 'badge err';
+          metaEl.innerHTML = fileState.fileName
+            ? `Файл: <strong>${escapeHtml(fileState.fileName)}</strong>`
+            : 'Ошибка чтения файла';
+          previewEl.innerHTML = `<div class="preview-error">Ошибка: ${escapeHtml(fileState.error)}</div>`;
+          updateActionButtons();
+          return;
+        }
+
+        if (!fileState.rows) {
+          badgeEl.textContent = type === 'ref' ? 'Не загружен' : 'Ожидание файла';
+          badgeEl.className = type === 'ref' ? 'badge warn' : 'badge';
+          metaEl.textContent = type === 'ref'
+            ? 'Загрузите файл справочника (.xlsx, .xls, .csv)'
+            : 'Загрузите файл спецификации (.xlsx, .xls, .csv)';
+          previewEl.innerHTML = '<div class="preview-empty">Загрузите файл для предпросмотра структуры</div>';
+          updateActionButtons();
+          return;
+        }
+
+        const { codeColIdx, nameColIndices, unitColIdx, headerRows } = getSettings(type);
+        const nameColSet = new Set(nameColIndices);
+
+        let dataRowCount = 0;
+        for (let r = headerRows; r < fileState.rows.length; r++) {
+          if (isRowNotEmpty(fileState.rows[r])) {
+            dataRowCount++;
+          }
+        }
+
+        badgeEl.textContent = 'Загружен';
+        badgeEl.className = 'badge ok';
+        metaEl.innerHTML = `
+          Файл: <strong>${escapeHtml(fileState.fileName)}</strong>
+          (лист «${escapeHtml(fileState.sheetName)}») —
+          распознано строк: <strong>${dataRowCount.toLocaleString('ru-RU')}</strong>
+        `;
+
+        const previewRows = fileState.rows.slice(0, 8);
+        let maxCols = 0;
+        for (const row of previewRows) {
+          if (Array.isArray(row) && row.length > maxCols) {
+            maxCols = row.length;
+          }
+        }
+        maxCols = Math.max(maxCols, codeColIdx + 1, unitColIdx + 1, ...nameColIndices.map(i => i + 1), 1);
+
+        const colClass = (c) => {
+          if (c === codeColIdx) return 'col-code';
+          if (nameColSet.has(c)) return 'col-name';
+          if (c === unitColIdx) return 'col-unit';
+          return '';
+        };
+
+        let html = '<table class="preview-table"><thead><tr><th>#</th>';
+        for (let c = 0; c < maxCols; c++) {
+          html += `<th class="${colClass(c)}">${indexToColLetter(c)}</th>`;
+        }
+        html += '</tr></thead><tbody>';
+
+        for (let r = 0; r < previewRows.length; r++) {
+          const row = previewRows[r] || [];
+          const isHeader = r < headerRows;
+          html += `<tr class="${isHeader ? 'is-header-row' : ''}"><td>${r + 1}</td>`;
+          for (let c = 0; c < maxCols; c++) {
+            const val = row[c] !== null && row[c] !== undefined ? String(row[c]) : '';
+            html += `<td class="${colClass(c)}" title="${escapeHtml(val)}">${escapeHtml(val)}</td>`;
+          }
+          html += '</tr>';
+        }
+
+        html += '</tbody></table>';
+        previewEl.innerHTML = html;
+        updateActionButtons();
+      }
+
+      function updateActionButtons() {
+        const ready = Boolean(state.ref.rows && !state.ref.error && state.spec.rows && !state.spec.error);
+        els.btnCompare.disabled = !ready;
+      }
+
+      async function handleFileSelect(type, file) {
+        if (!file) return;
+        state[type].fileName = file.name;
+        state[type].error = null;
+        state[type].rows = null;
+
+        try {
+          const { sheetName, rows } = await readExcelFile(file);
+          state[type].sheetName = sheetName;
+          state[type].rows = rows;
+        } catch (err) {
+          state[type].error = err.message || 'Неизвестная ошибка чтения файла.';
+        }
+
+        renderFilePreview(type);
+
+        if (state.ref.rows && !state.ref.error && state.spec.rows && !state.spec.error) {
+          runComparison();
+        }
+      }
+
+      // =========================================================================
+      // ДВИЖОК СРАВНЕНИЯ ТАБЛИЦ (КОД + НАИМЕНОВАНИЕ + ЕД. ИЗМ.)
+      // =========================================================================
+
+      function runComparison() {
+        if (!state.ref.rows || !state.spec.rows) return;
+
+        const refCfg = getSettings('ref');
+        const specCfg = getSettings('spec');
+
+        if (refCfg.codeColIdx < 0 || refCfg.nameColIndices.length === 0) {
+          alert('Проверьте настройки колонок для Справочника МТРиО (укажите латинские буквы, например A, B, C).');
+          return;
+        }
+        if (specCfg.codeColIdx < 0 || specCfg.nameColIndices.length === 0) {
+          alert('Проверьте настройки колонок для Спецификации (укажите латинские буквы, например D, B, C, F).');
+          return;
+        }
+
+        const compareUnits = refCfg.unitColIdx >= 0 && specCfg.unitColIdx >= 0;
+        const stopWordsSet = getStopWordsSet();
+
+        // 1. Индексируем справочник по нормализованному коду
+        const refMap = new Map();
+        const allRefEntries = [];
+
+        for (let r = refCfg.headerRows; r < state.ref.rows.length; r++) {
+          const row = state.ref.rows[r];
+          if (!isRowNotEmpty(row)) continue;
+
+          const rawCode = getCellString(row, refCfg.codeColIdx);
+          const normCode = normalizeCode(rawCode);
+          const rawName = joinRowColumns(row, refCfg.nameColIndices);
+          const normName = normalizeName(rawName, stopWordsSet);
+          const rawUnit = getCellString(row, refCfg.unitColIdx);
+          const normUnit = normalizeUnit(rawUnit);
+
+          const entry = {
+            rowNum: r + 1,
+            rawCode,
+            normCode,
+            rawName,
+            wordsSet: normName.wordsSet,
+            sortedString: normName.sortedString,
+            rawUnit,
+            normUnit
+          };
+
+          if (normCode !== '') {
+            if (!refMap.has(normCode)) {
+              refMap.set(normCode, []);
+            }
+            refMap.get(normCode).push(entry);
+            allRefEntries.push(entry);
+          }
+        }
+
+        // 2. Сравниваем строки спецификации со справочником
+        const comparison = [];
+        const usedSpecCodes = new Set();
+        const stats = { total: 0, match: 0, diff: 0, missing: 0, empty: 0, onlyref: 0 };
+
+        for (let r = specCfg.headerRows; r < state.spec.rows.length; r++) {
+          const row = state.spec.rows[r];
+          if (!isRowNotEmpty(row)) continue;
+
+          stats.total++;
+
+          const rawCode = getCellString(row, specCfg.codeColIdx);
+          const normCode = normalizeCode(rawCode);
+          const rawName = joinRowColumns(row, specCfg.nameColIndices);
+          const normName = normalizeName(rawName, stopWordsSet);
+          const rawUnit = getCellString(row, specCfg.unitColIdx);
+          const normUnit = normalizeUnit(rawUnit);
+
+          let status = '';
+          let similarity = null;
+          let matchedRefEntries = [];
+          let bestRefEntry = null;
+          let unitMismatch = false;
+          let diffOnlyInSpec = [];
+          let diffOnlyInRef = [];
+
+          if (normCode === '') {
+            status = 'empty';
+            stats.empty++;
+          } else {
+            usedSpecCodes.add(normCode);
+            const candidates = refMap.get(normCode);
+
+            if (!candidates || candidates.length === 0) {
+              status = 'missing';
+              stats.missing++;
+            } else {
+              matchedRefEntries = candidates;
+
+              let foundFullMatch = false;
+              let bestScore = -1;
+              let bestJaccard = 0;
+
+              for (const refEntry of candidates) {
+                const namesEqual = areWordSetsEqual(normName.wordsSet, refEntry.wordsSet);
+                const unitsEqual = !compareUnits || (normUnit === refEntry.normUnit);
+
+                if (namesEqual && unitsEqual) {
+                  foundFullMatch = true;
+                  bestRefEntry = refEntry;
+                  bestJaccard = 100;
+                  unitMismatch = false;
+                  break;
+                }
+
+                const pct = namesEqual ? 100 : calculateJaccardPercent(normName.wordsSet, refEntry.wordsSet);
+                const score = pct + (unitsEqual ? 5 : 0);
+                if (score > bestScore) {
+                  bestScore = score;
+                  bestJaccard = pct;
+                  bestRefEntry = refEntry;
+                  unitMismatch = !unitsEqual;
+                }
+              }
+
+              if (foundFullMatch) {
+                status = 'match';
+                similarity = 100;
+                stats.match++;
+              } else {
+                status = 'diff';
+                similarity = bestJaccard;
+                stats.diff++;
+
+                const diffs = getWordDifferences(normName.wordsSet, bestRefEntry.wordsSet);
+                diffOnlyInSpec = diffs.onlyInSpec;
+                diffOnlyInRef = diffs.onlyInRef;
+              }
+            }
+          }
+
+          comparison.push({
+            rowNum: r + 1,
+            rawCode,
+            normCode,
+            rawName,
+            sortedString: normName.sortedString,
+            rawUnit,
+            normUnit,
+            status,
+            similarity,
+            refEntries: matchedRefEntries,
+            bestRefEntry,
+            unitMismatch,
+            diffOnlyInSpec,
+            diffOnlyInRef
+          });
+        }
+
+        // 3. Позиции, присутствующие только в справочнике
+        const onlyInRef = allRefEntries.filter(entry => !usedSpecCodes.has(entry.normCode));
+        stats.onlyref = onlyInRef.length;
+
+        state.comparison = comparison;
+        state.onlyInRef = onlyInRef;
+        state.stats = stats;
+        state.page = 1;
+
+        els.summaryCard.classList.remove('hidden');
+        els.resultsCard.classList.remove('hidden');
+        els.btnExport.disabled = false;
+
+        renderStats();
+        renderResultsTable();
+      }
+
+      // =========================================================================
+      // ОТОБРАЖЕНИЕ СТАТИСТИКИ И ТАБЛИЦЫ РЕЗУЛЬТАТОВ
+      // =========================================================================
+
+      function pctText(part, total) {
+        if (!total) return '0%';
+        return `${((part / total) * 100).toFixed(1)}%`;
+      }
+
+      function renderStats() {
+        const s = state.stats;
+        document.getElementById('statTotal').textContent = s.total.toLocaleString('ru-RU');
+        document.getElementById('statMatch').textContent = s.match.toLocaleString('ru-RU');
+        document.getElementById('statDiff').textContent = s.diff.toLocaleString('ru-RU');
+        document.getElementById('statMissing').textContent = s.missing.toLocaleString('ru-RU');
+        document.getElementById('statEmpty').textContent = s.empty.toLocaleString('ru-RU');
+        document.getElementById('statOnlyRef').textContent = s.onlyref.toLocaleString('ru-RU');
+
+        document.getElementById('statMatchPct').textContent = pctText(s.match, s.total);
+        document.getElementById('statDiffPct').textContent = pctText(s.diff, s.total);
+        document.getElementById('statMissingPct').textContent = pctText(s.missing, s.total);
+        document.getElementById('statEmptyPct').textContent = pctText(s.empty, s.total);
+
+        const counts = {
+          all: s.total,
+          match: s.match,
+          diff: s.diff,
+          missing: s.missing,
+          empty: s.empty,
+          onlyref: s.onlyref
+        };
+
+        document.querySelectorAll('#filterPills .pill').forEach(p => {
+          const f = p.dataset.filter;
+          const base = p.textContent.replace(/\s*\(\d+\)$/, '');
+          p.textContent = `${base} (${counts[f] ?? 0})`;
+        });
+      }
+
+      function formatDiffForExcel(item) {
+        if (item.status === 'missing') return 'Код не найден в справочнике';
+        if (item.status !== 'diff') return '';
+        const parts = [];
+        if (item.unitMismatch && item.bestRefEntry) {
+          parts.push(`Ед. изм.: «${item.rawUnit || '—'}» ≠ «${item.bestRefEntry.rawUnit || '—'}»`);
+        }
+        if (item.diffOnlyInSpec.length > 0) {
+          parts.push(`Только в спец.: ${item.diffOnlyInSpec.join(', ')}`);
+        }
+        if (item.diffOnlyInRef.length > 0) {
+          parts.push(`Только в справ.: ${item.diffOnlyInRef.join(', ')}`);
+        }
+        return parts.join(' | ');
+      }
+
+      function getFilteredItems() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        if (state.activeFilter === 'onlyref') {
+          if (!q) return state.onlyInRef;
+          return state.onlyInRef.filter(item =>
+            item.rawCode.toLowerCase().includes(q) ||
+            item.normCode.toLowerCase().includes(q) ||
+            item.rawName.toLowerCase().includes(q) ||
+            item.rawUnit.toLowerCase().includes(q)
+          );
+        }
+
+        let list = state.comparison;
+        if (state.activeFilter !== 'all') {
+          list = list.filter(item => item.status === state.activeFilter);
+        }
+
+        if (!q) return list;
+
+        return list.filter(item => {
+          if (item.rawCode.toLowerCase().includes(q) || item.normCode.toLowerCase().includes(q)) return true;
+          if (item.rawName.toLowerCase().includes(q)) return true;
+          if (item.rawUnit.toLowerCase().includes(q)) return true;
+          if (formatDiffForExcel(item).toLowerCase().includes(q)) return true;
+          return item.refEntries.some(ref => ref.rawName.toLowerCase().includes(q));
+        });
+      }
+
+      function renderStatusCell(item) {
+        switch (item.status) {
+          case 'match':
+            return `<span class="status-tag st-match">✓ Совпадает</span>`;
+          case 'diff': {
+            const pctClass = item.similarity >= 70 ? 'high' : '';
+            return `
+              <span class="status-tag st-diff">≠ Расхождение</span>
+              <span class="pct-tag ${pctClass}" title="Совпадение слов по коэффициенту Жаккара">${item.similarity}%</span>
+            `;
+          }
+          case 'missing':
+            return `<span class="status-tag st-missing">✗ Нет в справочнике</span>`;
+          case 'empty':
+            return `<span class="status-tag st-empty">— Пустой код</span>`;
+          default:
+            return '';
+        }
+      }
+
+      function renderUnitCell(item) {
+        const specU = item.rawUnit || '—';
+        if (!item.bestRefEntry) {
+          return `<span class="muted">${escapeHtml(specU)}</span>`;
+        }
+        const refU = item.bestRefEntry.rawUnit || '—';
+        if (item.unitMismatch) {
+          return `<span class="unit-diff-mark">${escapeHtml(specU)} → ${escapeHtml(refU)}</span>`;
+        }
+        return `<span>${escapeHtml(specU)}</span>`;
+      }
+
+      function renderDiffDetailsCell(item) {
+        if (item.status === 'missing') {
+          return `<span style="color:var(--danger-text);font-weight:600;">Код отсутствует в справочнике</span>`;
+        }
+        if (item.status !== 'diff') {
+          return '<span class="muted">—</span>';
+        }
+
+        const parts = [];
+
+        if (item.unitMismatch && item.bestRefEntry) {
+          const uSpec = item.rawUnit || 'пусто';
+          const uRef = item.bestRefEntry.rawUnit || 'пусто';
+          parts.push(`
+            <div class="diff-group">
+              <span class="diff-label">Ед. изм.:</span>
+              <span class="diff-chip diff-chip-unit">${escapeHtml(uSpec)} ≠ ${escapeHtml(uRef)}</span>
+            </div>
+          `);
+        }
+
+        if (item.diffOnlyInSpec.length > 0) {
+          const chips = item.diffOnlyInSpec
+            .map(w => `<span class="diff-chip diff-chip-spec">${escapeHtml(w)}</span>`)
+            .join('');
+          parts.push(`<div class="diff-group"><span class="diff-label">Только в спец.:</span>${chips}</div>`);
+        }
+
+        if (item.diffOnlyInRef.length > 0) {
+          const chips = item.diffOnlyInRef
+            .map(w => `<span class="diff-chip diff-chip-ref">${escapeHtml(w)}</span>`)
+            .join('');
+          parts.push(`<div class="diff-group"><span class="diff-label">Только в справ.:</span>${chips}</div>`);
+        }
+
+        return parts.length > 0 ? parts.join('') : '<span class="muted">—</span>';
+      }
+
+      function renderResultsTable() {
+        const items = getFilteredItems();
+        const totalItems = items.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const startIdx = (state.page - 1) * state.pageSize;
+        const pageItems = items.slice(startIdx, startIdx + state.pageSize);
+
+        if (state.activeFilter === 'onlyref') {
+          els.resultsThead.innerHTML = `
+            <tr>
+              <th>№ стр.</th>
+              <th>Код</th>
+              <th>Норм. код</th>
+              <th>Наименование в справочнике</th>
+              <th>Ед. изм.</th>
+            </tr>
+          `;
+        } else {
+          els.resultsThead.innerHTML = `
+            <tr>
+              <th>№ стр.</th>
+              <th>Код</th>
+              <th>Наименование в спецификации</th>
+              <th>Ед. изм.</th>
+              <th>Статус</th>
+              <th>Наименование в справочнике</th>
+              <th>Что не совпадает</th>
+            </tr>
+          `;
+        }
+
+        if (pageItems.length === 0) {
+          const colSpan = state.activeFilter === 'onlyref' ? 5 : 7;
+          els.resultsTbody.innerHTML = `
+            <tr>
+              <td colspan="${colSpan}" class="empty-state">Нет строк, соответствующих выбранному фильтру или поиску.</td>
+            </tr>
+          `;
+        } else if (state.activeFilter === 'onlyref') {
+          els.resultsTbody.innerHTML = pageItems.map(item => `
+            <tr>
+              <td class="mono muted">${item.rowNum}</td>
+              <td class="mono">${escapeHtml(item.rawCode)}</td>
+              <td class="mono">${escapeHtml(item.normCode)}</td>
+              <td class="name-cell">
+                <span class="has-tooltip" data-norm="${escapeHtml(item.sortedString || '(пусто)')}">
+                  ${escapeHtml(item.rawName || '—')}
+                </span>
+              </td>
+              <td class="unit-cell">${escapeHtml(item.rawUnit || '—')}</td>
+            </tr>
+          `).join('');
+        } else {
+          els.resultsTbody.innerHTML = pageItems.map(item => {
+            const isMismatchRow = item.status === 'diff' || item.status === 'missing';
+            const rowClass = isMismatchRow ? ' class="row-mismatch"' : '';
+
+            const codeHint = (item.rawCode && item.normCode && item.rawCode !== item.normCode)
+              ? `<span class="norm-code-hint">норм: ${escapeHtml(item.normCode)}</span>`
+              : '';
+
+            let refNamesHtml = '<span class="muted">—</span>';
+            if (item.refEntries.length > 0) {
+              refNamesHtml = item.refEntries.map(ref => `
+                <div class="ref-item">
+                  ${item.refEntries.length > 1 ? `<span class="ref-row-tag">стр. ${ref.rowNum}</span>` : ''}
+                  <span class="has-tooltip" data-norm="${escapeHtml(ref.sortedString || '(пусто)')}">
+                    ${escapeHtml(ref.rawName || '—')}
+                  </span>
+                </div>
+              `).join('');
+            }
+
+            return `
+              <tr${rowClass}>
+                <td class="mono muted">${item.rowNum}</td>
+                <td class="mono">
+                  ${escapeHtml(item.rawCode || '—')}
+                  ${codeHint}
+                </td>
+                <td class="name-cell">
+                  <span class="has-tooltip" data-norm="${escapeHtml(item.sortedString || '(пусто)')}">
+                    ${escapeHtml(item.rawName || '—')}
+                  </span>
+                </td>
+                <td class="unit-cell">${renderUnitCell(item)}</td>
+                <td style="white-space:nowrap;">${renderStatusCell(item)}</td>
+                <td class="name-cell">${refNamesHtml}</td>
+                <td class="diff-cell">${renderDiffDetailsCell(item)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        const shownFrom = totalItems === 0 ? 0 : startIdx + 1;
+        const shownTo = Math.min(startIdx + state.pageSize, totalItems);
+        els.paginationInfo.textContent = `Показано ${shownFrom}–${shownTo} из ${totalItems.toLocaleString('ru-RU')}`;
+        els.pageIndicator.textContent = `Стр. ${state.page} / ${totalPages}`;
+        els.btnPrevPage.disabled = state.page <= 1;
+        els.btnNextPage.disabled = state.page >= totalPages;
+      }
+
+      function setActiveFilter(filter) {
+        state.activeFilter = filter;
+        state.page = 1;
+
+        document.querySelectorAll('#filterPills .pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.filter === filter);
+        });
+
+        renderResultsTable();
+      }
+
+      // =========================================================================
+      // СТИЛИЗОВАННЫЙ ЭКСПОРТ В EXCEL (3 ЛИСТА)
+      // =========================================================================
+
+      const STYLE_HEADER = {
+        font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'FFFFFF' } },
+        fill: { fgColor: { rgb: '1B365D' } },
+        alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+        border: {
+          top: { style: 'medium', color: { rgb: '1B365D' } },
+          bottom: { style: 'medium', color: { rgb: '1B365D' } },
+          left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+          right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+        }
+      };
+
+      const STATUS_FILL_RGB = {
+        match: 'F0FDF4',
+        diff: 'FFE4E6',     // Розовая заливка строки при расхождении
+        missing: 'FECDD3',  // Насыщенно-розовая заливка при отсутствии в справочнике
+        empty: 'F1F5F9'
+      };
+
+      function buildStyledSheet(headers, rowsAoa, colWidths, rowStatuses = null) {
+        const aoa = [headers, ...rowsAoa];
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = colWidths.map(w => ({ wch: w }));
+        ws['!rows'] = [{ hpt: 28 }];
+
+        for (let c = 0; c < headers.length; c++) {
+          const ref = XLSX.utils.encode_cell({ r: 0, c });
+          if (ws[ref]) ws[ref].s = STYLE_HEADER;
+        }
+
+        for (let r = 0; r < rowsAoa.length; r++) {
+          const st = rowStatuses ? rowStatuses[r] : null;
+          const bgRgb = (st && STATUS_FILL_RGB[st]) ? STATUS_FILL_RGB[st] : (r % 2 === 1 ? 'F8FAFC' : 'FFFFFF');
+
+          for (let c = 0; c < headers.length; c++) {
+            const ref = XLSX.utils.encode_cell({ r: r + 1, c });
+            if (!ws[ref]) ws[ref] = { t: 's', v: '' };
+            ws[ref].s = {
+              font: { name: 'Calibri', sz: 10, color: { rgb: '0F172A' } },
+              fill: { fgColor: { rgb: bgRgb } },
+              alignment: { vertical: 'center', wrapText: true },
+              border: {
+                top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+                bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+                left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+                right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+              }
+            };
+          }
+        }
+        return ws;
+      }
+
+      function exportToExcel() {
+        if (!state.comparison.length && !state.onlyInRef.length) return;
+
+        const statusLabels = {
+          match: '✓ Совпадает',
+          diff: '≠ Расхождение',
+          missing: '✗ Нет в справочнике',
+          empty: '— Пустой код'
+        };
+
+        // Лист 1: «Сравнение»
+        const headers1 = [
+          '№ строки',
+          'Код (исходный)',
+          'Код (норм.)',
+          'Наименование в спецификации',
+          'Ед. изм. (спец.)',
+          'Статус',
+          'Совпадение (%)',
+          'Наименование в справочнике',
+          'Ед. изм. (справ.)',
+          'Что не совпадает'
+        ];
+
+        const rows1 = [];
+        const statuses1 = [];
+
+        for (const item of state.comparison) {
+          const refText = item.refEntries.length > 0
+            ? item.refEntries.map(r => (item.refEntries.length > 1 ? `[стр. ${r.rowNum}] ${r.rawName}` : r.rawName)).join(' | ')
+            : '';
+
+          rows1.push([
+            item.rowNum,
+            item.rawCode,
+            item.normCode,
+            item.rawName,
+            item.rawUnit,
+            statusLabels[item.status] || item.status,
+            item.similarity !== null ? item.similarity : '',
+            refText,
+            item.bestRefEntry ? item.bestRefEntry.rawUnit : '',
+            formatDiffForExcel(item)
+          ]);
+          statuses1.push(item.status);
+        }
+
+        // Лист 2: «Только в справочнике»
+        const headers2 = ['№ строки', 'Код (исходный)', 'Код (норм.)', 'Наименование в справочнике', 'Ед. изм.'];
+        const rows2 = state.onlyInRef.map(item => [
+          item.rowNum,
+          item.rawCode,
+          item.normCode,
+          item.rawName,
+          item.rawUnit
+        ]);
+
+        // Лист 3: «Сводка»
+        const s = state.stats;
+        const headers3 = ['Показатель', 'Количество / Значение', 'Доля'];
+        const rows3 = [
+          ['Всего строк в спецификации', s.total, '100%'],
+          ['✓ Совпадает', s.match, pctText(s.match, s.total)],
+          ['≠ Расхождение', s.diff, pctText(s.diff, s.total)],
+          ['✗ Нет в справочнике', s.missing, pctText(s.missing, s.total)],
+          ['— Пустой код', s.empty, pctText(s.empty, s.total)],
+          ['Только в справочнике (не использованы)', s.onlyref, '—'],
+          ['', '', ''],
+          ['Слова-исключения', els.stopWordsInput.value || '—', ''],
+          ['Файл справочника', state.ref.fileName || '', `Лист: ${state.ref.sheetName || ''}`],
+          ['Файл спецификации', state.spec.fileName || '', `Лист: ${state.spec.sheetName || ''}`],
+          ['Дата формирования', new Date().toLocaleString('ru-RU'), '']
+        ];
+        const statuses3 = [null, 'match', 'diff', 'missing', 'empty', null, null, null, null, null, null];
+
+        const wb = XLSX.utils.book_new();
+
+        const ws1 = buildStyledSheet(headers1, rows1, [10, 16, 15, 42, 13, 20, 14, 42, 13, 44], statuses1);
+        XLSX.utils.book_append_sheet(wb, ws1, 'Сравнение');
+
+        const ws2 = XLSX.utils.aoa_to_sheet([headers2, ...rows2]);
+        ws2['!cols'] = [{ wch: 12 }, { wch: 18 }, { wch: 16 }, { wch: 56 }, { wch: 12 }];
+        for (let c = 0; c < headers2.length; c++) {
+          const ref = XLSX.utils.encode_cell({ r: 0, c });
+          if (ws2[ref]) ws2[ref].s = STYLE_HEADER;
+        }
+        XLSX.utils.book_append_sheet(wb, ws2, 'Только в справочнике');
+
+        const ws3 = buildStyledSheet(headers3, rows3, [40, 28, 22], statuses3);
+        XLSX.utils.book_append_sheet(wb, ws3, 'Сводка');
+
+        const dateTag = new Date().toISOString().slice(0, 10);
+        XLSX.writeFile(wb, `Сравнение_МТРиО_${dateTag}.xlsx`);
+      }
+
+      // =========================================================================
+      // ОБРАБОТЧИКИ СОБЫТИЙ И ТУЛТИПЫ
+      // =========================================================================
+
+      function setupDropzone(dropzoneEl, inputEl, type) {
+        inputEl.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleFileSelect(type, file);
+          inputEl.value = '';
+        });
+
+        dropzoneEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzoneEl.classList.add('dragover');
+        });
+
+        dropzoneEl.addEventListener('dragleave', () => {
+          dropzoneEl.classList.remove('dragover');
+        });
+
+        dropzoneEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzoneEl.classList.remove('dragover');
+          const file = e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleFileSelect(type, file);
+        });
+      }
+
+      setupDropzone(els.refDropzone, els.refFileInput, 'ref');
+      setupDropzone(els.specDropzone, els.specFileInput, 'spec');
+
+      function onSettingChange(type) {
+        if (type) renderFilePreview(type);
+        if (state.ref.rows && !state.ref.error && state.spec.rows && !state.spec.error) {
+          runComparison();
+        }
+      }
+
+      [els.refCodeCol, els.refNameCol, els.refUnitCol, els.refHeaderRows].forEach(input => {
+        input.addEventListener('input', () => onSettingChange('ref'));
+      });
+
+      [els.specCodeCol, els.specNameCols, els.specUnitCol, els.specHeaderRows].forEach(input => {
+        input.addEventListener('input', () => onSettingChange('spec'));
+      });
+
+      els.stopWordsInput.addEventListener('input', () => onSettingChange(null));
+
+      els.btnCompare.addEventListener('click', runComparison);
+      els.btnExport.addEventListener('click', exportToExcel);
+
+      els.filterPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill');
+        if (btn && btn.dataset.filter) {
+          setActiveFilter(btn.dataset.filter);
+        }
+      });
+
+      document.querySelectorAll('.kpi').forEach(card => {
+        card.addEventListener('click', () => {
+          if (card.dataset.filter) {
+            setActiveFilter(card.dataset.filter);
+          }
+        });
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        state.page = 1;
+        renderResultsTable();
+      });
+
+      els.btnPrevPage.addEventListener('click', () => {
+        if (state.page > 1) {
+          state.page--;
+          renderResultsTable();
+        }
+      });
+
+      els.btnNextPage.addEventListener('click', () => {
+        state.page++;
+        renderResultsTable();
+      });
+
+      // Плавающий тултип
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target.closest('.has-tooltip');
+        if (!target) return;
+        const normText = target.getAttribute('data-norm');
+        if (normText === null) return;
+
+        els.tooltipBody.textContent = normText;
+        els.tooltip.style.opacity = '1';
+        positionTooltip(e);
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (els.tooltip.style.opacity === '1') {
+          positionTooltip(e);
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest('.has-tooltip')) {
+          els.tooltip.style.opacity = '0';
+        }
+      });
+
+      function positionTooltip(e) {
+        const pad = 14;
+        const ttRect = els.tooltip.getBoundingClientRect();
+        let left = e.clientX + pad;
+        let top = e.clientY + pad;
+
+        if (left + ttRect.width > window.innerWidth - 10) {
+          left = e.clientX - ttRect.width - pad;
+        }
+        if (top + ttRect.height > window.innerHeight - 10) {
+          top = e.clientY - ttRect.height - pad;
+        }
+
+        els.tooltip.style.left = `${Math.max(8, left)}px`;
+        els.tooltip.style.top = `${Math.max(8, top)}px`;
+      }
+    })();
+  </script>
+</body>
+</html>
