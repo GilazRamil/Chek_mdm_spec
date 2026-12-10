@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Сверка МТРиО ↔ Спецификация</title>
-  <!-- Иконка приложения (Favicon): справочник МТРиО + Спецификация + лупа сканирования -->
+  <title>Сверка спецификации: МТРиО + ФСБЦ</title>
+  <!-- Иконка приложения (Favicon): МТРиО + Спецификация + лупа сканирования -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23162B4D'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='url(%23bg)'/%3E%3Cg transform='rotate(-6 23 28)'%3E%3Crect x='11' y='11' width='24' height='32' rx='3.5' fill='%23F8FAFC'/%3E%3Cpath d='M11 14.5A3.5 3.5 0 0 1 14.5 11h17A3.5 3.5 0 0 1 35 14.5V18H11v-3.5z' fill='%2316A34A'/%3E%3Crect x='14' y='22' width='18' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3Crect x='14' y='27' width='18' height='2.2' rx='1' fill='%2386EFAC'/%3E%3Crect x='14' y='32' width='14' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3C/g%3E%3Cg transform='rotate(5 41 35)'%3E%3Crect x='28' y='18' width='25' height='33' rx='3.5' fill='%23FFFFFF'/%3E%3Cpath d='M28 21.5A3.5 3.5 0 0 1 31.5 18h18A3.5 3.5 0 0 1 53 21.5V25H28v-3.5z' fill='%232563EB'/%3E%3Crect x='31' y='29' width='19' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3Crect x='31' y='34' width='19' height='2.2' rx='1' fill='%23FDA4AF'/%3E%3Crect x='31' y='39' width='15' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='10.5' fill='%2338BDF8' fill-opacity='0.22' stroke='%23E2E8F0' stroke-width='2.6'/%3E%3Cline x1='39.5' y1='39.5' x2='45.5' y2='45.5' stroke='%23E2E8F0' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='28' r='7.5' fill='%2316A34A' stroke='%23162B4D' stroke-width='1.8'/%3E%3Cpolyline points='10.8,28.2 13,30.4 17.4,25.8' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='48' r='8' fill='%23F43F5E' stroke='%23162B4D' stroke-width='1.8'/%3E%3Cline x1='46.6' y1='46.2' x2='53.4' y2='46.2' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='46.6' y1='49.8' x2='53.4' y2='49.8' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='52' y1='44' x2='48' y2='52' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
   <!-- SheetJS с поддержкой стилей при экспорте в Excel -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
@@ -107,7 +107,7 @@
     }
 
     .container {
-      max-width: 1620px;
+      max-width: 1740px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -162,7 +162,7 @@
     }
 
     .header-title h1 {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
       letter-spacing: -0.015em;
     }
@@ -179,12 +179,33 @@
       flex-wrap: wrap;
     }
 
+    .date-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+    }
+
+    .date-box input[type="date"] {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
     button {
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       border-radius: 9px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -221,7 +242,7 @@
     }
 
     button.btn-xs {
-      padding: 3px 9px;
+      padding: 4px 9px;
       font-size: 11.5px;
       border-radius: 7px;
     }
@@ -231,15 +252,15 @@
       cursor: not-allowed;
     }
 
-    /* Сетка карточек загрузки */
-    .grid-2 {
+    /* Сетка из 3 карточек источников */
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
-    @media (max-width: 1020px) {
-      .grid-2 {
+    @media (max-width: 1260px) {
+      .grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -248,16 +269,23 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
       transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -270,14 +298,14 @@
     }
 
     .card-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
     }
 
     .badge {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -309,7 +337,7 @@
     }
 
     .file-meta {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       margin-bottom: 10px;
       word-break: break-word;
@@ -329,12 +357,12 @@
       position: relative;
       border: 2px dashed var(--border);
       border-radius: 10px;
-      padding: 16px 14px;
+      padding: 14px 12px;
       text-align: center;
       background: var(--surface-2);
       cursor: pointer;
       transition: all 0.15s ease;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .dropzone:hover,
@@ -353,7 +381,7 @@
     }
 
     .dropzone p {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
@@ -361,33 +389,56 @@
       color: var(--primary);
     }
 
+    .url-preview {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      word-break: break-all;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .diag-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
     .settings-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .settings-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .field label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .field input {
       width: 100%;
-      padding: 6px 9px;
+      padding: 5px 8px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 12.5px;
+      border-radius: 7px;
+      font-size: 12px;
       color: var(--text);
       background: var(--surface-2);
       outline: none;
@@ -403,7 +454,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 18px;
+      padding: 11px 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -443,74 +494,75 @@
     /* Превью файлов */
     .preview-box {
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       overflow: hidden;
       background: var(--surface);
+      margin-top: auto;
     }
 
     .preview-title {
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
-      padding: 6px 10px;
-      font-size: 11.5px;
+      padding: 5px 9px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
     .preview-legend {
       display: flex;
-      gap: 9px;
+      gap: 7px;
       font-weight: 500;
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
     .legend-dot {
       display: inline-block;
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 2px;
-      margin-right: 4px;
+      margin-right: 3px;
       vertical-align: middle;
     }
 
     .preview-scroll {
       overflow-x: auto;
-      max-height: 215px;
+      max-height: 185px;
     }
 
     .preview-empty {
-      padding: 18px;
+      padding: 16px;
       text-align: center;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .preview-error {
-      padding: 13px 15px;
+      padding: 11px 13px;
       background: var(--danger-bg);
       color: var(--danger-text);
       border-left: 4px solid #dc2626;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
     }
 
     table.preview-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     table.preview-table th,
     table.preview-table td {
       border: 1px solid var(--border);
-      padding: 4px 7px;
+      padding: 3px 6px;
       text-align: left;
-      max-width: 170px;
+      max-width: 150px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -555,11 +607,24 @@
       opacity: 0.65;
     }
 
-    /* 6 KPI-карточек */
+    /* KPI сводка */
+    .kpi-section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
     .kpi-row {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .kpi-row + .kpi-section-title {
+      margin-top: 14px;
     }
 
     @media (max-width: 1120px) {
@@ -578,7 +643,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.15s ease;
     }
@@ -589,20 +654,20 @@
     }
 
     .kpi .label {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       font-weight: 600;
     }
 
     .kpi .val {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       margin-top: 2px;
       line-height: 1.2;
     }
 
     .kpi .sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -624,9 +689,9 @@
     }
 
     .pill {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -645,6 +710,14 @@
       border-color: var(--primary);
     }
 
+    .pill-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      align-self: center;
+      margin: 0 2px;
+    }
+
     .search-input {
       padding: 7px 12px;
       border-radius: 9px;
@@ -661,12 +734,12 @@
       background: var(--surface);
     }
 
-    /* Таблица результатов */
+    /* Единая таблица результатов */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 10px;
-      max-height: 68vh;
+      max-height: 70vh;
     }
 
     table.results-table {
@@ -680,7 +753,7 @@
       color: var(--muted);
       font-weight: 700;
       text-align: left;
-      padding: 10px;
+      padding: 10px 9px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
       position: sticky;
@@ -689,7 +762,7 @@
     }
 
     table.results-table td {
-      padding: 9px 10px;
+      padding: 8px 9px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
@@ -723,14 +796,14 @@
 
     .norm-code-hint {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       margin-top: 2px;
     }
 
     .name-cell {
-      min-width: 210px;
-      max-width: 310px;
+      min-width: 190px;
+      max-width: 280px;
       word-break: break-word;
     }
 
@@ -745,18 +818,55 @@
     }
 
     .diff-cell {
-      min-width: 220px;
-      max-width: 320px;
+      min-width: 250px;
+      max-width: 360px;
       word-break: break-word;
     }
 
     .diff-group {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       line-height: 1.45;
     }
 
     .diff-group:last-child {
       margin-bottom: 0;
+    }
+
+    .diff-source-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+      text-transform: uppercase;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .diff-actual-box {
+      margin-top: 5px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--info-border);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    .diff-actual-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--info-text);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .diff-actual-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .diff-label {
@@ -768,10 +878,10 @@
 
     .diff-chip {
       display: inline-block;
-      padding: 1px 6px;
+      padding: 1px 5px;
       margin: 1px 3px 1px 0;
       border-radius: 5px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       border: 1px solid transparent;
     }
@@ -826,9 +936,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       border: 1px solid transparent;
       white-space: nowrap;
@@ -839,12 +949,17 @@
     .st-missing { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
     .st-empty { background: var(--neutral-bg); color: var(--neutral-text); border-color: var(--neutral-border); }
 
+    .g-replace { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .g-fill { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .g-remove { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); }
+    .g-attrs { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+
     .pct-tag {
       display: inline-block;
-      margin-left: 5px;
+      margin-left: 4px;
       padding: 1px 6px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       background: var(--surface);
       color: var(--danger-text);
@@ -855,6 +970,24 @@
       background: var(--warn-bg);
       color: var(--warn-text);
       border-color: var(--warn-border);
+    }
+
+    .fsbc-cell {
+      min-width: 195px;
+      max-width: 250px;
+      font-size: 11.5px;
+    }
+
+    .fsbc-codes {
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+    }
+
+    .fsbc-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--muted);
     }
 
     /* Пагинация */
@@ -921,6 +1054,88 @@
       color: #e2e8f0;
     }
 
+    /* Модальное окно ссылки на справочник ФСБЦ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 580px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .modal-field input[type="url"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .modal-field input[type="url"]:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -932,7 +1147,7 @@
     <header>
       <div class="header-title">
         <div class="title-row">
-          <!-- Иконка приложения: МТРиО (зелёный лист) ↔ Спецификация (синий лист) + лупа сканирования -->
+          <!-- Иконка приложения -->
           <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
             <defs>
               <linearGradient id="appIconBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -941,7 +1156,6 @@
               </linearGradient>
             </defs>
             <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#appIconBg)" />
-            <!-- Лист справочника МТРиО -->
             <g transform="rotate(-6 23 28)">
               <rect x="11" y="11" width="24" height="32" rx="3.5" fill="#F8FAFC" />
               <path d="M11 14.5A3.5 3.5 0 0 1 14.5 11h17A3.5 3.5 0 0 1 35 14.5V18H11v-3.5z" fill="#16A34A" />
@@ -949,7 +1163,6 @@
               <rect x="14" y="27" width="18" height="2.2" rx="1" fill="#86EFAC" />
               <rect x="14" y="32" width="14" height="2.2" rx="1" fill="#CBD5E1" />
             </g>
-            <!-- Лист Спецификации -->
             <g transform="rotate(5 41 35)">
               <rect x="28" y="18" width="25" height="33" rx="3.5" fill="#FFFFFF" />
               <path d="M28 21.5A3.5 3.5 0 0 1 31.5 18h18A3.5 3.5 0 0 1 53 21.5V25H28v-3.5z" fill="#2563EB" />
@@ -957,99 +1170,129 @@
               <rect x="31" y="34" width="19" height="2.2" rx="1" fill="#FDA4AF" />
               <rect x="31" y="39" width="15" height="2.2" rx="1" fill="#CBD5E1" />
             </g>
-            <!-- Центральная лупа -->
             <circle cx="32" cy="32" r="10.5" fill="#38BDF8" fill-opacity="0.22" stroke="#E2E8F0" stroke-width="2.6" />
             <line x1="39.5" y1="39.5" x2="45.5" y2="45.5" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" />
-            <!-- Бейдж совпадения (✓) -->
             <circle cx="14" cy="28" r="7.5" fill="#16A34A" stroke="#162B4D" stroke-width="1.8" />
             <polyline points="10.8,28.2 13,30.4 17.4,25.8" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Бейдж расхождения (≠) -->
             <circle cx="50" cy="48" r="8" fill="#F43F5E" stroke="#162B4D" stroke-width="1.8" />
             <line x1="46.6" y1="46.2" x2="53.4" y2="46.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
             <line x1="46.6" y1="49.8" x2="53.4" y2="49.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
             <line x1="52" y1="44" x2="48" y2="52" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
           </svg>
-          <h1>Сравнение спецификации со справочником МТРиО</h1>
+          <h1>Комплексная проверка спецификации: МТРиО + ФСБЦ</h1>
         </div>
-        <p>Локальная сверка кодов, наименований и единиц измерения с кэшированием справочника на 7 дней</p>
+        <p>Единая сверка наименований и ед. изм. по Справочнику МТРиО (кэш 7 дней) и кодов ФСБЦ по справочнику МДМ ↔ ФСБЦ</p>
       </div>
 
       <div class="header-controls">
-        <button id="btnCompare" class="btn-primary" disabled>Сравнить таблицы</button>
-        <button id="btnExport" class="btn-accent" disabled>Отчёт в Excel (.xlsx)</button>
+        <div class="date-box" title="Контрольная дата для проверки срока действия позиций справочника МДМ ↔ ФСБЦ">
+          <span>Контрольная дата ФСБЦ:</span>
+          <input type="date" id="controlDateInput" />
+        </div>
+        <button id="btnCompare" class="btn-primary" disabled>Проверить спецификацию</button>
+        <button id="btnExportReport" class="btn-accent" disabled>Отчёт сверки (.xlsx)</button>
+        <button id="btnExportMarked" class="btn-accent" disabled>Исходная СО с подсветкой (.xlsx)</button>
         <button id="themeBtn" title="Переключить тему">Тёмная тема</button>
       </div>
     </header>
 
-    <!-- Блоки загрузки файлов -->
-    <div class="grid-2">
-      <!-- 1. Справочник МТРиО -->
-      <div class="card">
+    <!-- 3 блока источников: 1. Справочник МТРиО, 2. Справочник МДМ ↔ ФСБЦ, 3. Спецификация -->
+    <div class="grid-3">
+      <!-- 1. Справочник МТРиО (кэш 7 дней) -->
+      <div class="card" id="mtrioCard">
         <div class="card-header">
           <span class="card-title">1. Справочник МТРиО</span>
           <div class="card-header-right">
-            <span id="refBadge" class="badge warn">Не загружен</span>
-            <button id="btnClearRefCache" class="btn-xs" title="Удалить сохранённый справочник из кэша браузера" disabled>Очистить кэш</button>
+            <span id="mtrioBadge" class="badge warn">Не загружен</span>
+            <button id="btnClearMtrioCache" class="btn-xs" title="Очистить кэш справочника МТРиО" disabled>Очистить кэш</button>
           </div>
         </div>
-        <div id="refMeta" class="file-meta">Загрузите файл справочника (.xlsx, .xls, .csv) — он сохранится в кэше браузера на 7 дней</div>
+        <div id="mtrioMeta" class="file-meta">Загрузите справочник МТРиО (.xlsx) — он сохранится в кэше браузера на 7 дней</div>
 
-        <div class="dropzone" id="refDropzone">
-          <input type="file" id="refFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" />
-          <p>Перетащите файл справочника <strong>.xlsx</strong> сюда или <strong>нажмите для выбора</strong></p>
+        <div class="dropzone" id="mtrioDropzone">
+          <input type="file" id="mtrioFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" />
+          <p>Перетащите <strong>Справочник МТРиО</strong> сюда или <strong>выберите файл</strong></p>
         </div>
 
         <div class="settings-row">
           <div class="field">
-            <label for="refCodeCol">Код</label>
-            <input type="text" id="refCodeCol" value="A" placeholder="A" />
+            <label for="mtrioCodeCol">Код</label>
+            <input type="text" id="mtrioCodeCol" value="A" placeholder="A" />
           </div>
           <div class="field">
-            <label for="refNameCol">Наименование</label>
-            <input type="text" id="refNameCol" value="B" placeholder="B" />
+            <label for="mtrioNameCol">Наименование</label>
+            <input type="text" id="mtrioNameCol" value="B" placeholder="B" />
           </div>
           <div class="field">
-            <label for="refUnitCol">Ед. изм.</label>
-            <input type="text" id="refUnitCol" value="C" placeholder="C" />
+            <label for="mtrioUnitCol">Ед. изм.</label>
+            <input type="text" id="mtrioUnitCol" value="C" placeholder="C" />
           </div>
           <div class="field">
-            <label for="refHeaderRows">Строк шапки</label>
-            <input type="number" id="refHeaderRows" value="2" min="0" max="100" />
+            <label for="mtrioHeaderRows">Шапка</label>
+            <input type="number" id="mtrioHeaderRows" value="2" min="0" max="100" />
           </div>
         </div>
 
         <div class="preview-box">
           <div class="preview-title">
-            <span>Превью (первые 8 строк)</span>
+            <span>Превью (8 строк)</span>
             <div class="preview-legend">
               <span><i class="legend-dot" style="background:var(--info-bg);border:1px solid var(--info-border);"></i>Код</span>
               <span><i class="legend-dot" style="background:var(--ok-bg);border:1px solid var(--ok-border);"></i>Наим.</span>
-              <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.изм.</span>
-              <span><i class="legend-dot" style="background:var(--neutral-bg);border:1px solid var(--neutral-border);"></i>Шапка</span>
+              <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.</span>
             </div>
           </div>
-          <div id="refPreview" class="preview-scroll">
-            <div class="preview-empty">Загрузите файл для предпросмотра структуры</div>
+          <div id="mtrioPreview" class="preview-scroll">
+            <div class="preview-empty">Загрузите файл для предпросмотра</div>
           </div>
         </div>
       </div>
 
-      <!-- 2. Спецификация -->
-      <div class="card">
+      <!-- 2. Справочник соответствий МДМ ↔ ФСБЦ (логика из index 8.html) -->
+      <div class="card" id="fsbcCard">
         <div class="card-header">
-          <span class="card-title">2. Спецификация</span>
+          <span class="card-title">2. Справочник МДМ ↔ ФСБЦ</span>
+          <span id="fsbcBadge" class="badge warn">Не загружен</span>
+        </div>
+        <div id="fsbcMeta" class="file-meta">
+          Перетащите справочник <strong>.xlsx</strong> сюда, выберите файл или обновите из репозитория (сохраняется в браузере).
+        </div>
+
+        <div class="dropzone" id="fsbcDropzone">
+          <input type="file" id="fsbcFileInput" accept=".xlsx,.xls,.xlsm,.xlsb" />
+          <p>Перетащите <strong>Справочник ФСБЦ</strong> сюда или <strong>выберите файл</strong></p>
+        </div>
+
+        <div class="url-preview">
+          <span id="activeCloudUrlDisplay" class="mono"></span>
+          <button id="openUrlModalBtn" class="btn-xs">Изменить ссылку</button>
+        </div>
+
+        <div class="btn-row">
+          <button id="uploadFsbcBtn" class="btn-xs btn-primary">Выбрать файл</button>
+          <button id="fetchCloudFsbcBtn" class="btn-xs">Обновить из репозитория</button>
+          <button id="clearFsbcBtn" class="btn-xs" disabled>Очистить базу</button>
+        </div>
+
+        <div id="fsbcDiagNote" class="diag-note"></div>
+      </div>
+
+      <!-- 3. Спецификация проекта -->
+      <div class="card" id="specCard">
+        <div class="card-header">
+          <span class="card-title">3. Спецификация проекта</span>
           <span id="specBadge" class="badge">Ожидание файла</span>
         </div>
-        <div id="specMeta" class="file-meta">Загрузите файл спецификации (.xlsx, .xls, .csv)</div>
+        <div id="specMeta" class="file-meta">Загрузите проверяемую спецификацию (.xlsx, .xls)</div>
 
         <div class="dropzone" id="specDropzone">
           <input type="file" id="specFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" />
-          <p>Перетащите файл спецификации <strong>.xlsx</strong> сюда или <strong>нажмите для выбора</strong></p>
+          <p>Перетащите файл <strong>Спецификации</strong> сюда или <strong>выберите файл</strong></p>
         </div>
 
         <div class="settings-row">
           <div class="field">
-            <label for="specCodeCol">Код</label>
+            <label for="specCodeCol">Код МДМ</label>
             <input type="text" id="specCodeCol" value="D" placeholder="D" />
           </div>
           <div class="field">
@@ -1061,23 +1304,22 @@
             <input type="text" id="specUnitCol" value="F" placeholder="F" />
           </div>
           <div class="field">
-            <label for="specHeaderRows">Строк шапки</label>
+            <label for="specHeaderRows">Шапка</label>
             <input type="number" id="specHeaderRows" value="1" min="0" max="100" />
           </div>
         </div>
 
         <div class="preview-box">
           <div class="preview-title">
-            <span>Превью (первые 8 строк)</span>
+            <span>Превью (8 строк)</span>
             <div class="preview-legend">
               <span><i class="legend-dot" style="background:var(--info-bg);border:1px solid var(--info-border);"></i>Код</span>
               <span><i class="legend-dot" style="background:var(--ok-bg);border:1px solid var(--ok-border);"></i>Наим.</span>
-              <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.изм.</span>
-              <span><i class="legend-dot" style="background:var(--neutral-bg);border:1px solid var(--neutral-border);"></i>Шапка</span>
+              <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.</span>
             </div>
           </div>
           <div id="specPreview" class="preview-scroll">
-            <div class="preview-empty">Загрузите файл для предпросмотра структуры</div>
+            <div class="preview-empty">Загрузите файл для предпросмотра</div>
           </div>
         </div>
       </div>
@@ -1085,60 +1327,102 @@
 
     <!-- Настройка слов-исключений -->
     <div class="exceptions-bar">
-      <label for="stopWordsInput">Слова-исключения при сравнении:</label>
+      <label for="stopWordsInput">Слова-исключения при сравнении с МТРиО:</label>
       <input type="text" id="stopWordsInput" value="электропайп" placeholder="Введите слова через запятую..." />
-      <span class="exceptions-hint">Эти слова игнорируются в наименованиях обеих таблиц и не вызывают расхождений</span>
+      <span class="exceptions-hint">Эти слова игнорируются в наименованиях и не вызывают расхождений</span>
     </div>
 
-    <!-- KPI сводка (6 карточек) -->
+    <!-- KPI сводка по обоим справочникам -->
     <div class="card hidden" id="summaryCard">
+      <div class="kpi-section-title">1. Сверка наименований и единиц измерения со Справочником МТРиО</div>
       <div class="kpi-row">
         <div class="kpi" data-filter="all">
           <div class="label">Всего в спецификации</div>
           <div class="val" id="statTotal">0</div>
           <div class="sub">строк без шапки</div>
         </div>
-        <div class="kpi" data-filter="match">
-          <div class="label">✓ Совпадает</div>
-          <div class="val" id="statMatch" style="color:var(--ok-text);">0</div>
-          <div class="sub" id="statMatchPct">0%</div>
+        <div class="kpi" data-filter="mtrio_match">
+          <div class="label">✓ Совпадает с МТРиО</div>
+          <div class="val" id="statMtrioMatch" style="color:var(--ok-text);">0</div>
+          <div class="sub" id="statMtrioMatchPct">0%</div>
         </div>
-        <div class="kpi" data-filter="diff">
-          <div class="label">≠ Расхождение</div>
-          <div class="val" id="statDiff" style="color:var(--danger-text);">0</div>
-          <div class="sub" id="statDiffPct">0%</div>
+        <div class="kpi" data-filter="mtrio_diff">
+          <div class="label">≠ Расхождение с МТРиО</div>
+          <div class="val" id="statMtrioDiff" style="color:var(--danger-text);">0</div>
+          <div class="sub" id="statMtrioDiffPct">0%</div>
         </div>
-        <div class="kpi" data-filter="missing">
-          <div class="label">✗ Нет в справочнике</div>
-          <div class="val" id="statMissing" style="color:var(--danger-text);">0</div>
-          <div class="sub" id="statMissingPct">0%</div>
+        <div class="kpi" data-filter="mtrio_missing">
+          <div class="label">✗ Нет в МТРиО</div>
+          <div class="val" id="statMtrioMissing" style="color:var(--danger-text);">0</div>
+          <div class="sub" id="statMtrioMissingPct">0%</div>
         </div>
-        <div class="kpi" data-filter="empty">
-          <div class="label">— Пустой код</div>
-          <div class="val" id="statEmpty" style="color:var(--neutral-text);">0</div>
-          <div class="sub" id="statEmptyPct">0%</div>
+        <div class="kpi" data-filter="mtrio_empty">
+          <div class="label">— Пустой код МДМ</div>
+          <div class="val" id="statMtrioEmpty" style="color:var(--neutral-text);">0</div>
+          <div class="sub" id="statMtrioEmptyPct">0%</div>
         </div>
-        <div class="kpi" data-filter="onlyref">
-          <div class="label">Только в справочнике</div>
-          <div class="val" id="statOnlyRef" style="color:var(--purple-text);">0</div>
+        <div class="kpi" data-filter="only_mtrio">
+          <div class="label">Только в МТРиО</div>
+          <div class="val" id="statOnlyMtrio" style="color:var(--purple-text);">0</div>
           <div class="sub">не использованы</div>
+        </div>
+      </div>
+
+      <div class="kpi-section-title">2. Сверка кодов и атрибутов ФСБЦ (по справочнику МДМ ↔ ФСБЦ)</div>
+      <div class="kpi-row">
+        <div class="kpi" data-filter="any_issue">
+          <div class="label">Все отклонения (МТРиО + ФСБЦ)</div>
+          <div class="val" id="statAnyIssue" style="color:var(--danger-text);">0</div>
+          <div class="sub">подсвечены розовым</div>
+        </div>
+        <div class="kpi" data-filter="fsbc_ok">
+          <div class="label">✓ ФСБЦ корректно</div>
+          <div class="val" id="statFsbcOk" style="color:var(--ok-text);">0</div>
+          <div class="sub">совпали / норма</div>
+        </div>
+        <div class="kpi" data-filter="REPLACE_CODE">
+          <div class="label">Замена кода ФСБЦ</div>
+          <div class="val" id="statFsbcReplace" style="color:var(--danger-text);">0</div>
+          <div class="sub">неверный код ФСБЦ</div>
+        </div>
+        <div class="kpi" data-filter="FILL_FSBC">
+          <div class="label">Заполнить ФСБЦ</div>
+          <div class="val" id="statFsbcFill" style="color:var(--warn-text);">0</div>
+          <div class="sub">в справ. есть ФСБЦ</div>
+        </div>
+        <div class="kpi" data-filter="REMOVE_FSBC">
+          <div class="label">Убрать / заменить ФСБЦ</div>
+          <div class="val" id="statFsbcRemove" style="color:var(--purple-text);">0</div>
+          <div class="sub">код закрыт / отсутствует</div>
+        </div>
+        <div class="kpi" data-filter="ATTRS">
+          <div class="label">Корр. атрибутов ФСБЦ</div>
+          <div class="val" id="statFsbcAttrs" style="color:var(--info-text);">0</div>
+          <div class="sub">ед. изм. / Кпер / наим.</div>
         </div>
       </div>
     </div>
 
-    <!-- Таблица результатов -->
+    <!-- Единая таблица результатов -->
     <div class="card hidden" id="resultsCard">
       <div class="toolbar">
         <div class="filter-pills" id="filterPills">
           <button class="pill active" data-filter="all">Все (0)</button>
-          <button class="pill" data-filter="match">✓ Совпадает (0)</button>
-          <button class="pill" data-filter="diff">≠ Расхождение (0)</button>
-          <button class="pill" data-filter="missing">✗ Нет в справочнике (0)</button>
-          <button class="pill" data-filter="empty">— Пустой код (0)</button>
-          <button class="pill" data-filter="onlyref">Только в справочнике (0)</button>
+          <button class="pill" data-filter="any_issue">Все расхождения (0)</button>
+          <span class="pill-divider"></span>
+          <button class="pill" data-filter="mtrio_match">✓ МТРиО совп. (0)</button>
+          <button class="pill" data-filter="mtrio_diff">≠ МТРиО расх. (0)</button>
+          <button class="pill" data-filter="mtrio_missing">✗ Нет в МТРиО (0)</button>
+          <button class="pill" data-filter="mtrio_empty">— Пустой код (0)</button>
+          <button class="pill" data-filter="only_mtrio">Только в МТРиО (0)</button>
+          <span class="pill-divider"></span>
+          <button class="pill" data-filter="REPLACE_CODE">Замена ФСБЦ (0)</button>
+          <button class="pill" data-filter="FILL_FSBC">Заполнить ФСБЦ (0)</button>
+          <button class="pill" data-filter="REMOVE_FSBC">Убрать ФСБЦ (0)</button>
+          <button class="pill" data-filter="ATTRS">Атрибуты ФСБЦ (0)</button>
         </div>
 
-        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по коду, названию, причине..." />
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по коду МДМ, ФСБЦ, названию, причине..." />
       </div>
 
       <div class="table-wrap">
@@ -1159,7 +1443,7 @@
     </div>
 
     <footer>
-      Сверка таблиц Excel: Справочник МТРиО ↔ Спецификация &bull; Все вычисления выполняются локально в браузере
+      Комплексная проверка спецификации: Справочник МТРиО + Справочник МДМ ↔ ФСБЦ &bull; Все вычисления выполняются локально в браузере
     </footer>
   </div>
 
@@ -1169,18 +1453,50 @@
     <div class="tt-body" id="normTooltipBody"></div>
   </div>
 
+  <!-- Модальное окно редактирования ссылки на справочник МДМ ↔ ФСБЦ -->
+  <div class="modal-backdrop" id="urlModalBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="urlModalTitle">
+      <div class="modal-header">
+        <h2 id="urlModalTitle">Ссылка на справочник МДМ ↔ ФСБЦ</h2>
+        <button id="closeUrlModalBtn" class="btn-xs">✕</button>
+      </div>
+      <div class="modal-field">
+        <label for="cloudUrlInput">Прямая ссылка на справочник (.xlsx, например raw.githubusercontent.com)</label>
+        <input type="url" id="cloudUrlInput" placeholder="https://raw.githubusercontent.com/airatsaid/specification_check/main/spravochnik.xlsx" />
+      </div>
+      <p class="modal-hint">
+        По умолчанию используется <code>raw.githubusercontent.com</code> — при обновлении <code>spravochnik.xlsx</code> в репозитории под тем же именем ссылка не меняется и поддерживает прямой CORS-запрос из браузера.
+      </p>
+      <div class="modal-actions">
+        <button id="resetCloudUrlBtn">Сбросить по умолчанию</button>
+        <button id="saveCloudUrlBtn">Сохранить</button>
+        <button id="saveAndFetchUrlBtn" class="btn-primary">Сохранить и скачать</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
 
-      // Предотвращаем случайное открытие перетаскиваемого файла браузером
+      // Предотвращаем открытие перетаскиваемых файлов браузером вне зон загрузки
       window.addEventListener('dragover', (e) => e.preventDefault());
       window.addEventListener('drop', (e) => e.preventDefault());
 
       // =========================================================================
-      // ПЕРЕКЛЮЧЕНИЕ ТЕМЫ (СВЕТЛАЯ / ТЁМНАЯ)
+      // КОНСТАНТЫ И ТЕМА ОФОРМЛЕНИЯ
       // =========================================================================
-      const STORAGE_KEY_THEME = 'mtrio_compare_theme_v2';
+      const DEFAULT_CLOUD_REF_URL = 'https://raw.githubusercontent.com/airatsaid/specification_check/main/spravochnik.xlsx';
+      const STORAGE_KEY_URL = 'fsbc_checker_repo_url_v1';
+      const STORAGE_KEY_THEME = 'mtrio_fsbc_unified_theme_v2';
+
+      // Настройки IndexedDB (отдельные хранилища для Справочника МТРиО с TTL 7 дней и Справочника ФСБЦ)
+      const DB_NAME = 'UnifiedSpecCheckerDB_v2';
+      const STORE_MTRIO = 'mtrioStore';
+      const STORE_FSBC = 'fsbcStore';
+      const MTRIO_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // Ровно 7 дней
+
+      // Переключение светлой / тёмной темы
       const themeBtn = document.getElementById('themeBtn');
       const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'light';
       document.documentElement.setAttribute('data-theme', savedTheme);
@@ -1194,97 +1510,110 @@
         themeBtn.textContent = next === 'dark' ? 'Светлая тема' : 'Тёмная тема';
       });
 
-      // =========================================================================
-      // ЛОКАЛЬНЫЙ КЭШ СПРАВОЧНИКА МТРиО В INDEXEDDB (СРОК ХРАНЕНИЯ — 7 ДНЕЙ)
-      // =========================================================================
-      const REF_CACHE_DB = 'MtrioRefCacheDB_v1';
-      const REF_CACHE_STORE = 'reference';
-      const REF_CACHE_KEY = 'mtrio_latest';
-      const REF_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // Ровно 7 суток
+      // Контрольная дата ФСБЦ
+      const controlDateInput = document.getElementById('controlDateInput');
+      function getTodayLocalISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      controlDateInput.value = getTodayLocalISO();
 
-      function openRefCacheDB() {
+      // URL репозитория для справочника ФСБЦ
+      function getCloudUrl() {
+        const saved = localStorage.getItem(STORAGE_KEY_URL);
+        return (saved && saved.trim()) ? saved.trim() : DEFAULT_CLOUD_REF_URL;
+      }
+
+      function setCloudUrl(url) {
+        const clean = (url || '').trim();
+        if (!clean || clean === DEFAULT_CLOUD_REF_URL) {
+          localStorage.removeItem(STORAGE_KEY_URL);
+        } else {
+          localStorage.setItem(STORAGE_KEY_URL, clean);
+        }
+        renderCloudUrlDisplay();
+      }
+
+      function renderCloudUrlDisplay() {
+        const el = document.getElementById('activeCloudUrlDisplay');
+        if (el) el.textContent = getCloudUrl();
+      }
+      renderCloudUrlDisplay();
+
+      // =========================================================================
+      // INDEXEDDB ДЛЯ ХРАНЕНИЯ ОБЕИХ БАЗ
+      // =========================================================================
+      function openAppDB() {
         return new Promise((resolve, reject) => {
           if (typeof indexedDB === 'undefined') {
-            reject(new Error('IndexedDB не поддерживается браузером'));
+            reject(new Error('IndexedDB не поддерживается'));
             return;
           }
-          const req = indexedDB.open(REF_CACHE_DB, 1);
+          const req = indexedDB.open(DB_NAME, 1);
           req.onupgradeneeded = () => {
             const db = req.result;
-            if (!db.objectStoreNames.contains(REF_CACHE_STORE)) {
-              db.createObjectStore(REF_CACHE_STORE);
-            }
+            if (!db.objectStoreNames.contains(STORE_MTRIO)) db.createObjectStore(STORE_MTRIO);
+            if (!db.objectStoreNames.contains(STORE_FSBC)) db.createObjectStore(STORE_FSBC);
           };
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => reject(req.error);
         });
       }
 
-      async function saveRefToCache(payload) {
+      async function dbPut(storeName, key, payload) {
         try {
-          const db = await openRefCacheDB();
+          const db = await openAppDB();
           await new Promise((resolve, reject) => {
-            const tx = db.transaction(REF_CACHE_STORE, 'readwrite');
-            tx.objectStore(REF_CACHE_STORE).put(payload, REF_CACHE_KEY);
+            const tx = db.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).put(payload, key);
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error);
           });
           db.close();
           return true;
         } catch (err) {
-          console.warn('Не удалось сохранить справочник в кэш IndexedDB:', err);
+          console.warn(`Ошибка записи в IndexedDB (${storeName}):`, err);
           return false;
         }
       }
 
-      async function loadRefFromCache() {
+      async function dbGet(storeName, key) {
         try {
-          const db = await openRefCacheDB();
-          const record = await new Promise((resolve, reject) => {
-            const tx = db.transaction(REF_CACHE_STORE, 'readonly');
-            const req = tx.objectStore(REF_CACHE_STORE).get(REF_CACHE_KEY);
+          const db = await openAppDB();
+          const res = await new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).get(key);
             req.onsuccess = () => resolve(req.result || null);
             req.onerror = () => reject(req.error);
           });
           db.close();
-          return record;
+          return res;
         } catch (err) {
-          console.warn('Не удалось прочитать справочник из кэша IndexedDB:', err);
+          console.warn(`Ошибка чтения из IndexedDB (${storeName}):`, err);
           return null;
         }
       }
 
-      async function clearRefCache() {
+      async function dbDelete(storeName, key) {
         try {
-          const db = await openRefCacheDB();
+          const db = await openAppDB();
           await new Promise((resolve, reject) => {
-            const tx = db.transaction(REF_CACHE_STORE, 'readwrite');
-            tx.objectStore(REF_CACHE_STORE).delete(REF_CACHE_KEY);
+            const tx = db.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).delete(key);
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error);
           });
           db.close();
         } catch (err) {
-          console.warn('Ошибка очистки кэша IndexedDB:', err);
+          console.warn(`Ошибка очистки IndexedDB (${storeName}):`, err);
         }
-      }
-
-      function formatDateTime(ts) {
-        const d = new Date(ts);
-        return d.toLocaleString('ru-RU', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        });
       }
 
       // =========================================================================
       // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
       // =========================================================================
       const state = {
-        ref: {
+        mtrio: {
           fileName: null,
           sheetName: null,
           rows: null,
@@ -1293,15 +1622,35 @@
           fromCache: false,
           cacheNotice: null
         },
+        fsbc: {
+          fileName: null,
+          uploadedAt: null,
+          rows: null
+        },
         spec: {
           fileName: null,
           sheetName: null,
           rows: null,
-          error: null
+          error: null,
+          headerRowIdx: 0,
+          colMap: null
         },
-        comparison: [],
-        onlyInRef: [],
-        stats: { total: 0, match: 0, diff: 0, missing: 0, empty: 0, onlyref: 0 },
+        unifiedRows: [],
+        onlyInMtrio: [],
+        stats: {
+          total: 0,
+          mtrioMatch: 0,
+          mtrioDiff: 0,
+          mtrioMissing: 0,
+          mtrioEmpty: 0,
+          onlyMtrio: 0,
+          anyIssue: 0,
+          fsbcOk: 0,
+          fsbcReplace: 0,
+          fsbcFill: 0,
+          fsbcRemove: 0,
+          fsbcAttrs: 0
+        },
         activeFilter: 'all',
         searchQuery: '',
         page: 1,
@@ -1309,17 +1658,32 @@
       };
 
       const els = {
-        refDropzone: document.getElementById('refDropzone'),
-        refFileInput: document.getElementById('refFileInput'),
-        refCodeCol: document.getElementById('refCodeCol'),
-        refNameCol: document.getElementById('refNameCol'),
-        refUnitCol: document.getElementById('refUnitCol'),
-        refHeaderRows: document.getElementById('refHeaderRows'),
-        refBadge: document.getElementById('refBadge'),
-        refMeta: document.getElementById('refMeta'),
-        refPreview: document.getElementById('refPreview'),
-        btnClearRefCache: document.getElementById('btnClearRefCache'),
+        // МТРиО
+        mtrioCard: document.getElementById('mtrioCard'),
+        mtrioDropzone: document.getElementById('mtrioDropzone'),
+        mtrioFileInput: document.getElementById('mtrioFileInput'),
+        mtrioCodeCol: document.getElementById('mtrioCodeCol'),
+        mtrioNameCol: document.getElementById('mtrioNameCol'),
+        mtrioUnitCol: document.getElementById('mtrioUnitCol'),
+        mtrioHeaderRows: document.getElementById('mtrioHeaderRows'),
+        mtrioBadge: document.getElementById('mtrioBadge'),
+        mtrioMeta: document.getElementById('mtrioMeta'),
+        mtrioPreview: document.getElementById('mtrioPreview'),
+        btnClearMtrioCache: document.getElementById('btnClearMtrioCache'),
 
+        // ФСБЦ
+        fsbcCard: document.getElementById('fsbcCard'),
+        fsbcDropzone: document.getElementById('fsbcDropzone'),
+        fsbcFileInput: document.getElementById('fsbcFileInput'),
+        fsbcBadge: document.getElementById('fsbcBadge'),
+        fsbcMeta: document.getElementById('fsbcMeta'),
+        fsbcDiagNote: document.getElementById('fsbcDiagNote'),
+        uploadFsbcBtn: document.getElementById('uploadFsbcBtn'),
+        fetchCloudFsbcBtn: document.getElementById('fetchCloudFsbcBtn'),
+        clearFsbcBtn: document.getElementById('clearFsbcBtn'),
+
+        // Спецификация
+        specCard: document.getElementById('specCard'),
         specDropzone: document.getElementById('specDropzone'),
         specFileInput: document.getElementById('specFileInput'),
         specCodeCol: document.getElementById('specCodeCol'),
@@ -1333,7 +1697,8 @@
         stopWordsInput: document.getElementById('stopWordsInput'),
 
         btnCompare: document.getElementById('btnCompare'),
-        btnExport: document.getElementById('btnExport'),
+        btnExportReport: document.getElementById('btnExportReport'),
+        btnExportMarked: document.getElementById('btnExportMarked'),
 
         summaryCard: document.getElementById('summaryCard'),
         resultsCard: document.getElementById('resultsCard'),
@@ -1354,7 +1719,6 @@
       // =========================================================================
       // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
       // =========================================================================
-
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
         return String(str)
@@ -1363,6 +1727,16 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function formatDateTime(ts) {
+        return new Date(ts).toLocaleString('ru-RU', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
       }
 
       function colLetterToIndex(letter) {
@@ -1418,234 +1792,8 @@
       }
 
       // =========================================================================
-      // КРИТИЧЕСКАЯ ЛОГИКА: НОРМАЛИЗАЦИЯ КОДА, НАИМЕНОВАНИЯ И ЕД. ИЗМ.
+      // НАДЁЖНОЕ ЧТЕНИЕ EXCEL (DENSE MODE + ОБХОД БИТОГО <dimension>)
       // =========================================================================
-
-      /**
-       * Нормализация кода материала/позиции перед сопоставлением.
-       *
-       * Правила очистки:
-       * 1. Удаляем все пробельные символы (обычные пробелы, табуляции, неразрывные \u00A0).
-       * 2. Удаляем хвостовые ".0", ".00" и т.п. (если Excel сохранил код как число с дробной частью).
-       * 3. Удаляем ведущие нули ("0000081124" -> "81124"), сохраняя "0", если весь код состоял из нулей.
-       *
-       * @param {*} rawValue - Исходное значение из ячейки Excel.
-       * @returns {string} Нормализованный код.
-       */
-      function normalizeCode(rawValue) {
-        if (rawValue === null || rawValue === undefined) return '';
-
-        let code = String(rawValue).replace(/[\s\u00A0]+/g, '');
-        if (code === '') return '';
-
-        code = code.replace(/\.0+$/, '');
-
-        const startsWithZero = code.startsWith('0');
-        code = code.replace(/^0+/, '');
-
-        if (code === '' && startsWithZero) {
-          return '0';
-        }
-
-        return code;
-      }
-
-      /**
-       * Карта визуально одинаковых латинских и кириллических букв (омоглифов).
-       * Приводим латинские символы к кириллическим аналогам, чтобы разная раскладка
-       * ("3x25" и "3х25", "CAS" и "САS", "mm" и "мм") не вызывала ложных расхождений.
-       */
-      const LATIN_TO_CYR_MAP = {
-        a: 'а',
-        c: 'с',
-        e: 'е',
-        h: 'н',
-        k: 'к',
-        m: 'м',
-        o: 'о',
-        p: 'р',
-        t: 'т',
-        x: 'х'
-      };
-
-      function unifyHomoglyphs(str) {
-        return str.replace(/[acehkmoptx]/g, ch => LATIN_TO_CYR_MAP[ch] || ch);
-      }
-
-      /**
-       * Формирует множество нормализованных слов-исключений из текстового поля интерфейса
-       * (по умолчанию содержит слово "электропайп").
-       */
-      function getStopWordsSet() {
-        const raw = els.stopWordsInput ? els.stopWordsInput.value : 'электропайп';
-        const set = new Set();
-        if (!raw) return set;
-
-        const tokens = String(raw)
-          .toLowerCase()
-          .replace(/ё/g, 'е')
-          .split(/[,;\s\u00A0]+/);
-
-        for (const t of tokens) {
-          const cleaned = unifyHomoglyphs(t).replace(/^[\p{P}]+|[\p{P}]+$/gu, '');
-          if (cleaned) set.add(cleaned);
-        }
-        return set;
-      }
-
-      /**
-       * Умная нормализация наименования для сравнения как множества слов (без учёта порядка).
-       *
-       * Правила очистки:
-       * 1. Приводим строку к нижнему регистру, заменяем "ё" на "е" и удаляем неразрывные/лишние пробелы.
-       * 2. Унифицируем визуально одинаковые латинские и кириллические буквы ("x" -> "х", "c" -> "с" и т.д.).
-       * 3. Разделяем пробелом склеенные префиксы стандартов перед цифрами:
-       *    "ГОСТ30136-95" -> "гост 30136-95", "ТУ16-505" -> "ту 16-505".
-       * 4. Разделяем пробелом единицы измерения, приклеенные вплотную к числам:
-       *    "2380х400х580мм" -> "2380х400х580 мм", "100х100х4мм" -> "100х100х4 мм", "0,4кВ" -> "0,4 кв".
-       * 5. Заменяем дефисы и тире ("-", "–", "—") на пробелы, чтобы варианты
-       *    "СЕ 15-150-СКАТ" и "СЕ 15-150 СКАТ" формировали одинаковый набор слов.
-       * 6. Обрезаем знаки препинания СТРОГО по краям каждого слова (^[\p{P}]+|[\p{P}]+$),
-       *    сохраняя знаки внутри слов (например, запятую в "3х2,5" или "16,0").
-       * 7. Исключаем слова из списка исключений (по умолчанию "электропайп").
-       * 8. Формируем множество уникальных слов (Set) и отсортированную строку для тултипа.
-       *
-       * @param {*} rawValue - Исходное наименование.
-       * @param {Set<string>} stopWordsSet - Множество игнорируемых слов.
-       * @returns {{ wordsSet: Set<string>, sortedString: string }}
-       */
-      function normalizeName(rawValue, stopWordsSet = new Set()) {
-        if (rawValue === null || rawValue === undefined) {
-          return { wordsSet: new Set(), sortedString: '' };
-        }
-
-        // 1. Нижний регистр, ё -> е, нормализация пробелов (включая \u00A0)
-        let cleaned = String(rawValue)
-          .toLowerCase()
-          .replace(/ё/g, 'е')
-          .replace(/[\s\u00A0]+/g, ' ')
-          .trim();
-
-        if (cleaned === '') {
-          return { wordsSet: new Set(), sortedString: '' };
-        }
-
-        // 2. Унификация латинских и кириллических букв-двойников
-        cleaned = unifyHomoglyphs(cleaned);
-
-        // 3. Отделяем пробелом склеенные префиксы стандартов перед цифрами (ГОСТ30136 -> гост 30136)
-        cleaned = cleaned.replace(/(^|[\s(\["«])(гост|ту|ост|дин|din|isо|исо|ен)(\d)/giu, '$1$2 $3');
-
-        // 4. Отделяем пробелом приклеенные к числам единицы измерения (2380х400х580мм -> 2380х400х580 мм)
-        cleaned = cleaned.replace(
-          /(\d+(?:[.,]\d+)?)(мм2|мм²|мм3|мм³|мм|см2|см²|см3|см³|см|дм|м2|м²|м3|м³|м|км|кг|мг|г|т|квт|вт|мвт|кв|в|ма|ка|а|мл|л|дан|кн|мпа|кпа|па|мгц|кгц|гц|шт|уп|компл)(?=$|[\s,.;:)\]»"'-–—])/giu,
-          '$1 $2'
-        );
-
-        // 5. Заменяем дефисы и тире на пробелы ("15-150-СКАТ" -> "15 150 скат")
-        cleaned = cleaned.replace(/[-–—]+/g, ' ').replace(/\s+/g, ' ').trim();
-
-        // 6-7. Разбиваем на слова, обрезаем пунктуацию по краям и отфильтровываем слова-исключения
-        const rawWords = cleaned.split(' ');
-        const wordsSet = new Set();
-
-        for (const token of rawWords) {
-          const trimmedWord = token.replace(/^[\p{P}]+|[\p{P}]+$/gu, '');
-          if (trimmedWord !== '' && !stopWordsSet.has(trimmedWord)) {
-            wordsSet.add(trimmedWord);
-          }
-        }
-
-        // 8. Отсортированная строка для отображения в тултипе
-        const sortedString = Array.from(wordsSet)
-          .sort((a, b) => a.localeCompare(b, 'ru'))
-          .join(' ');
-
-        return { wordsSet, sortedString };
-      }
-
-      /**
-       * Нормализация единиц измерения ("ШТ", "шт.", " шт " -> "шт", "м²" -> "м2").
-       */
-      function normalizeUnit(rawValue) {
-        if (rawValue === null || rawValue === undefined) return '';
-        let s = String(rawValue)
-          .toLowerCase()
-          .replace(/ё/g, 'е')
-          .replace(/[\s\u00A0]+/g, '')
-          .replace(/\.+$/, '');
-
-        s = unifyHomoglyphs(s);
-
-        const map = {
-          'шт': 'шт',
-          'штук': 'шт',
-          'штука': 'шт',
-          'м': 'м',
-          'метр': 'м',
-          'м2': 'м2',
-          'м²': 'м2',
-          'квм': 'м2',
-          'м3': 'м3',
-          'м³': 'м3',
-          'кубм': 'м3',
-          'кг': 'кг',
-          'т': 'т',
-          'тн': 'т',
-          'уп': 'упак',
-          'упак': 'упак',
-          'компл': 'компл',
-          'к-т': 'компл',
-          'к-кт': 'компл',
-          'л': 'л',
-          'км': 'км'
-        };
-
-        return map[s] || s;
-      }
-
-      function areWordSetsEqual(setA, setB) {
-        if (setA.size !== setB.size) return false;
-        for (const word of setA) {
-          if (!setB.has(word)) return false;
-        }
-        return true;
-      }
-
-      function calculateJaccardPercent(setA, setB) {
-        if (setA.size === 0 && setB.size === 0) return 100;
-        if (setA.size === 0 || setB.size === 0) return 0;
-
-        let intersection = 0;
-        for (const word of setA) {
-          if (setB.has(word)) intersection++;
-        }
-
-        const union = setA.size + setB.size - intersection;
-        return Math.round((intersection / union) * 100);
-      }
-
-      function getWordDifferences(specSet, refSet) {
-        const onlyInSpec = [];
-        const onlyInRef = [];
-
-        for (const w of specSet) {
-          if (!refSet.has(w)) onlyInSpec.push(w);
-        }
-        for (const w of refSet) {
-          if (!specSet.has(w)) onlyInRef.push(w);
-        }
-
-        onlyInSpec.sort((a, b) => a.localeCompare(b, 'ru'));
-        onlyInRef.sort((a, b) => a.localeCompare(b, 'ru'));
-
-        return { onlyInSpec, onlyInRef };
-      }
-
-      // =========================================================================
-      // ЧТЕНИЕ EXCEL-ФАЙЛОВ (DENSE MODE + ИГНОРИРОВАНИЕ БИТОГО <dimension>)
-      // =========================================================================
-
       function extractAllRowsFromSheet(sheet) {
         if (!sheet) return [];
 
@@ -1698,11 +1846,21 @@
         return rows;
       }
 
-      async function readExcelFile(file) {
+      function readWorkbookFromArrayBuffer(arrayBuffer) {
         if (typeof XLSX === 'undefined') {
           throw new Error('Библиотека SheetJS (xlsx) не загрузилась. Проверьте подключение к интернету.');
         }
+        if (!arrayBuffer || arrayBuffer.byteLength === 0) {
+          throw new Error('Файл пуст (0 байт).');
+        }
+        try {
+          return XLSX.read(arrayBuffer, { type: 'array', dense: true, cellDates: false });
+        } catch (err) {
+          throw new Error(`Ошибка парсинга Excel: ${err.message || 'повреждённый формат файла'}`);
+        }
+      }
 
+      async function readFirstNonEmptySheet(file) {
         let arrayBuffer;
         try {
           arrayBuffer = await file.arrayBuffer();
@@ -1710,17 +1868,7 @@
           throw new Error('Не удалось прочитать файл с диска.');
         }
 
-        if (!arrayBuffer || arrayBuffer.byteLength === 0) {
-          throw new Error('Файл пуст (0 байт).');
-        }
-
-        let workbook;
-        try {
-          workbook = XLSX.read(arrayBuffer, { type: 'array', dense: true });
-        } catch (err) {
-          throw new Error(`Ошибка парсинга Excel: ${err.message || 'повреждённый или неподдерживаемый формат файла'}`);
-        }
-
+        const workbook = readWorkbookFromArrayBuffer(arrayBuffer);
         if (!workbook || !Array.isArray(workbook.SheetNames) || workbook.SheetNames.length === 0) {
           throw new Error('В книге Excel не найдено ни одного листа.');
         }
@@ -1730,7 +1878,6 @@
           if (!sheet) continue;
 
           const rows = extractAllRowsFromSheet(sheet);
-
           while (rows.length > 0 && !isRowNotEmpty(rows[rows.length - 1])) {
             rows.pop();
           }
@@ -1744,16 +1891,256 @@
       }
 
       // =========================================================================
-      // ПРЕВЬЮ ФАЙЛОВ И СЧЁТЧИК СТРОК
+      // НОРМАЛИЗАЦИЯ КОДОВ, НАИМЕНОВАНИЙ И ЕДИНИЦ ИЗМЕРЕНИЯ (МТРиО + ФСБЦ)
       // =========================================================================
 
-      function getSettings(type) {
-        if (type === 'ref') {
+      /**
+       * Нормализация кода МДМ для сопоставления с МТРиО:
+       * удаляем пробелы (\u00A0), хвостовые ".0" и ведущие нули ("0000081124" -> "81124").
+       */
+      function normalizeCode(rawValue) {
+        if (rawValue === null || rawValue === undefined) return '';
+        let code = String(rawValue).replace(/[\s\u00A0]+/g, '');
+        if (code === '') return '';
+        code = code.replace(/\.0+$/, '');
+        const startsWithZero = code.startsWith('0');
+        code = code.replace(/^0+/, '');
+        if (code === '' && startsWithZero) return '0';
+        return code;
+      }
+
+      /**
+       * Нормализация кода МДМ для справочника МДМ <-> ФСБЦ из index 8.html
+       * (10-значное дополнение нулями для цифровых кодов).
+       */
+      function normMdm10(val) {
+        if (val === null || val === undefined || val === '') return null;
+        let s = String(val).trim();
+        if (s.endsWith('.0')) s = s.slice(0, -2);
+        s = s.replace(/[\s\u00A0]+/g, '');
+        if (!s) return null;
+        return /^\d+$/.test(s) ? s.padStart(10, '0') : s;
+      }
+
+      const LATIN_TO_CYR_MAP = {
+        a: 'а', c: 'с', e: 'е', h: 'н', k: 'к',
+        m: 'м', o: 'о', p: 'р', t: 'т', x: 'х'
+      };
+
+      function unifyHomoglyphs(str) {
+        return str.replace(/[acehkmoptx]/g, ch => LATIN_TO_CYR_MAP[ch] || ch);
+      }
+
+      function getStopWordsSet() {
+        const raw = els.stopWordsInput ? els.stopWordsInput.value : 'электропайп';
+        const set = new Set();
+        if (!raw) return set;
+
+        const tokens = String(raw)
+          .toLowerCase()
+          .replace(/ё/g, 'е')
+          .split(/[,;\s\u00A0]+/);
+
+        for (const t of tokens) {
+          const cleaned = unifyHomoglyphs(t).replace(/^[\p{P}]+|[\p{P}]+$/gu, '');
+          if (cleaned) set.add(cleaned);
+        }
+        return set;
+      }
+
+      /**
+       * Умная нормализация наименования для сравнения со Справочником МТРиО как множества слов:
+       * - нижний регистр, ё -> е, очистка пробелов (\u00A0)
+       * - унификация омоглифов (x -> х, c -> с и др.)
+       * - отделение пробелом стандартов перед цифрами (ГОСТ30136 -> гост 30136)
+       * - отделение пробелом приклеенных к числам ед. изм. (2380х400х580мм -> 2380х400х580 мм)
+       * - замена дефисов на пробел (15-150-СКАТ <-> 15-150 СКАТ)
+       * - обрезка пунктуации только по краям слов (сохраняя 3х2,5)
+       * - фильтрация слов-исключений (электропайп)
+       */
+      function normalizeName(rawValue, stopWordsSet = new Set()) {
+        if (rawValue === null || rawValue === undefined) {
+          return { wordsSet: new Set(), sortedString: '' };
+        }
+
+        let cleaned = String(rawValue)
+          .toLowerCase()
+          .replace(/ё/g, 'е')
+          .replace(/[\s\u00A0]+/g, ' ')
+          .trim();
+
+        if (cleaned === '') {
+          return { wordsSet: new Set(), sortedString: '' };
+        }
+
+        cleaned = unifyHomoglyphs(cleaned);
+        cleaned = cleaned.replace(/(^|[\s(\["«])(гост|ту|ост|дин|din|isо|исо|ен)(\d)/giu, '$1$2 $3');
+        cleaned = cleaned.replace(
+          /(\d+(?:[.,]\d+)?)(мм2|мм²|мм3|мм³|мм|см2|см²|см3|см³|см|дм|м2|м²|м3|м³|м|км|кг|мг|г|т|квт|вт|мвт|кв|в|ма|ка|а|мл|л|дан|кн|мпа|кпа|па|мгц|кгц|гц|шт|уп|компл)(?=$|[\s,.;:)\]»"'-–—])/giu,
+          '$1 $2'
+        );
+        cleaned = cleaned.replace(/[-–—]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+        const rawWords = cleaned.split(' ');
+        const wordsSet = new Set();
+
+        for (const token of rawWords) {
+          const trimmedWord = token.replace(/^[\p{P}]+|[\p{P}]+$/gu, '');
+          if (trimmedWord !== '' && !stopWordsSet.has(trimmedWord)) {
+            wordsSet.add(trimmedWord);
+          }
+        }
+
+        const sortedString = Array.from(wordsSet)
+          .sort((a, b) => a.localeCompare(b, 'ru'))
+          .join(' ');
+
+        return { wordsSet, sortedString };
+      }
+
+      function normalizeUnit(rawValue) {
+        if (rawValue === null || rawValue === undefined) return '';
+        let s = String(rawValue)
+          .toLowerCase()
+          .replace(/ё/g, 'е')
+          .replace(/[\s\u00A0]+/g, '')
+          .replace(/\.+$/, '');
+
+        s = unifyHomoglyphs(s);
+
+        const map = {
+          'шт': 'шт', 'штук': 'шт', 'штука': 'шт',
+          'м': 'м', 'метр': 'м',
+          'м2': 'м2', 'м²': 'м2', 'квм': 'м2',
+          'м3': 'м3', 'м³': 'м3', 'кубм': 'м3',
+          'кг': 'кг', 'т': 'т', 'тн': 'т',
+          'уп': 'упак', 'упак': 'упак',
+          'компл': 'компл', 'к-т': 'компл', 'к-кт': 'компл',
+          'л': 'л', 'км': 'км',
+          '100шт': '100шт', '100м': '100м', '1000м': '1000м', '1000шт': '1000шт'
+        };
+
+        return map[s] || s;
+      }
+
+      function areWordSetsEqual(setA, setB) {
+        if (setA.size !== setB.size) return false;
+        for (const word of setA) {
+          if (!setB.has(word)) return false;
+        }
+        return true;
+      }
+
+      function calculateJaccardPercent(setA, setB) {
+        if (setA.size === 0 && setB.size === 0) return 100;
+        if (setA.size === 0 || setB.size === 0) return 0;
+
+        let intersection = 0;
+        for (const word of setA) {
+          if (setB.has(word)) intersection++;
+        }
+
+        const union = setA.size + setB.size - intersection;
+        return Math.round((intersection / union) * 100);
+      }
+
+      function getWordDifferences(specSet, refSet) {
+        const onlyInSpec = [];
+        const onlyInRef = [];
+
+        for (const w of specSet) {
+          if (!refSet.has(w)) onlyInSpec.push(w);
+        }
+        for (const w of refSet) {
+          if (!specSet.has(w)) onlyInRef.push(w);
+        }
+
+        onlyInSpec.sort((a, b) => a.localeCompare(b, 'ru'));
+        onlyInRef.sort((a, b) => a.localeCompare(b, 'ru'));
+
+        return { onlyInSpec, onlyInRef };
+      }
+
+      // Вспомогательные функции для проверки ФСБЦ (из index 8.html)
+      function stripFsbcPrefix(val) {
+        if (val === null || val === undefined || val === '') return null;
+        const s = String(val).trim();
+        if (!s) return null;
+        const upper = s.toUpperCase();
+        if (upper === 'ОТСУТСТВУЕТ' || s === '-') return upper;
+        return s.replace(/^фсбц\s*[-–—]?\s*/i, '').trim();
+      }
+
+      function extractLeadingNumber(val) {
+        if (val === null || val === undefined || val === '') return null;
+        const m = String(val).trim().replace(',', '.').match(/^(\d+(?:\.\d+)?)/);
+        if (!m) return null;
+        const num = Number(m[1]);
+        return Number.isFinite(num) ? num : null;
+      }
+
+      function fsbcUnitsMatch(unitA, unitB) {
+        const numA = extractLeadingNumber(unitA);
+        const numB = extractLeadingNumber(unitB);
+        if (numA !== null || numB !== null) {
+          if (numA === null || numB === null) return false;
+          return Math.abs(numA - numB) <= 1e-9;
+        }
+        return normalizeUnit(unitA) === normalizeUnit(unitB);
+      }
+
+      function normNameSoftFsbc(val) {
+        if (val === null || val === undefined || val === '') return null;
+        return String(val)
+          .toLowerCase()
+          .replace(/[\r\n\t]+/g, ' ')
+          .replace(/\s*([,;()\[\]\/-])\s*/g, '$1')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function parseNum(val) {
+        if (val === null || val === undefined || val === '') return null;
+        if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+        const s = String(val).trim().replace(',', '.').replace(/\s+/g, '');
+        if (!s || s === '-' || s.toLowerCase() === 'отсутствует') return null;
+        const n = Number(s);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function parseDateValue(val) {
+        if (val === null || val === undefined || val === '') return null;
+        if (val instanceof Date && !isNaN(val.getTime())) {
+          const y = val.getUTCFullYear();
+          const m = String(val.getUTCMonth() + 1).padStart(2, '0');
+          const d = String(val.getUTCDate()).padStart(2, '0');
+          return (y >= 1990 && y <= 2100) ? `${y}-${m}-${d}` : null;
+        }
+        if (typeof val === 'number') {
+          if (val < 20000 || val > 80000) return null;
+          const d = new Date(Math.round((val - 25569) * 86400 * 1000));
+          if (isNaN(d.getTime())) return null;
+          return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+        }
+        const s = String(val).trim();
+        if (!s) return null;
+        const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
+        if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+        const ymd = s.match(/^(\d{4})[./-](\d{1,2})[./-](\d{1,2})/);
+        if (ymd) return `${ymd[1]}-${ymd[2].padStart(2, '0')}-${ymd[3].padStart(2, '0')}`;
+        return null;
+      }
+
+      // =========================================================================
+      // БЛОК 1: СПРАВОЧНИК МТРиО (ПРЕВЬЮ + КЭШ 7 ДНЕЙ)
+      // =========================================================================
+      function getPreviewSettings(type) {
+        if (type === 'mtrio') {
           return {
-            codeColIdx: colLetterToIndex(els.refCodeCol.value),
-            nameColIndices: parseColumnsList(els.refNameCol.value),
-            unitColIdx: colLetterToIndex(els.refUnitCol.value),
-            headerRows: Math.max(0, parseInt(els.refHeaderRows.value, 10) || 0)
+            codeColIdx: colLetterToIndex(els.mtrioCodeCol.value),
+            nameColIndices: parseColumnsList(els.mtrioNameCol.value),
+            unitColIdx: colLetterToIndex(els.mtrioUnitCol.value),
+            headerRows: Math.max(0, parseInt(els.mtrioHeaderRows.value, 10) || 0)
           };
         }
         return {
@@ -1764,14 +2151,14 @@
         };
       }
 
-      function renderFilePreview(type) {
+      function renderPreviewBlock(type) {
         const fileState = state[type];
-        const badgeEl = type === 'ref' ? els.refBadge : els.specBadge;
-        const metaEl = type === 'ref' ? els.refMeta : els.specMeta;
-        const previewEl = type === 'ref' ? els.refPreview : els.specPreview;
+        const badgeEl = type === 'mtrio' ? els.mtrioBadge : els.specBadge;
+        const metaEl = type === 'mtrio' ? els.mtrioMeta : els.specMeta;
+        const previewEl = type === 'mtrio' ? els.mtrioPreview : els.specPreview;
 
-        if (type === 'ref') {
-          els.btnClearRefCache.disabled = !Boolean(fileState.rows || fileState.savedAt);
+        if (type === 'mtrio') {
+          els.btnClearMtrioCache.disabled = !Boolean(fileState.rows || fileState.savedAt);
         }
 
         if (fileState.error) {
@@ -1786,52 +2173,48 @@
         }
 
         if (!fileState.rows) {
-          badgeEl.textContent = type === 'ref' ? 'Не загружен' : 'Ожидание файла';
-          badgeEl.className = type === 'ref' ? 'badge warn' : 'badge';
+          badgeEl.textContent = type === 'mtrio' ? 'Не загружен' : 'Ожидание файла';
+          badgeEl.className = type === 'mtrio' ? 'badge warn' : 'badge';
 
-          if (type === 'ref' && fileState.cacheNotice) {
+          if (type === 'mtrio' && fileState.cacheNotice) {
             metaEl.innerHTML = `<span class="cache-notice">${escapeHtml(fileState.cacheNotice)}</span>`;
           } else {
-            metaEl.textContent = type === 'ref'
-              ? 'Загрузите файл справочника (.xlsx, .xls, .csv) — он сохранится в кэше браузера на 7 дней'
-              : 'Загрузите файл спецификации (.xlsx, .xls, .csv)';
+            metaEl.textContent = type === 'mtrio'
+              ? 'Загрузите справочник МТРиО (.xlsx) — он сохранится в кэше браузера на 7 дней'
+              : 'Загрузите проверяемую спецификацию (.xlsx, .xls)';
           }
 
-          previewEl.innerHTML = '<div class="preview-empty">Загрузите файл для предпросмотра структуры</div>';
+          previewEl.innerHTML = '<div class="preview-empty">Загрузите файл для предпросмотра</div>';
           updateActionButtons();
           return;
         }
 
-        const { codeColIdx, nameColIndices, unitColIdx, headerRows } = getSettings(type);
+        const { codeColIdx, nameColIndices, unitColIdx, headerRows } = getPreviewSettings(type);
         const nameColSet = new Set(nameColIndices);
 
         let dataRowCount = 0;
         for (let r = headerRows; r < fileState.rows.length; r++) {
-          if (isRowNotEmpty(fileState.rows[r])) {
-            dataRowCount++;
-          }
+          if (isRowNotEmpty(fileState.rows[r])) dataRowCount++;
         }
 
-        if (type === 'ref' && fileState.savedAt) {
-          const expiresAt = fileState.savedAt + REF_CACHE_TTL_MS;
+        if (type === 'mtrio' && fileState.savedAt) {
+          const expiresAt = fileState.savedAt + MTRIO_CACHE_TTL_MS;
           const expiresShort = new Date(expiresAt).toLocaleDateString('ru-RU');
           badgeEl.textContent = fileState.fromCache
-            ? `Из кэша (до ${expiresShort})`
+            ? `Кэш до ${expiresShort}`
             : `Загружен (кэш до ${expiresShort})`;
           badgeEl.className = fileState.fromCache ? 'badge info' : 'badge ok';
 
           metaEl.innerHTML = `
-            Файл: <strong>${escapeHtml(fileState.fileName)}</strong>
-            (лист «${escapeHtml(fileState.sheetName)}») —
-            распознано строк: <strong>${dataRowCount.toLocaleString('ru-RU')}</strong><br/>
-            <span style="font-size:11.5px;">Сохранён в кэше: ${escapeHtml(formatDateTime(fileState.savedAt))} • Актуален до: <strong>${escapeHtml(formatDateTime(expiresAt))}</strong></span>
+            Файл: <strong>${escapeHtml(fileState.fileName)}</strong> (лист «${escapeHtml(fileState.sheetName)}») —
+            строк: <strong>${dataRowCount.toLocaleString('ru-RU')}</strong><br/>
+            <span style="font-size:11px;">В кэше с ${escapeHtml(formatDateTime(fileState.savedAt))} • Актуален до <strong>${escapeHtml(formatDateTime(expiresAt))}</strong></span>
           `;
         } else {
           badgeEl.textContent = 'Загружен';
           badgeEl.className = 'badge ok';
           metaEl.innerHTML = `
-            Файл: <strong>${escapeHtml(fileState.fileName)}</strong>
-            (лист «${escapeHtml(fileState.sheetName)}») —
+            Файл: <strong>${escapeHtml(fileState.fileName)}</strong> (лист «${escapeHtml(fileState.sheetName)}») —
             распознано строк: <strong>${dataRowCount.toLocaleString('ru-RU')}</strong>
           `;
         }
@@ -1839,9 +2222,7 @@
         const previewRows = fileState.rows.slice(0, 8);
         let maxCols = 0;
         for (const row of previewRows) {
-          if (Array.isArray(row) && row.length > maxCols) {
-            maxCols = row.length;
-          }
+          if (Array.isArray(row) && row.length > maxCols) maxCols = row.length;
         }
         maxCols = Math.max(maxCols, codeColIdx + 1, unitColIdx + 1, ...nameColIndices.map(i => i + 1), 1);
 
@@ -1874,229 +2255,636 @@
         updateActionButtons();
       }
 
-      function updateActionButtons() {
-        const ready = Boolean(state.ref.rows && !state.ref.error && state.spec.rows && !state.spec.error);
-        els.btnCompare.disabled = !ready;
-      }
-
-      async function handleFileSelect(type, file) {
+      async function handleMtrioFile(file) {
         if (!file) return;
-        state[type].fileName = file.name;
-        state[type].error = null;
-        state[type].rows = null;
-        if (type === 'ref') {
-          state.ref.savedAt = null;
-          state.ref.fromCache = false;
-          state.ref.cacheNotice = null;
-        }
+        state.mtrio.fileName = file.name;
+        state.mtrio.error = null;
+        state.mtrio.rows = null;
+        state.mtrio.savedAt = null;
+        state.mtrio.fromCache = false;
+        state.mtrio.cacheNotice = null;
 
         try {
-          const { sheetName, rows } = await readExcelFile(file);
-          state[type].sheetName = sheetName;
-          state[type].rows = rows;
+          const { sheetName, rows } = await readFirstNonEmptySheet(file);
+          state.mtrio.sheetName = sheetName;
+          state.mtrio.rows = rows;
 
-          // Если загружен Справочник МТРиО — сохраняем его в локальный кэш IndexedDB на 7 дней
-          if (type === 'ref') {
-            const savedAt = Date.now();
-            const ok = await saveRefToCache({
-              fileName: file.name,
-              sheetName,
-              rows,
-              savedAt
-            });
-            if (ok) {
-              state.ref.savedAt = savedAt;
-              state.ref.fromCache = false;
-            }
+          const savedAt = Date.now();
+          const ok = await dbPut(STORE_MTRIO, 'mtrio_latest', {
+            fileName: file.name,
+            sheetName,
+            rows,
+            savedAt
+          });
+          if (ok) {
+            state.mtrio.savedAt = savedAt;
+            state.mtrio.fromCache = false;
           }
         } catch (err) {
-          state[type].error = err.message || 'Неизвестная ошибка чтения файла.';
+          state.mtrio.error = err.message || 'Неизвестная ошибка чтения файла.';
         }
 
-        renderFilePreview(type);
+        renderPreviewBlock('mtrio');
+        if (canRunCheck()) runUnifiedCheck();
+      }
 
-        if (state.ref.rows && !state.ref.error && state.spec.rows && !state.spec.error) {
-          runComparison();
+      // =========================================================================
+      // БЛОК 2: СПРАВОЧНИК МДМ <-> ФСБЦ (ЛОГИКА ИЗ INDEX 8.HTML)
+      // =========================================================================
+      function parseFsbcReferenceWorkbook(wb) {
+        let bestParsed = [];
+        const debugInfo = [];
+
+        for (const sheetName of wb.SheetNames) {
+          const sheet = wb.Sheets[sheetName];
+          if (!sheet) continue;
+          const rawRows = extractAllRowsFromSheet(sheet);
+          if (!rawRows || rawRows.length < 3) continue;
+
+          // Точная логика разбора справочника из index 8.html:
+          // Строки 1-2 (индексы 0-1) — шапка, позиции начинаются с 3-й строки (индекс 2)
+          // Столбцы (0..8): 0 Код МДМ, 1 Наименование МДМ, 2 Ед. измер. МДМ, 3 Код ФСБЦ,
+          // 4 Наименование ФСБЦ, 5 Ед. измер. ФСБЦ, 6 Коэф. перевода (Кпер), 7 Дата начала, 8 Дата окончания
+          const startIdx = 2;
+          const mdmCol = 0;
+          const fsbcCol = 3;
+          const parsed = [];
+
+          for (let i = startIdx; i < rawRows.length; i++) {
+            const r = rawRows[i];
+            if (!r) continue;
+            const mdm10 = normMdm10(r[mdmCol]);
+            if (!mdm10 || !/\d/.test(mdm10)) continue;
+
+            const fsbcRaw = r[fsbcCol] !== null && r[fsbcCol] !== undefined ? String(r[fsbcCol]).trim() : '';
+            parsed.push({
+              mdm10,
+              mdmName: r[mdmCol + 1] !== null && r[mdmCol + 1] !== undefined ? String(r[mdmCol + 1]).trim() : '',
+              unitMdm: r[mdmCol + 2] !== null && r[mdmCol + 2] !== undefined ? String(r[mdmCol + 2]).trim() : '',
+              fsbcCode: fsbcRaw,
+              fsbcCore: stripFsbcPrefix(fsbcRaw),
+              fsbcName: r[mdmCol + 4] !== null && r[mdmCol + 4] !== undefined ? String(r[mdmCol + 4]).trim() : '',
+              unitFsbc: r[mdmCol + 5] !== null && r[mdmCol + 5] !== undefined ? String(r[mdmCol + 5]).trim() : '',
+              kPer: parseNum(r[mdmCol + 6]),
+              kPerRaw: r[mdmCol + 6],
+              startDate: parseDateValue(r[mdmCol + 7]),
+              endDate: parseDateValue(r[mdmCol + 8])
+            });
+          }
+
+          debugInfo.push(`Лист «${sheetName}»: строк=${rawRows.length}, распознано со 3-й строки=${parsed.length}`);
+          if (parsed.length > bestParsed.length) {
+            bestParsed = parsed;
+          }
+        }
+
+        if (!bestParsed.length) {
+          console.warn('Диагностика разбора справочника ФСБЦ:', debugInfo.join(' | '));
+        }
+        return bestParsed;
+      }
+
+      function getActiveFsbcRows(controlDate) {
+        if (!state.fsbc.rows) return [];
+        return state.fsbc.rows.filter(r => {
+          if (r.startDate && r.startDate > controlDate) return false;
+          if (r.endDate && r.endDate < controlDate) return false;
+          return true;
+        });
+      }
+
+      function updateFsbcUI() {
+        if (!state.fsbc.rows || !state.fsbc.rows.length) {
+          els.fsbcBadge.textContent = 'Не загружен';
+          els.fsbcBadge.className = 'badge warn';
+          els.fsbcMeta.innerHTML = 'Перетащите справочник <strong>.xlsx</strong> сюда, выберите файл или обновите из репозитория (сохраняется в браузере).';
+          els.fsbcDiagNote.textContent = '';
+          els.clearFsbcBtn.disabled = true;
+          updateActionButtons();
+          return;
+        }
+
+        const controlDate = controlDateInput.value || getTodayLocalISO();
+        const activeCount = getActiveFsbcRows(controlDate).length;
+
+        els.fsbcBadge.textContent = 'Загружен';
+        els.fsbcBadge.className = 'badge ok';
+        els.fsbcMeta.innerHTML = `
+          Источник: <strong>${escapeHtml(state.fsbc.fileName)}</strong><br/>
+          Всего записей: <strong>${state.fsbc.rows.length.toLocaleString('ru-RU')}</strong> • Действующих на ${controlDate}: <strong>${activeCount.toLocaleString('ru-RU')}</strong>
+        `;
+        els.fsbcDiagNote.textContent = activeCount === 0
+          ? 'Внимание: на выбранную контрольную дату действующих записей не найдено.'
+          : `Обновлено: ${state.fsbc.uploadedAt}`;
+        els.clearFsbcBtn.disabled = false;
+        updateActionButtons();
+      }
+
+      async function loadFsbcFromArrayBuffer(buf, fileName) {
+        try {
+          const wb = readWorkbookFromArrayBuffer(buf);
+          const rows = parseFsbcReferenceWorkbook(wb);
+          if (!rows.length) {
+            alert('Не удалось распознать позиции в справочнике МДМ ↔ ФСБЦ.');
+            return false;
+          }
+          state.fsbc = {
+            fileName,
+            uploadedAt: new Date().toLocaleString('ru-RU'),
+            rows
+          };
+          await dbPut(STORE_FSBC, 'fsbc_latest', state.fsbc);
+          updateFsbcUI();
+          if (canRunCheck()) runUnifiedCheck();
+          return true;
+        } catch (err) {
+          alert(`Ошибка чтения справочника ФСБЦ: ${err.message || err}`);
+          return false;
+        }
+      }
+
+      async function handleFsbcFile(file) {
+        if (!file) return;
+        const buf = await file.arrayBuffer();
+        await loadFsbcFromArrayBuffer(buf, file.name);
+      }
+
+      async function fetchFsbcFromCloud() {
+        const targetUrl = getCloudUrl();
+        if (!targetUrl) {
+          alert('Ссылка на файл справочника не задана.');
+          return;
+        }
+
+        if (window.location.protocol === 'file:') {
+          alert('Страница открыта с диска (file://) — браузер может блокировать сетевые запросы по политике CORS. Если загрузка не пройдёт, перетащите файл .xlsx вручную.');
+        }
+
+        const prevText = els.fetchCloudFsbcBtn.textContent;
+        els.fetchCloudFsbcBtn.disabled = true;
+        els.fetchCloudFsbcBtn.textContent = 'Загрузка...';
+        els.fsbcDiagNote.textContent = 'Запрос актуального справочника ФСБЦ...';
+
+        try {
+          const sep = targetUrl.includes('?') ? '&' : '?';
+          const downloadUrl = `${targetUrl}${sep}_ts=${Date.now()}`;
+          const resp = await fetch(downloadUrl, { cache: 'no-store' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const buf = await resp.arrayBuffer();
+          const ok = await loadFsbcFromArrayBuffer(buf, targetUrl);
+          if (ok) {
+            els.fsbcDiagNote.textContent = 'Справочник ФСБЦ успешно обновлён из репозитория.';
+          }
+        } catch (err) {
+          els.fsbcDiagNote.textContent = 'Не удалось загрузить по ссылке. Проверьте URL или перетащите .xlsx вручную.';
+          alert(`Не удалось скачать справочник по ссылке:\n${err.message || err}`);
+        } finally {
+          els.fetchCloudFsbcBtn.disabled = false;
+          els.fetchCloudFsbcBtn.textContent = prevText;
         }
       }
 
       // =========================================================================
-      // ДВИЖОК СРАВНЕНИЯ ТАБЛИЦ (КОД + НАИМЕНОВАНИЕ + ЕД. ИЗМ.)
+      // БЛОК 3: СПЕЦИФИКАЦИЯ ПРОЕКТА
       // =========================================================================
+      function findColIndex(headers, patterns) {
+        for (let i = 0; i < headers.length; i++) {
+          const h = String(headers[i] || '').toLowerCase().replace(/\s+/g, ' ').trim();
+          for (const p of patterns) {
+            if (h.includes(p)) return i;
+          }
+        }
+        return -1;
+      }
 
-      function runComparison() {
-        if (!state.ref.rows || !state.spec.rows) return;
+      function detectSpecFsbcColumns(rows, defaultHeaderRows) {
+        let headerRowIdx = Math.max(0, defaultHeaderRows - 1);
+        for (let i = 0; i < Math.min(15, rows.length); i++) {
+          const r = rows[i] || [];
+          if (r.some(cell => String(cell || '').toLowerCase().includes('код мдм'))) {
+            headerRowIdx = i;
+            break;
+          }
+        }
 
-        const refCfg = getSettings('ref');
-        const specCfg = getSettings('spec');
+        const headers = rows[headerRowIdx] || [];
+        const colMap = {
+          idxPos: findColIndex(headers, ['поз.']),
+          idxQty: findColIndex(headers, ['количество']),
+          idxFsbcName: findColIndex(headers, ['наименование кода заказа', 'наименование фсбц']),
+          idxFsbcCode: findColIndex(headers, ['код ресурса (фгис)', 'код фсбц', 'фсбц']),
+          idxUnitFsbc: findColIndex(headers, ['ед. измерения (фгис)', 'ед. изм. фсбц']),
+          idxKper: findColIndex(headers, ['коэф. перевода', 'кпер']),
+          idxQtyK: findColIndex(headers, ['кол-во с кпер'])
+        };
 
-        if (refCfg.codeColIdx < 0 || refCfg.nameColIndices.length === 0) {
-          alert('Проверьте настройки колонок для Справочника МТРиО (укажите латинские буквы, например A, B, C).');
+        return { headerRowIdx, colMap };
+      }
+
+      async function handleSpecFile(file) {
+        if (!file) return;
+        state.spec.fileName = file.name;
+        state.spec.error = null;
+        state.spec.rows = null;
+
+        try {
+          const { sheetName, rows } = await readFirstNonEmptySheet(file);
+          state.spec.sheetName = sheetName;
+          state.spec.rows = rows;
+
+          const defaultHeaders = Math.max(0, parseInt(els.specHeaderRows.value, 10) || 1);
+          const detected = detectSpecFsbcColumns(rows, defaultHeaders);
+          state.spec.headerRowIdx = detected.headerRowIdx;
+          state.spec.colMap = detected.colMap;
+        } catch (err) {
+          state.spec.error = err.message || 'Неизвестная ошибка чтения файла.';
+        }
+
+        renderPreviewBlock('spec');
+        if (canRunCheck()) runUnifiedCheck();
+      }
+
+      function canRunCheck() {
+        const hasSpec = Boolean(state.spec.rows && !state.spec.error);
+        const hasMtrio = Boolean(state.mtrio.rows && !state.mtrio.error);
+        const hasFsbc = Boolean(state.fsbc.rows && state.fsbc.rows.length > 0);
+        return hasSpec && (hasMtrio || hasFsbc);
+      }
+
+      function updateActionButtons() {
+        els.btnCompare.disabled = !canRunCheck();
+      }
+
+      // =========================================================================
+      // ЕДИНЫЙ ДВИЖОК СВЕРКИ (МТРиО + ФСБЦ)
+      // =========================================================================
+      function runUnifiedCheck() {
+        if (!canRunCheck()) return;
+
+        const mtrioCfg = getPreviewSettings('mtrio');
+        const specCfg = getPreviewSettings('spec');
+        const stopWordsSet = getStopWordsSet();
+
+        const hasMtrio = Boolean(state.mtrio.rows && !state.mtrio.error);
+        const hasFsbc = Boolean(state.fsbc.rows && state.fsbc.rows.length > 0);
+
+        if (hasMtrio && (mtrioCfg.codeColIdx < 0 || mtrioCfg.nameColIndices.length === 0)) {
+          alert('Проверьте настройки колонок для Справочника МТРиО (например: Код A, Наименование B, Ед. изм. C).');
           return;
         }
         if (specCfg.codeColIdx < 0 || specCfg.nameColIndices.length === 0) {
-          alert('Проверьте настройки колонок для Спецификации (укажите латинские буквы, например D, B, C, F).');
+          alert('Проверьте настройки колонок для Спецификации (например: Код D, Наименование B, C, Ед. изм. F).');
           return;
         }
 
-        const compareUnits = refCfg.unitColIdx >= 0 && specCfg.unitColIdx >= 0;
-        const stopWordsSet = getStopWordsSet();
+        // 1. Индексируем Справочник МТРиО
+        const mtrioMap = new Map();
+        const allMtrioEntries = [];
+        const compareMtrioUnits = mtrioCfg.unitColIdx >= 0 && specCfg.unitColIdx >= 0;
 
-        // 1. Индексируем справочник по нормализованному коду
-        const refMap = new Map();
-        const allRefEntries = [];
+        if (hasMtrio) {
+          for (let r = mtrioCfg.headerRows; r < state.mtrio.rows.length; r++) {
+            const row = state.mtrio.rows[r];
+            if (!isRowNotEmpty(row)) continue;
 
-        for (let r = refCfg.headerRows; r < state.ref.rows.length; r++) {
-          const row = state.ref.rows[r];
-          if (!isRowNotEmpty(row)) continue;
+            const rawCode = getCellString(row, mtrioCfg.codeColIdx);
+            const normCode = normalizeCode(rawCode);
+            const rawName = joinRowColumns(row, mtrioCfg.nameColIndices);
+            const normName = normalizeName(rawName, stopWordsSet);
+            const rawUnit = getCellString(row, mtrioCfg.unitColIdx);
+            const normUnit = normalizeUnit(rawUnit);
 
-          const rawCode = getCellString(row, refCfg.codeColIdx);
-          const normCode = normalizeCode(rawCode);
-          const rawName = joinRowColumns(row, refCfg.nameColIndices);
-          const normName = normalizeName(rawName, stopWordsSet);
-          const rawUnit = getCellString(row, refCfg.unitColIdx);
-          const normUnit = normalizeUnit(rawUnit);
+            const entry = {
+              rowNum: r + 1,
+              rawCode,
+              normCode,
+              rawName,
+              wordsSet: normName.wordsSet,
+              sortedString: normName.sortedString,
+              rawUnit,
+              normUnit
+            };
 
-          const entry = {
-            rowNum: r + 1,
-            rawCode,
-            normCode,
-            rawName,
-            wordsSet: normName.wordsSet,
-            sortedString: normName.sortedString,
-            rawUnit,
-            normUnit
-          };
-
-          if (normCode !== '') {
-            if (!refMap.has(normCode)) {
-              refMap.set(normCode, []);
+            if (normCode !== '') {
+              if (!mtrioMap.has(normCode)) mtrioMap.set(normCode, []);
+              mtrioMap.get(normCode).push(entry);
+              allMtrioEntries.push(entry);
             }
-            refMap.get(normCode).push(entry);
-            allRefEntries.push(entry);
           }
         }
 
-        // 2. Сравниваем строки спецификации со справочником
-        const comparison = [];
+        // 2. Индексируем действующие позиции Справочника МДМ <-> ФСБЦ на контрольную дату
+        const controlDate = controlDateInput.value || getTodayLocalISO();
+        const activeFsbcByMdm = new Map();
+
+        if (hasFsbc) {
+          const activeFsbc = getActiveFsbcRows(controlDate);
+          for (const r of activeFsbc) {
+            if (!activeFsbcByMdm.has(r.mdm10)) activeFsbcByMdm.set(r.mdm10, []);
+            activeFsbcByMdm.get(r.mdm10).push(r);
+          }
+        }
+
+        // 3. Проходим по строкам Спецификации и выполняем ОБЕ проверки
+        const colMap = state.spec.colMap || {};
+        const unifiedRows = [];
         const usedSpecCodes = new Set();
-        const stats = { total: 0, match: 0, diff: 0, missing: 0, empty: 0, onlyref: 0 };
+
+        const stats = {
+          total: 0,
+          mtrioMatch: 0,
+          mtrioDiff: 0,
+          mtrioMissing: 0,
+          mtrioEmpty: 0,
+          onlyMtrio: 0,
+          anyIssue: 0,
+          fsbcOk: 0,
+          fsbcReplace: 0,
+          fsbcFill: 0,
+          fsbcRemove: 0,
+          fsbcAttrs: 0
+        };
 
         for (let r = specCfg.headerRows; r < state.spec.rows.length; r++) {
           const row = state.spec.rows[r];
           if (!isRowNotEmpty(row)) continue;
 
+          // Пропускаем служебную строку нумерации столбцов ("1", "2", "3"...), если она стоит сразу после шапки
+          if (r === specCfg.headerRows && String(row[0] || '').trim() === '1' && String(row[1] || '').trim() === '2') {
+            continue;
+          }
+
           stats.total++;
 
+          const pos = colMap.idxPos >= 0 ? getCellString(row, colMap.idxPos) : '';
           const rawCode = getCellString(row, specCfg.codeColIdx);
           const normCode = normalizeCode(rawCode);
+          const mdm10 = normMdm10(rawCode);
           const rawName = joinRowColumns(row, specCfg.nameColIndices);
           const normName = normalizeName(rawName, stopWordsSet);
           const rawUnit = getCellString(row, specCfg.unitColIdx);
           const normUnit = normalizeUnit(rawUnit);
 
-          let status = '';
+          // Дополнительные поля спецификации для проверки ФСБЦ
+          const qty = colMap.idxQty >= 0 ? parseNum(row[colMap.idxQty]) : null;
+          const specFsbcName = colMap.idxFsbcName >= 0 ? getCellString(row, colMap.idxFsbcName) : '';
+          const specFsbcCode = colMap.idxFsbcCode >= 0 ? getCellString(row, colMap.idxFsbcCode) : '';
+          const specUnitFsbc = colMap.idxUnitFsbc >= 0 ? getCellString(row, colMap.idxUnitFsbc) : '';
+          const specKperRaw = colMap.idxKper >= 0 ? row[colMap.idxKper] : null;
+
+          // --- ПРОВЕРКА А: СПРАВОЧНИК МТРиО ---
+          let mtrioStatus = 'unloaded';
           let similarity = null;
-          let matchedRefEntries = [];
-          let bestRefEntry = null;
-          let unitMismatch = false;
+          let mtrioRefEntries = [];
+          let bestMtrioEntry = null;
+          let mtrioUnitMismatch = false;
           let diffOnlyInSpec = [];
-          let diffOnlyInRef = [];
+          let diffOnlyInMtrio = [];
 
           if (normCode === '') {
-            status = 'empty';
-            stats.empty++;
+            mtrioStatus = 'empty';
+            stats.mtrioEmpty++;
           } else {
             usedSpecCodes.add(normCode);
-            const candidates = refMap.get(normCode);
 
-            if (!candidates || candidates.length === 0) {
-              status = 'missing';
-              stats.missing++;
-            } else {
-              matchedRefEntries = candidates;
-
-              let foundFullMatch = false;
-              let bestScore = -1;
-              let bestJaccard = 0;
-
-              for (const refEntry of candidates) {
-                const namesEqual = areWordSetsEqual(normName.wordsSet, refEntry.wordsSet);
-                const unitsEqual = !compareUnits || (normUnit === refEntry.normUnit);
-
-                if (namesEqual && unitsEqual) {
-                  foundFullMatch = true;
-                  bestRefEntry = refEntry;
-                  bestJaccard = 100;
-                  unitMismatch = false;
-                  break;
-                }
-
-                const pct = namesEqual ? 100 : calculateJaccardPercent(normName.wordsSet, refEntry.wordsSet);
-                const score = pct + (unitsEqual ? 5 : 0);
-                if (score > bestScore) {
-                  bestScore = score;
-                  bestJaccard = pct;
-                  bestRefEntry = refEntry;
-                  unitMismatch = !unitsEqual;
-                }
-              }
-
-              if (foundFullMatch) {
-                status = 'match';
-                similarity = 100;
-                stats.match++;
+            if (hasMtrio) {
+              const candidates = mtrioMap.get(normCode);
+              if (!candidates || candidates.length === 0) {
+                mtrioStatus = 'missing';
+                stats.mtrioMissing++;
               } else {
-                status = 'diff';
-                similarity = bestJaccard;
-                stats.diff++;
+                mtrioRefEntries = candidates;
+                let foundFullMatch = false;
+                let bestScore = -1;
+                let bestJaccard = 0;
 
-                const diffs = getWordDifferences(normName.wordsSet, bestRefEntry.wordsSet);
-                diffOnlyInSpec = diffs.onlyInSpec;
-                diffOnlyInRef = diffs.onlyInRef;
+                for (const refEntry of candidates) {
+                  const namesEqual = areWordSetsEqual(normName.wordsSet, refEntry.wordsSet);
+                  const unitsEqual = !compareMtrioUnits || (normUnit === refEntry.normUnit);
+
+                  if (namesEqual && unitsEqual) {
+                    foundFullMatch = true;
+                    bestMtrioEntry = refEntry;
+                    bestJaccard = 100;
+                    mtrioUnitMismatch = false;
+                    break;
+                  }
+
+                  const pct = namesEqual ? 100 : calculateJaccardPercent(normName.wordsSet, refEntry.wordsSet);
+                  const score = pct + (unitsEqual ? 5 : 0);
+                  if (score > bestScore) {
+                    bestScore = score;
+                    bestJaccard = pct;
+                    bestMtrioEntry = refEntry;
+                    mtrioUnitMismatch = !unitsEqual;
+                  }
+                }
+
+                if (foundFullMatch) {
+                  mtrioStatus = 'match';
+                  similarity = 100;
+                  stats.mtrioMatch++;
+                } else {
+                  mtrioStatus = 'diff';
+                  similarity = bestJaccard;
+                  stats.mtrioDiff++;
+
+                  const diffs = getWordDifferences(normName.wordsSet, bestMtrioEntry.wordsSet);
+                  diffOnlyInSpec = diffs.onlyInSpec;
+                  diffOnlyInMtrio = diffs.onlyInRef;
+                }
               }
             }
           }
 
-          comparison.push({
+          // --- ПРОВЕРКА Б: СПРАВОЧНИК МДМ <-> ФСБЦ ---
+          let fsbcStatus = 'skip'; // 'skip' | 'unloaded' | 'ok' | 'REPLACE_CODE' | 'FILL_FSBC' | 'REMOVE_FSBC' | 'ATTRS'
+          let fsbcGroupLabel = '';
+          let refFsbcCode = '-';
+          let refFsbcRow = null;
+          let fsbcDiffs = [];
+          let calcQtyK = '-';
+
+          if (normCode !== '') {
+            if (!hasFsbc) {
+              fsbcStatus = 'unloaded';
+            } else {
+              const sCodeCore = stripFsbcPrefix(specFsbcCode);
+              const isSpecAbsent = (sCodeCore === 'ОТСУТСТВУЕТ' || sCodeCore === null || sCodeCore === '');
+              const fsbcMatches = mdm10 ? (activeFsbcByMdm.get(mdm10) || []) : [];
+
+              if (fsbcMatches.length === 0) {
+                if (isSpecAbsent) {
+                  fsbcStatus = 'ok';
+                  fsbcGroupLabel = '✓ Норма (нет ФСБЦ)';
+                  stats.fsbcOk++;
+                } else {
+                  const mdmAll = state.fsbc.rows.filter(x => x.mdm10 === mdm10);
+                  const expiredMatch = mdmAll.find(x => x.endDate && x.endDate < controlDate);
+                  const futureMatch = mdmAll.find(x => x.startDate && x.startDate > controlDate);
+                  let reason = `Код МДМ отсутствует в действующем справочнике ФСБЦ на ${controlDate}`;
+                  if (expiredMatch) {
+                    reason = `Код МДМ закрыт с ${expiredMatch.endDate} (раньше ${controlDate})`;
+                  } else if (futureMatch) {
+                    reason = `Код МДМ действует только с ${futureMatch.startDate} (позже ${controlDate})`;
+                  }
+
+                  fsbcStatus = 'REMOVE_FSBC';
+                  fsbcGroupLabel = 'Убрать / заменить ФСБЦ';
+                  refFsbcRow = expiredMatch || futureMatch || null;
+                  fsbcDiffs.push(reason);
+                  stats.fsbcRemove++;
+                }
+              } else if (isSpecAbsent) {
+                const m = fsbcMatches[fsbcMatches.length - 1];
+                refFsbcRow = m;
+                refFsbcCode = m.fsbcCode || '-';
+                calcQtyK = (qty !== null && m.kPer !== null && m.kPer !== 0)
+                  ? Number((qty / m.kPer).toFixed(6))
+                  : '-';
+
+                fsbcStatus = 'FILL_FSBC';
+                fsbcGroupLabel = 'Заполнить ФСБЦ';
+                fsbcDiffs.push('В спецификации код ФСБЦ не заполнен («ОТСУТСТВУЕТ»)');
+                stats.fsbcFill++;
+              } else {
+                let fullMatch = false;
+                let bestEval = null;
+
+                for (const m of fsbcMatches) {
+                  const diffs = [];
+                  const codeDiff = (sCodeCore !== m.fsbcCore);
+                  if (codeDiff) diffs.push(`Код ФСБЦ: «${specFsbcCode}» → «${m.fsbcCode}»`);
+
+                  const nameDiff = (normNameSoftFsbc(specFsbcName) !== normNameSoftFsbc(m.fsbcName));
+                  if (nameDiff) diffs.push('Наименование ФСБЦ отличается от справочника');
+
+                  const uMdmDiff = !fsbcUnitsMatch(rawUnit, m.unitMdm);
+                  if (uMdmDiff) diffs.push(`Ед. изм. МДМ (ФСБЦ): «${rawUnit || '-'}» → «${m.unitMdm || '-'}»`);
+
+                  const uFsbcDiff = !fsbcUnitsMatch(specUnitFsbc, m.unitFsbc);
+                  if (uFsbcDiff) diffs.push(`Ед. изм. ФСБЦ: «${specUnitFsbc || '-'}» → «${m.unitFsbc || '-'}»`);
+
+                  const sK = parseNum(specKperRaw);
+                  const rK = m.kPer;
+                  let kDiff = false;
+                  if ((sK === null) !== (rK === null)) {
+                    kDiff = true;
+                  } else if (sK !== null && rK !== null) {
+                    const rel = Math.abs(sK - rK) / Math.max(Math.abs(rK), 1e-12);
+                    if (rel > 0.005) kDiff = true;
+                  }
+                  if (kDiff) diffs.push(`Кпер: «${specKperRaw ?? '-'}» → «${rK ?? '-'}»`);
+
+                  if (diffs.length === 0) {
+                    fullMatch = true;
+                    refFsbcRow = m;
+                    refFsbcCode = m.fsbcCode || '-';
+                    break;
+                  }
+
+                  const penalty = Number(codeDiff) * 10 + diffs.length;
+                  if (!bestEval || penalty < bestEval.penalty) {
+                    bestEval = { m, codeDiff, diffs, penalty };
+                  }
+                }
+
+                if (fullMatch) {
+                  fsbcStatus = 'ok';
+                  fsbcGroupLabel = '✓ ФСБЦ совпадает';
+                  stats.fsbcOk++;
+                } else {
+                  const { m, codeDiff, diffs } = bestEval;
+                  refFsbcRow = m;
+                  refFsbcCode = m.fsbcCode || '-';
+                  calcQtyK = (qty !== null && m.kPer !== null && m.kPer !== 0)
+                    ? Number((qty / m.kPer).toFixed(6))
+                    : '-';
+
+                  if (codeDiff) {
+                    fsbcStatus = 'REPLACE_CODE';
+                    fsbcGroupLabel = 'Замена кода ФСБЦ';
+                    stats.fsbcReplace++;
+                  } else {
+                    fsbcStatus = 'ATTRS';
+                    fsbcGroupLabel = 'Корр. атрибутов ФСБЦ';
+                    stats.fsbcAttrs++;
+                  }
+                  fsbcDiffs = diffs;
+                }
+              }
+            }
+          }
+
+          const hasMtrioIssue = (mtrioStatus === 'diff' || mtrioStatus === 'missing');
+          const hasFsbcIssue = ['REPLACE_CODE', 'FILL_FSBC', 'REMOVE_FSBC', 'ATTRS'].includes(fsbcStatus);
+          const hasAnyIssue = hasMtrioIssue || hasFsbcIssue;
+          if (hasAnyIssue) stats.anyIssue++;
+
+          unifiedRows.push({
+            rawRowIdx: r,
             rowNum: r + 1,
+            pos,
             rawCode,
             normCode,
+            mdm10: mdm10 || '',
             rawName,
             sortedString: normName.sortedString,
             rawUnit,
             normUnit,
-            status,
+            qty,
+
+            // МТРиО
+            mtrioStatus,
             similarity,
-            refEntries: matchedRefEntries,
-            bestRefEntry,
-            unitMismatch,
+            mtrioRefEntries,
+            bestMtrioEntry,
+            mtrioUnitMismatch,
             diffOnlyInSpec,
-            diffOnlyInRef
+            diffOnlyInMtrio,
+
+            // ФСБЦ
+            fsbcStatus,
+            fsbcGroupLabel,
+            specFsbcCode,
+            refFsbcCode,
+            specFsbcName,
+            specUnitFsbc,
+            specKperRaw,
+            refFsbcRow,
+            fsbcDiffs,
+            calcQtyK,
+
+            // Общий флаг несовпадения (для розовой подсветки всей строки)
+            hasMtrioIssue,
+            hasFsbcIssue,
+            hasAnyIssue
           });
         }
 
-        // 3. Позиции, присутствующие только в справочнике
-        const onlyInRef = allRefEntries.filter(entry => !usedSpecCodes.has(entry.normCode));
-        stats.onlyref = onlyInRef.length;
+        // 4. Неиспользованные позиции из Справочника МТРиО
+        const onlyInMtrio = hasMtrio
+          ? allMtrioEntries.filter(entry => !usedSpecCodes.has(entry.normCode))
+          : [];
+        stats.onlyMtrio = onlyInMtrio.length;
 
-        state.comparison = comparison;
-        state.onlyInRef = onlyInRef;
+        state.unifiedRows = unifiedRows;
+        state.onlyInMtrio = onlyInMtrio;
         state.stats = stats;
         state.page = 1;
 
         els.summaryCard.classList.remove('hidden');
         els.resultsCard.classList.remove('hidden');
-        els.btnExport.disabled = false;
+        els.btnExportReport.disabled = false;
+        els.btnExportMarked.disabled = stats.anyIssue === 0;
 
         renderStats();
         renderResultsTable();
       }
 
       // =========================================================================
-      // ОТОБРАЖЕНИЕ СТАТИСТИКИ И ТАБЛИЦЫ РЕЗУЛЬТАТОВ
+      // ОТОБРАЖЕНИЕ СТАТИСТИКИ И ЕДИНОЙ ТАБЛИЦЫ РЕЗУЛЬТАТОВ
       // =========================================================================
-
       function pctText(part, total) {
         if (!total) return '0%';
         return `${((part / total) * 100).toFixed(1)}%`;
@@ -2105,24 +2893,36 @@
       function renderStats() {
         const s = state.stats;
         document.getElementById('statTotal').textContent = s.total.toLocaleString('ru-RU');
-        document.getElementById('statMatch').textContent = s.match.toLocaleString('ru-RU');
-        document.getElementById('statDiff').textContent = s.diff.toLocaleString('ru-RU');
-        document.getElementById('statMissing').textContent = s.missing.toLocaleString('ru-RU');
-        document.getElementById('statEmpty').textContent = s.empty.toLocaleString('ru-RU');
-        document.getElementById('statOnlyRef').textContent = s.onlyref.toLocaleString('ru-RU');
+        document.getElementById('statMtrioMatch').textContent = s.mtrioMatch.toLocaleString('ru-RU');
+        document.getElementById('statMtrioDiff').textContent = s.mtrioDiff.toLocaleString('ru-RU');
+        document.getElementById('statMtrioMissing').textContent = s.mtrioMissing.toLocaleString('ru-RU');
+        document.getElementById('statMtrioEmpty').textContent = s.mtrioEmpty.toLocaleString('ru-RU');
+        document.getElementById('statOnlyMtrio').textContent = s.onlyMtrio.toLocaleString('ru-RU');
 
-        document.getElementById('statMatchPct').textContent = pctText(s.match, s.total);
-        document.getElementById('statDiffPct').textContent = pctText(s.diff, s.total);
-        document.getElementById('statMissingPct').textContent = pctText(s.missing, s.total);
-        document.getElementById('statEmptyPct').textContent = pctText(s.empty, s.total);
+        document.getElementById('statMtrioMatchPct').textContent = pctText(s.mtrioMatch, s.total);
+        document.getElementById('statMtrioDiffPct').textContent = pctText(s.mtrioDiff, s.total);
+        document.getElementById('statMtrioMissingPct').textContent = pctText(s.mtrioMissing, s.total);
+        document.getElementById('statMtrioEmptyPct').textContent = pctText(s.mtrioEmpty, s.total);
+
+        document.getElementById('statAnyIssue').textContent = s.anyIssue.toLocaleString('ru-RU');
+        document.getElementById('statFsbcOk').textContent = s.fsbcOk.toLocaleString('ru-RU');
+        document.getElementById('statFsbcReplace').textContent = s.fsbcReplace.toLocaleString('ru-RU');
+        document.getElementById('statFsbcFill').textContent = s.fsbcFill.toLocaleString('ru-RU');
+        document.getElementById('statFsbcRemove').textContent = s.fsbcRemove.toLocaleString('ru-RU');
+        document.getElementById('statFsbcAttrs').textContent = s.fsbcAttrs.toLocaleString('ru-RU');
 
         const counts = {
           all: s.total,
-          match: s.match,
-          diff: s.diff,
-          missing: s.missing,
-          empty: s.empty,
-          onlyref: s.onlyref
+          any_issue: s.anyIssue,
+          mtrio_match: s.mtrioMatch,
+          mtrio_diff: s.mtrioDiff,
+          mtrio_missing: s.mtrioMissing,
+          mtrio_empty: s.mtrioEmpty,
+          only_mtrio: s.onlyMtrio,
+          REPLACE_CODE: s.fsbcReplace,
+          FILL_FSBC: s.fsbcFill,
+          REMOVE_FSBC: s.fsbcRemove,
+          ATTRS: s.fsbcAttrs
         };
 
         document.querySelectorAll('#filterPills .pill').forEach(p => {
@@ -2132,28 +2932,82 @@
         });
       }
 
-      function formatDiffForExcel(item) {
-        if (item.status === 'missing') return 'Код не найден в справочнике';
-        if (item.status !== 'diff') return '';
-        const parts = [];
-        if (item.unitMismatch && item.bestRefEntry) {
-          parts.push(`Ед. изм.: «${item.rawUnit || '—'}» ≠ «${item.bestRefEntry.rawUnit || '—'}»`);
+      /**
+       * Возвращает актуальные код ФСБЦ и наименование позиции из справочника для отображения в 8-м столбце.
+       */
+      function getActualFsbcInfo(item) {
+        const ref = item.refFsbcRow;
+        if (!ref) return null;
+
+        if (item.fsbcStatus === 'REMOVE_FSBC') {
+          const name = ref.mdmName || ref.fsbcName || '';
+          return {
+            title: 'Позиция в справочнике МДМ',
+            code: ref.fsbcCode || '—',
+            name
+          };
         }
-        if (item.diffOnlyInSpec.length > 0) {
-          parts.push(`Только в спец.: ${item.diffOnlyInSpec.join(', ')}`);
+
+        if (ref.fsbcCode && ref.fsbcCode !== '-' && ref.fsbcCode.toUpperCase() !== 'ОТСУТСТВУЕТ') {
+          return {
+            title: 'Актуальный код ФСБЦ',
+            code: ref.fsbcCode,
+            name: ref.fsbcName || ref.mdmName || ''
+          };
         }
-        if (item.diffOnlyInRef.length > 0) {
-          parts.push(`Только в справ.: ${item.diffOnlyInRef.join(', ')}`);
+
+        if (ref.mdmName) {
+          return {
+            title: 'Позиция в справочнике МДМ',
+            code: 'ФСБЦ отсутствует',
+            name: ref.mdmName
+          };
         }
-        return parts.join(' | ');
+
+        return null;
+      }
+
+      /**
+       * Формирует текстовое описание всех расхождений и актуального кода ФСБЦ для поиска и Excel.
+       */
+      function formatUnifiedReasonsText(item) {
+        if (!item.hasAnyIssue) return '';
+        const reasons = [];
+
+        if (item.mtrioStatus === 'missing') {
+          reasons.push('[МТРиО] Код отсутствует в справочнике МТРиО');
+        } else if (item.mtrioStatus === 'diff') {
+          const sub = [];
+          if (item.mtrioUnitMismatch && item.bestMtrioEntry) {
+            sub.push(`Ед. изм.: «${item.rawUnit || '—'}» ≠ «${item.bestMtrioEntry.rawUnit || '—'}»`);
+          }
+          if (item.diffOnlyInSpec.length > 0) {
+            sub.push(`Только в спец.: ${item.diffOnlyInSpec.join(', ')}`);
+          }
+          if (item.diffOnlyInMtrio.length > 0) {
+            sub.push(`Только в МТРиО: ${item.diffOnlyInMtrio.join(', ')}`);
+          }
+          if (sub.length > 0) reasons.push(`[МТРиО] ${sub.join('; ')}`);
+        }
+
+        if (item.hasFsbcIssue && item.fsbcDiffs.length > 0) {
+          reasons.push(`[ФСБЦ: ${item.fsbcGroupLabel}] ${item.fsbcDiffs.join('; ')}`);
+        }
+
+        const actual = getActualFsbcInfo(item);
+        if (actual) {
+          reasons.push(`${actual.title}: ${actual.code}${actual.name ? ` — ${actual.name}` : ''}`);
+        }
+
+        return reasons.join(' | ');
       }
 
       function getFilteredItems() {
         const q = state.searchQuery.trim().toLowerCase();
 
-        if (state.activeFilter === 'onlyref') {
-          if (!q) return state.onlyInRef;
-          return state.onlyInRef.filter(item =>
+        if (state.activeFilter === 'only_mtrio') {
+          if (!q) return state.onlyInMtrio;
+          return state.onlyInMtrio.filter(item =>
             item.rawCode.toLowerCase().includes(q) ||
             item.normCode.toLowerCase().includes(q) ||
             item.rawName.toLowerCase().includes(q) ||
@@ -2161,9 +3015,34 @@
           );
         }
 
-        let list = state.comparison;
-        if (state.activeFilter !== 'all') {
-          list = list.filter(item => item.status === state.activeFilter);
+        let list = state.unifiedRows;
+        switch (state.activeFilter) {
+          case 'any_issue':
+            list = list.filter(x => x.hasAnyIssue);
+            break;
+          case 'mtrio_match':
+            list = list.filter(x => x.mtrioStatus === 'match');
+            break;
+          case 'mtrio_diff':
+            list = list.filter(x => x.mtrioStatus === 'diff');
+            break;
+          case 'mtrio_missing':
+            list = list.filter(x => x.mtrioStatus === 'missing');
+            break;
+          case 'mtrio_empty':
+            list = list.filter(x => x.mtrioStatus === 'empty');
+            break;
+          case 'fsbc_ok':
+            list = list.filter(x => x.fsbcStatus === 'ok');
+            break;
+          case 'REPLACE_CODE':
+          case 'FILL_FSBC':
+          case 'REMOVE_FSBC':
+          case 'ATTRS':
+            list = list.filter(x => x.fsbcStatus === state.activeFilter);
+            break;
+          default:
+            break;
         }
 
         if (!q) return list;
@@ -2171,14 +3050,14 @@
         return list.filter(item => {
           if (item.rawCode.toLowerCase().includes(q) || item.normCode.toLowerCase().includes(q)) return true;
           if (item.rawName.toLowerCase().includes(q)) return true;
-          if (item.rawUnit.toLowerCase().includes(q)) return true;
-          if (formatDiffForExcel(item).toLowerCase().includes(q)) return true;
-          return item.refEntries.some(ref => ref.rawName.toLowerCase().includes(q));
+          if (item.specFsbcCode.toLowerCase().includes(q) || item.refFsbcCode.toLowerCase().includes(q)) return true;
+          if (formatUnifiedReasonsText(item).toLowerCase().includes(q)) return true;
+          return item.mtrioRefEntries.some(ref => ref.rawName.toLowerCase().includes(q));
         });
       }
 
-      function renderStatusCell(item) {
-        switch (item.status) {
+      function renderMtrioStatusCell(item) {
+        switch (item.mtrioStatus) {
           case 'match':
             return `<span class="status-tag st-match">✓ Совпадает</span>`;
           case 'diff': {
@@ -2189,62 +3068,108 @@
             `;
           }
           case 'missing':
-            return `<span class="status-tag st-missing">✗ Нет в справочнике</span>`;
+            return `<span class="status-tag st-missing">✗ Нет в МТРиО</span>`;
           case 'empty':
             return `<span class="status-tag st-empty">— Пустой код</span>`;
+          case 'unloaded':
+            return `<span class="muted" style="font-size:11.5px;">МТРиО не загружен</span>`;
           default:
             return '';
         }
       }
 
-      function renderUnitCell(item) {
-        const specU = item.rawUnit || '—';
-        if (!item.bestRefEntry) {
-          return `<span class="muted">${escapeHtml(specU)}</span>`;
+      function renderFsbcCell(item) {
+        if (item.fsbcStatus === 'skip') {
+          return '<span class="muted">—</span>';
         }
-        const refU = item.bestRefEntry.rawUnit || '—';
-        if (item.unitMismatch) {
-          return `<span class="unit-diff-mark">${escapeHtml(specU)} → ${escapeHtml(refU)}</span>`;
+        if (item.fsbcStatus === 'unloaded') {
+          return '<span class="muted" style="font-size:11px;">Справ. ФСБЦ не загружен</span>';
         }
-        return `<span>${escapeHtml(specU)}</span>`;
+        if (item.fsbcStatus === 'ok') {
+          const codeInfo = item.specFsbcCode
+            ? `<div class="fsbc-codes muted">${escapeHtml(item.specFsbcCode)}</div>`
+            : '';
+          return `<span class="status-tag st-match">${escapeHtml(item.fsbcGroupLabel)}</span>${codeInfo}`;
+        }
+
+        const badgeMap = {
+          REPLACE_CODE: 'g-replace',
+          FILL_FSBC: 'g-fill',
+          REMOVE_FSBC: 'g-remove',
+          ATTRS: 'g-attrs'
+        };
+        const cls = badgeMap[item.fsbcStatus] || 'g-attrs';
+
+        return `
+          <span class="status-tag ${cls}">${escapeHtml(item.fsbcGroupLabel)}</span>
+          <div class="fsbc-codes">${escapeHtml(item.specFsbcCode || '—')} → <strong>${escapeHtml(item.refFsbcCode || '—')}</strong></div>
+          ${item.refFsbcRow ? `<div class="fsbc-sub">ФСБЦ: ${escapeHtml(item.refFsbcRow.unitFsbc || '-')} / Кпер: ${escapeHtml(item.refFsbcRow.kPer ?? '-')}</div>` : ''}
+        `;
       }
 
-      function renderDiffDetailsCell(item) {
-        if (item.status === 'missing') {
-          return `<span style="color:var(--danger-text);font-weight:600;">Код отсутствует в справочнике</span>`;
-        }
-        if (item.status !== 'diff') {
+      /**
+       * Рендер 8-го столбца «Что не совпадает»:
+       * причины расхождений + актуальный код ФСБЦ и наименование позиции.
+       */
+      function renderUnifiedDiffCell(item) {
+        if (!item.hasAnyIssue) {
           return '<span class="muted">—</span>';
         }
 
-        const parts = [];
+        const blocks = [];
 
-        if (item.unitMismatch && item.bestRefEntry) {
-          const uSpec = item.rawUnit || 'пусто';
-          const uRef = item.bestRefEntry.rawUnit || 'пусто';
-          parts.push(`
+        // 1. Причины по МТРиО
+        if (item.mtrioStatus === 'missing') {
+          blocks.push(`
             <div class="diff-group">
-              <span class="diff-label">Ед. изм.:</span>
-              <span class="diff-chip diff-chip-unit">${escapeHtml(uSpec)} ≠ ${escapeHtml(uRef)}</span>
+              <span class="diff-source-badge">МТРиО</span>
+              <span style="color:var(--danger-text);font-weight:600;">Код отсутствует в справочнике МТРиО</span>
+            </div>
+          `);
+        } else if (item.mtrioStatus === 'diff') {
+          if (item.mtrioUnitMismatch && item.bestMtrioEntry) {
+            blocks.push(`
+              <div class="diff-group">
+                <span class="diff-source-badge">МТРиО</span>
+                <span class="diff-label">Ед. изм.:</span>
+                <span class="diff-chip diff-chip-unit">${escapeHtml(item.rawUnit || 'пусто')} ≠ ${escapeHtml(item.bestMtrioEntry.rawUnit || 'пусто')}</span>
+              </div>
+            `);
+          }
+          if (item.diffOnlyInSpec.length > 0) {
+            const chips = item.diffOnlyInSpec.map(w => `<span class="diff-chip diff-chip-spec">${escapeHtml(w)}</span>`).join('');
+            blocks.push(`<div class="diff-group"><span class="diff-source-badge">МТРиО</span><span class="diff-label">Только в спец.:</span>${chips}</div>`);
+          }
+          if (item.diffOnlyInMtrio.length > 0) {
+            const chips = item.diffOnlyInMtrio.map(w => `<span class="diff-chip diff-chip-ref">${escapeHtml(w)}</span>`).join('');
+            blocks.push(`<div class="diff-group"><span class="diff-source-badge">МТРиО</span><span class="diff-label">Только в справ.:</span>${chips}</div>`);
+          }
+        }
+
+        // 2. Причины по ФСБЦ
+        if (item.hasFsbcIssue && item.fsbcDiffs.length > 0) {
+          blocks.push(`
+            <div class="diff-group">
+              <span class="diff-source-badge">ФСБЦ</span>
+              <span>${escapeHtml(item.fsbcDiffs.join('; '))}</span>
             </div>
           `);
         }
 
-        if (item.diffOnlyInSpec.length > 0) {
-          const chips = item.diffOnlyInSpec
-            .map(w => `<span class="diff-chip diff-chip-spec">${escapeHtml(w)}</span>`)
-            .join('');
-          parts.push(`<div class="diff-group"><span class="diff-label">Только в спец.:</span>${chips}</div>`);
+        // 3. Актуальный код ФСБЦ и наименование позиции из действующего справочника
+        const actual = getActualFsbcInfo(item);
+        if (actual) {
+          blocks.push(`
+            <div class="diff-actual-box">
+              <div class="diff-actual-title">${escapeHtml(actual.title)}:</div>
+              <div>
+                <span class="diff-actual-code">${escapeHtml(actual.code)}</span>${actual.name ? ` — ${escapeHtml(actual.name)}` : ''}
+              </div>
+            </div>
+          `);
         }
 
-        if (item.diffOnlyInRef.length > 0) {
-          const chips = item.diffOnlyInRef
-            .map(w => `<span class="diff-chip diff-chip-ref">${escapeHtml(w)}</span>`)
-            .join('');
-          parts.push(`<div class="diff-group"><span class="diff-label">Только в справ.:</span>${chips}</div>`);
-        }
-
-        return parts.length > 0 ? parts.join('') : '<span class="muted">—</span>';
+        return blocks.join('');
       }
 
       function renderResultsTable() {
@@ -2256,38 +3181,42 @@
         const startIdx = (state.page - 1) * state.pageSize;
         const pageItems = items.slice(startIdx, startIdx + state.pageSize);
 
-        if (state.activeFilter === 'onlyref') {
+        if (state.activeFilter === 'only_mtrio') {
           els.resultsThead.innerHTML = `
             <tr>
               <th>№ стр.</th>
               <th>Код</th>
               <th>Норм. код</th>
-              <th>Наименование в справочнике</th>
+              <th>Наименование в справочнике МТРиО</th>
               <th>Ед. изм.</th>
             </tr>
           `;
         } else {
+          // Строгий порядок столбцов 1..8:
+          // 1. № стр. | 2. Код МДМ | 3. Наименование в спецификации | 4. Ед. изм. |
+          // 5. Наименование в справочнике МТРиО | 6. Статус МТРиО | 7. Проверка ФСБЦ | 8. Что не совпадает
           els.resultsThead.innerHTML = `
             <tr>
               <th>№ стр.</th>
-              <th>Код</th>
+              <th>Код МДМ</th>
               <th>Наименование в спецификации</th>
               <th>Ед. изм.</th>
-              <th>Статус</th>
-              <th>Наименование в справочнике</th>
+              <th>Наименование в справочнике МТРиО</th>
+              <th>Статус МТРиО</th>
+              <th>Проверка ФСБЦ</th>
               <th>Что не совпадает</th>
             </tr>
           `;
         }
 
         if (pageItems.length === 0) {
-          const colSpan = state.activeFilter === 'onlyref' ? 5 : 7;
+          const colSpan = state.activeFilter === 'only_mtrio' ? 5 : 8;
           els.resultsTbody.innerHTML = `
             <tr>
               <td colspan="${colSpan}" class="empty-state">Нет строк, соответствующих выбранному фильтру или поиску.</td>
             </tr>
           `;
-        } else if (state.activeFilter === 'onlyref') {
+        } else if (state.activeFilter === 'only_mtrio') {
           els.resultsTbody.innerHTML = pageItems.map(item => `
             <tr>
               <td class="mono muted">${item.rowNum}</td>
@@ -2303,18 +3232,16 @@
           `).join('');
         } else {
           els.resultsTbody.innerHTML = pageItems.map(item => {
-            const isMismatchRow = item.status === 'diff' || item.status === 'missing';
-            const rowClass = isMismatchRow ? ' class="row-mismatch"' : '';
-
+            const rowClass = item.hasAnyIssue ? ' class="row-mismatch"' : '';
             const codeHint = (item.rawCode && item.normCode && item.rawCode !== item.normCode)
               ? `<span class="norm-code-hint">норм: ${escapeHtml(item.normCode)}</span>`
               : '';
 
-            let refNamesHtml = '<span class="muted">—</span>';
-            if (item.refEntries.length > 0) {
-              refNamesHtml = item.refEntries.map(ref => `
+            let mtrioRefHtml = '<span class="muted">—</span>';
+            if (item.mtrioRefEntries.length > 0) {
+              mtrioRefHtml = item.mtrioRefEntries.map(ref => `
                 <div class="ref-item">
-                  ${item.refEntries.length > 1 ? `<span class="ref-row-tag">стр. ${ref.rowNum}</span>` : ''}
+                  ${item.mtrioRefEntries.length > 1 ? `<span class="ref-row-tag">стр. ${ref.rowNum}</span>` : ''}
                   <span class="has-tooltip" data-norm="${escapeHtml(ref.sortedString || '(пусто)')}">
                     ${escapeHtml(ref.rawName || '—')}
                   </span>
@@ -2322,11 +3249,20 @@
               `).join('');
             }
 
+            const specU = item.rawUnit || '—';
+            let unitHtml = `<span class="muted">${escapeHtml(specU)}</span>`;
+            if (item.bestMtrioEntry) {
+              const refU = item.bestMtrioEntry.rawUnit || '—';
+              unitHtml = item.mtrioUnitMismatch
+                ? `<span class="unit-diff-mark">${escapeHtml(specU)} → ${escapeHtml(refU)}</span>`
+                : `<span>${escapeHtml(specU)}</span>`;
+            }
+
             return `
               <tr${rowClass}>
-                <td class="mono muted">${item.rowNum}</td>
+                <td class="mono muted">${item.rowNum}${item.pos ? `<div style="font-size:10.5px;">поз. ${escapeHtml(item.pos)}</div>` : ''}</td>
                 <td class="mono">
-                  ${escapeHtml(item.rawCode || '—')}
+                  <strong>${escapeHtml(item.rawCode || '—')}</strong>
                   ${codeHint}
                 </td>
                 <td class="name-cell">
@@ -2334,10 +3270,11 @@
                     ${escapeHtml(item.rawName || '—')}
                   </span>
                 </td>
-                <td class="unit-cell">${renderUnitCell(item)}</td>
-                <td style="white-space:nowrap;">${renderStatusCell(item)}</td>
-                <td class="name-cell">${refNamesHtml}</td>
-                <td class="diff-cell">${renderDiffDetailsCell(item)}</td>
+                <td class="unit-cell">${unitHtml}</td>
+                <td class="name-cell">${mtrioRefHtml}</td>
+                <td style="white-space:nowrap;">${renderMtrioStatusCell(item)}</td>
+                <td class="fsbc-cell">${renderFsbcCell(item)}</td>
+                <td class="diff-cell">${renderUnifiedDiffCell(item)}</td>
               </tr>
             `;
           }).join('');
@@ -2363,9 +3300,8 @@
       }
 
       // =========================================================================
-      // СТИЛИЗОВАННЫЙ ЭКСПОРТ В EXCEL (3 ЛИСТА)
+      // СТИЛИЗОВАННЫЙ ЭКСПОРТ В EXCEL (ОТЧЁТ СВЕРКИ + ИСХОДНАЯ СО С ПОДСВЕТКОЙ)
       // =========================================================================
-
       const STYLE_HEADER = {
         font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'FFFFFF' } },
         fill: { fgColor: { rgb: '1B365D' } },
@@ -2378,14 +3314,7 @@
         }
       };
 
-      const STATUS_FILL_RGB = {
-        match: 'F0FDF4',
-        diff: 'FFE4E6',     // Розовая заливка строки при расхождении
-        missing: 'FECDD3',  // Насыщенно-розовая заливка при отсутствии в справочнике
-        empty: 'F1F5F9'
-      };
-
-      function buildStyledSheet(headers, rowsAoa, colWidths, rowStatuses = null) {
+      function buildStyledSheet(headers, rowsAoa, colWidths, rowColors = null) {
         const aoa = [headers, ...rowsAoa];
         const ws = XLSX.utils.aoa_to_sheet(aoa);
         ws['!cols'] = colWidths.map(w => ({ wch: w }));
@@ -2397,8 +3326,8 @@
         }
 
         for (let r = 0; r < rowsAoa.length; r++) {
-          const st = rowStatuses ? rowStatuses[r] : null;
-          const bgRgb = (st && STATUS_FILL_RGB[st]) ? STATUS_FILL_RGB[st] : (r % 2 === 1 ? 'F8FAFC' : 'FFFFFF');
+          const customBg = rowColors ? rowColors[r] : null;
+          const bgRgb = customBg || (r % 2 === 1 ? 'F8FAFC' : 'FFFFFF');
 
           for (let c = 0; c < headers.length; c++) {
             const ref = XLSX.utils.encode_cell({ r: r + 1, c });
@@ -2419,182 +3348,296 @@
         return ws;
       }
 
-      function exportToExcel() {
-        if (!state.comparison.length && !state.onlyInRef.length) return;
+      // Экспорт 1: Полный отчёт сверки
+      els.btnExportReport.addEventListener('click', () => {
+        if (!state.unifiedRows.length || typeof XLSX === 'undefined') return;
 
-        const statusLabels = {
+        const mtrioStatusLabels = {
           match: '✓ Совпадает',
           diff: '≠ Расхождение',
-          missing: '✗ Нет в справочнике',
-          empty: '— Пустой код'
+          missing: '✗ Нет в МТРиО',
+          empty: '— Пустой код',
+          unloaded: 'МТРиО не загружен'
         };
 
-        // Лист 1: «Сравнение»
+        // Порядок столбцов соответствует таблице на экране (Статус МТРиО -> Проверка ФСБЦ -> Что не совпадает)
         const headers1 = [
-          '№ строки',
-          'Код (исходный)',
-          'Код (норм.)',
+          '№ стр.',
+          'Поз.',
+          'Код МДМ (исх.)',
+          'Код МДМ (норм.)',
           'Наименование в спецификации',
           'Ед. изм. (спец.)',
-          'Статус',
-          'Совпадение (%)',
-          'Наименование в справочнике',
-          'Ед. изм. (справ.)',
-          'Что не совпадает'
+          'Наименование в МТРиО',
+          'Ед. изм. (МТРиО)',
+          'Статус МТРиО',
+          'Совп. МТРиО (%)',
+          'Проверка ФСБЦ',
+          'Код ФСБЦ (спец.)',
+          'Код ФСБЦ (актуальный)',
+          'Наименование ФСБЦ (актуальное)',
+          'Кол-во с Кпер. (расчёт)',
+          'Что не совпадает (причина + актуальный ФСБЦ)'
         ];
 
         const rows1 = [];
-        const statuses1 = [];
+        const colors1 = [];
 
-        for (const item of state.comparison) {
-          const refText = item.refEntries.length > 0
-            ? item.refEntries.map(r => (item.refEntries.length > 1 ? `[стр. ${r.rowNum}] ${r.rawName}` : r.rawName)).join(' | ')
+        for (const item of state.unifiedRows) {
+          const mtrioRefText = item.mtrioRefEntries.length > 0
+            ? item.mtrioRefEntries.map(r => (item.mtrioRefEntries.length > 1 ? `[стр. ${r.rowNum}] ${r.rawName}` : r.rawName)).join(' | ')
             : '';
 
           rows1.push([
             item.rowNum,
+            item.pos,
             item.rawCode,
             item.normCode,
             item.rawName,
             item.rawUnit,
-            statusLabels[item.status] || item.status,
+            mtrioRefText,
+            item.bestMtrioEntry ? item.bestMtrioEntry.rawUnit : '',
+            mtrioStatusLabels[item.mtrioStatus] || item.mtrioStatus,
             item.similarity !== null ? item.similarity : '',
-            refText,
-            item.bestRefEntry ? item.bestRefEntry.rawUnit : '',
-            formatDiffForExcel(item)
+            item.fsbcGroupLabel || (item.fsbcStatus === 'unloaded' ? 'Не загружен' : '—'),
+            item.specFsbcCode,
+            item.refFsbcCode,
+            item.refFsbcRow ? (item.refFsbcRow.fsbcName || item.refFsbcRow.mdmName || '') : '',
+            item.calcQtyK,
+            formatUnifiedReasonsText(item)
           ]);
-          statuses1.push(item.status);
+
+          if (item.hasAnyIssue) {
+            colors1.push('FFE4E6'); // Розовая подсветка строки при любом расхождении
+          } else if (item.mtrioStatus === 'match') {
+            colors1.push('F0FDF4');
+          } else {
+            colors1.push('F1F5F9');
+          }
         }
 
-        // Лист 2: «Только в справочнике»
-        const headers2 = ['№ строки', 'Код (исходный)', 'Код (норм.)', 'Наименование в справочнике', 'Ед. изм.'];
-        const rows2 = state.onlyInRef.map(item => [
-          item.rowNum,
-          item.rawCode,
-          item.normCode,
-          item.rawName,
-          item.rawUnit
-        ]);
-
-        // Лист 3: «Сводка»
-        const s = state.stats;
-        const headers3 = ['Показатель', 'Количество / Значение', 'Доля'];
-        const rows3 = [
-          ['Всего строк в спецификации', s.total, '100%'],
-          ['✓ Совпадает', s.match, pctText(s.match, s.total)],
-          ['≠ Расхождение', s.diff, pctText(s.diff, s.total)],
-          ['✗ Нет в справочнике', s.missing, pctText(s.missing, s.total)],
-          ['— Пустой код', s.empty, pctText(s.empty, s.total)],
-          ['Только в справочнике (не использованы)', s.onlyref, '—'],
-          ['', '', ''],
-          ['Слова-исключения', els.stopWordsInput.value || '—', ''],
-          ['Файл справочника', state.ref.fileName || '', `Лист: ${state.ref.sheetName || ''}`],
-          ['Файл спецификации', state.spec.fileName || '', `Лист: ${state.spec.sheetName || ''}`],
-          ['Дата формирования', new Date().toLocaleString('ru-RU'), '']
-        ];
-        const statuses3 = [null, 'match', 'diff', 'missing', 'empty', null, null, null, null, null, null];
-
         const wb = XLSX.utils.book_new();
-
-        const ws1 = buildStyledSheet(headers1, rows1, [10, 16, 15, 42, 13, 20, 14, 42, 13, 44], statuses1);
+        const ws1 = buildStyledSheet(
+          headers1,
+          rows1,
+          [9, 8, 15, 14, 38, 12, 38, 12, 18, 13, 22, 18, 18, 38, 15, 52],
+          colors1
+        );
         XLSX.utils.book_append_sheet(wb, ws1, 'Сравнение');
 
+        // Лист 2: Только в МТРиО
+        const headers2 = ['№ стр.', 'Код (исх.)', 'Код (норм.)', 'Наименование в справочнике МТРиО', 'Ед. изм.'];
+        const rows2 = state.onlyInMtrio.map(x => [x.rowNum, x.rawCode, x.normCode, x.rawName, x.rawUnit]);
         const ws2 = XLSX.utils.aoa_to_sheet([headers2, ...rows2]);
-        ws2['!cols'] = [{ wch: 12 }, { wch: 18 }, { wch: 16 }, { wch: 56 }, { wch: 12 }];
+        ws2['!cols'] = [{ wch: 10 }, { wch: 16 }, { wch: 15 }, { wch: 56 }, { wch: 12 }];
         for (let c = 0; c < headers2.length; c++) {
           const ref = XLSX.utils.encode_cell({ r: 0, c });
           if (ws2[ref]) ws2[ref].s = STYLE_HEADER;
         }
-        XLSX.utils.book_append_sheet(wb, ws2, 'Только в справочнике');
+        XLSX.utils.book_append_sheet(wb, ws2, 'Только в МТРиО');
 
-        const ws3 = buildStyledSheet(headers3, rows3, [40, 28, 22], statuses3);
-        XLSX.utils.book_append_sheet(wb, ws3, 'Сводка');
+        // Лист 3: Отклонения ФСБЦ
+        const fsbcIssues = state.unifiedRows.filter(x => x.hasFsbcIssue);
+        if (fsbcIssues.length > 0) {
+          const headers3 = [
+            'Группа ФСБЦ', 'Строка Excel', 'Поз.', 'Код МДМ',
+            'Наименование в спецификации', 'Кол-во',
+            'Код ФСБЦ (спец.)', 'Код ФСБЦ (актуальный)',
+            'Наименование ФСБЦ (актуальное)', 'Кол-во с Кпер.', 'Причина отклонения ФСБЦ'
+          ];
+          const rows3 = fsbcIssues.map(r => [
+            r.fsbcGroupLabel, r.rowNum, r.pos, r.mdm10 || r.rawCode,
+            r.rawName, r.qty !== null ? r.qty : '',
+            r.specFsbcCode, r.refFsbcCode,
+            r.refFsbcRow ? (r.refFsbcRow.fsbcName || r.refFsbcRow.mdmName || '-') : '-',
+            r.calcQtyK, r.fsbcDiffs.join('; ')
+          ]);
+          const ws3 = buildStyledSheet(
+            headers3,
+            rows3,
+            [24, 12, 8, 15, 36, 12, 20, 20, 38, 15, 44],
+            rows3.map(() => 'FFE4E6')
+          );
+          XLSX.utils.book_append_sheet(wb, ws3, 'Отклонения ФСБЦ');
+        }
 
-        const dateTag = new Date().toISOString().slice(0, 10);
-        XLSX.writeFile(wb, `Сравнение_МТРиО_${dateTag}.xlsx`);
-      }
+        // Лист 4: Сводка
+        const s = state.stats;
+        const headers4 = ['Показатель', 'Значение', 'Примечание'];
+        const rows4 = [
+          ['Всего строк в спецификации', s.total, '100%'],
+          ['Всего строк с расхождениями (розовые)', s.anyIssue, pctText(s.anyIssue, s.total)],
+          ['✓ МТРиО: Совпадает', s.mtrioMatch, pctText(s.mtrioMatch, s.total)],
+          ['≠ МТРиО: Расхождение', s.mtrioDiff, pctText(s.mtrioDiff, s.total)],
+          ['✗ МТРиО: Нет в справочнике', s.mtrioMissing, pctText(s.mtrioMissing, s.total)],
+          ['— Пустой код МДМ', s.mtrioEmpty, pctText(s.mtrioEmpty, s.total)],
+          ['Только в справочнике МТРиО', s.onlyMtrio, 'Не использованы'],
+          ['✓ ФСБЦ: Корректно', s.fsbcOk, ''],
+          ['ФСБЦ: Замена кода', s.fsbcReplace, ''],
+          ['ФСБЦ: Заполнить код', s.fsbcFill, ''],
+          ['ФСБЦ: Убрать / заменить код', s.fsbcRemove, ''],
+          ['ФСБЦ: Корректировка атрибутов', s.fsbcAttrs, ''],
+          ['', '', ''],
+          ['Контрольная дата ФСБЦ', controlDateInput.value, ''],
+          ['Слова-исключения', els.stopWordsInput.value || '—', ''],
+          ['Справочник МТРиО', state.mtrio.fileName || 'Не загружен', ''],
+          ['Справочник МДМ ↔ ФСБЦ', state.fsbc.fileName || 'Не загружен', ''],
+          ['Спецификация', state.spec.fileName || '', `Дата отчёта: ${new Date().toLocaleString('ru-RU')}`]
+        ];
+        const ws4 = buildStyledSheet(headers4, rows4, [38, 32, 28]);
+        XLSX.utils.book_append_sheet(wb, ws4, 'Сводка');
+
+        const baseName = (state.spec.fileName || 'спецификация').replace(/\.(xlsx|xls|csv)$/i, '');
+        XLSX.writeFile(wb, `Отчёт_сверки_${baseName}.xlsx`);
+      });
+
+      // Экспорт 2: Исходная спецификация с розовой подсветкой проблемных строк
+      els.btnExportMarked.addEventListener('click', () => {
+        if (!state.spec.rows || !state.unifiedRows.length || typeof XLSX === 'undefined') return;
+
+        const matrix = state.spec.rows.map(row => Array.isArray(row) ? [...row] : []);
+        const hdrIdx = state.spec.headerRowIdx || 0;
+        const headerRow = matrix[hdrIdx] || [];
+        const commentColIdx = headerRow.length;
+        headerRow[commentColIdx] = 'Результат проверки (МТРиО + ФСБЦ)';
+
+        const issueByRawRow = new Map();
+        for (const item of state.unifiedRows) {
+          if (item.hasAnyIssue) issueByRawRow.set(item.rawRowIdx, item);
+        }
+
+        for (const [rIdx, item] of issueByRawRow.entries()) {
+          if (!matrix[rIdx]) matrix[rIdx] = [];
+          matrix[rIdx][commentColIdx] = formatUnifiedReasonsText(item);
+        }
+
+        const ws = XLSX.utils.aoa_to_sheet(matrix);
+        const maxCols = commentColIdx + 1;
+
+        for (let c = 0; c < maxCols; c++) {
+          const ref = XLSX.utils.encode_cell({ r: hdrIdx, c });
+          if (ws[ref]) ws[ref].s = STYLE_HEADER;
+        }
+
+        for (const rIdx of issueByRawRow.keys()) {
+          for (let c = 0; c < maxCols; c++) {
+            const ref = XLSX.utils.encode_cell({ r: rIdx, c });
+            if (!ws[ref]) ws[ref] = { t: 's', v: '' };
+            ws[ref].s = {
+              font: { name: 'Calibri', sz: 10, color: { rgb: '0F172A' } },
+              fill: { fgColor: { rgb: 'FFE4E6' } },
+              alignment: { vertical: 'center', wrapText: true },
+              border: {
+                top: { style: 'thin', color: { rgb: '94A3B8' } },
+                bottom: { style: 'thin', color: { rgb: '94A3B8' } },
+                left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+                right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+              }
+            };
+          }
+        }
+
+        ws['!cols'] = Array.from({ length: maxCols }, (_, i) => ({ wch: i === commentColIdx ? 56 : 18 }));
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Спецификация_проверка');
+
+        const baseName = (state.spec.fileName || 'спецификация').replace(/\.(xlsx|xls|csv)$/i, '');
+        XLSX.writeFile(wb, `СО_с_подсветкой_${baseName}.xlsx`);
+      });
 
       // =========================================================================
-      // ОБРАБОТЧИКИ СОБЫТИЙ, ТУЛТИПЫ И ИНИЦИАЛИЗАЦИЯ КЭША
+      // СОБЫТИЯ ИНТЕРФЕЙСА, МОДАЛЬНОЕ ОКНО URL И ТУЛТИПЫ
       // =========================================================================
-
-      function setupDropzone(dropzoneEl, inputEl, type) {
+      function setupDropzone(dropzoneEl, cardEl, inputEl, handlerFn) {
         inputEl.addEventListener('change', (e) => {
           const file = e.target.files && e.target.files[0];
-          if (file) handleFileSelect(type, file);
+          if (file) handlerFn(file);
           inputEl.value = '';
         });
 
-        dropzoneEl.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          dropzoneEl.classList.add('dragover');
-        });
-
-        dropzoneEl.addEventListener('dragleave', () => {
-          dropzoneEl.classList.remove('dragover');
-        });
-
-        dropzoneEl.addEventListener('drop', (e) => {
-          e.preventDefault();
-          dropzoneEl.classList.remove('dragover');
-          const file = e.dataTransfer.files && e.dataTransfer.files[0];
-          if (file) handleFileSelect(type, file);
+        [dropzoneEl, cardEl].forEach(el => {
+          el.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzoneEl.classList.add('dragover');
+          });
+          el.addEventListener('dragleave', (e) => {
+            if (!el.contains(e.relatedTarget)) {
+              dropzoneEl.classList.remove('dragover');
+            }
+          });
+          el.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzoneEl.classList.remove('dragover');
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) handlerFn(file);
+          });
         });
       }
 
-      setupDropzone(els.refDropzone, els.refFileInput, 'ref');
-      setupDropzone(els.specDropzone, els.specFileInput, 'spec');
+      setupDropzone(els.mtrioDropzone, els.mtrioCard, els.mtrioFileInput, handleMtrioFile);
+      setupDropzone(els.fsbcDropzone, els.fsbcCard, els.fsbcFileInput, handleFsbcFile);
+      setupDropzone(els.specDropzone, els.specCard, els.specFileInput, handleSpecFile);
 
-      // Кнопка ручной очистки кэша справочника
-      els.btnClearRefCache.addEventListener('click', async () => {
-        await clearRefCache();
-        state.ref = {
+      els.uploadFsbcBtn.addEventListener('click', () => els.fsbcFileInput.click());
+      els.fetchCloudFsbcBtn.addEventListener('click', fetchFsbcFromCloud);
+
+      els.clearFsbcBtn.addEventListener('click', async () => {
+        await dbDelete(STORE_FSBC, 'fsbc_latest');
+        state.fsbc = { fileName: null, uploadedAt: null, rows: null };
+        updateFsbcUI();
+        if (canRunCheck()) runUnifiedCheck();
+      });
+
+      els.btnClearMtrioCache.addEventListener('click', async () => {
+        await dbDelete(STORE_MTRIO, 'mtrio_latest');
+        state.mtrio = {
           fileName: null,
           sheetName: null,
           rows: null,
           error: null,
           savedAt: null,
           fromCache: false,
-          cacheNotice: 'Кэш справочника очищен. Загрузите новый файл.'
+          cacheNotice: 'Кэш справочника МТРиО очищен. Загрузите новый файл.'
         };
-        renderFilePreview('ref');
+        renderPreviewBlock('mtrio');
+        if (canRunCheck()) runUnifiedCheck();
       });
 
-      function onSettingChange(type) {
-        if (type) renderFilePreview(type);
-        if (state.ref.rows && !state.ref.error && state.spec.rows && !state.spec.error) {
-          runComparison();
-        }
+      function onSettingChange(previewType) {
+        if (previewType) renderPreviewBlock(previewType);
+        if (canRunCheck()) runUnifiedCheck();
       }
 
-      [els.refCodeCol, els.refNameCol, els.refUnitCol, els.refHeaderRows].forEach(input => {
-        input.addEventListener('input', () => onSettingChange('ref'));
+      [els.mtrioCodeCol, els.mtrioNameCol, els.mtrioUnitCol, els.mtrioHeaderRows].forEach(inp => {
+        inp.addEventListener('input', () => onSettingChange('mtrio'));
       });
 
-      [els.specCodeCol, els.specNameCols, els.specUnitCol, els.specHeaderRows].forEach(input => {
-        input.addEventListener('input', () => onSettingChange('spec'));
+      [els.specCodeCol, els.specNameCols, els.specUnitCol, els.specHeaderRows].forEach(inp => {
+        inp.addEventListener('input', () => onSettingChange('spec'));
       });
 
       els.stopWordsInput.addEventListener('input', () => onSettingChange(null));
+      controlDateInput.addEventListener('change', () => {
+        updateFsbcUI();
+        if (canRunCheck()) runUnifiedCheck();
+      });
 
-      els.btnCompare.addEventListener('click', runComparison);
-      els.btnExport.addEventListener('click', exportToExcel);
+      els.btnCompare.addEventListener('click', runUnifiedCheck);
 
+      // Фильтры-пилюли и клики по KPI
       els.filterPills.addEventListener('click', (e) => {
         const btn = e.target.closest('.pill');
-        if (btn && btn.dataset.filter) {
-          setActiveFilter(btn.dataset.filter);
-        }
+        if (btn && btn.dataset.filter) setActiveFilter(btn.dataset.filter);
       });
 
       document.querySelectorAll('.kpi').forEach(card => {
         card.addEventListener('click', () => {
-          if (card.dataset.filter) {
-            setActiveFilter(card.dataset.filter);
-          }
+          if (card.dataset.filter) setActiveFilter(card.dataset.filter);
         });
       });
 
+      // Поиск и пагинация
       els.searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         state.page = 1;
@@ -2613,7 +3656,49 @@
         renderResultsTable();
       });
 
-      // Плавающий тултип
+      // Модальное окно настройки URL справочника ФСБЦ
+      const urlModalBackdrop = document.getElementById('urlModalBackdrop');
+      const cloudUrlInput = document.getElementById('cloudUrlInput');
+
+      function openUrlModal() {
+        cloudUrlInput.value = getCloudUrl();
+        urlModalBackdrop.classList.add('open');
+        cloudUrlInput.focus();
+      }
+
+      function closeUrlModal() {
+        urlModalBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('openUrlModalBtn').addEventListener('click', openUrlModal);
+      document.getElementById('closeUrlModalBtn').addEventListener('click', closeUrlModal);
+      urlModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === urlModalBackdrop) closeUrlModal();
+      });
+      document.getElementById('resetCloudUrlBtn').addEventListener('click', () => {
+        cloudUrlInput.value = DEFAULT_CLOUD_REF_URL;
+      });
+      document.getElementById('saveCloudUrlBtn').addEventListener('click', () => {
+        const val = cloudUrlInput.value.trim();
+        if (!val) {
+          alert('Укажите ссылку или нажмите «Сбросить по умолчанию».');
+          return;
+        }
+        setCloudUrl(val);
+        closeUrlModal();
+      });
+      document.getElementById('saveAndFetchUrlBtn').addEventListener('click', async () => {
+        const val = cloudUrlInput.value.trim();
+        if (!val) {
+          alert('Укажите ссылку или нажмите «Сбросить по умолчанию».');
+          return;
+        }
+        setCloudUrl(val);
+        closeUrlModal();
+        await fetchFsbcFromCloud();
+      });
+
+      // Плавающий тултип нормализации
       document.addEventListener('mouseover', (e) => {
         const target = e.target.closest('.has-tooltip');
         if (!target) return;
@@ -2626,15 +3711,11 @@
       });
 
       document.addEventListener('mousemove', (e) => {
-        if (els.tooltip.style.opacity === '1') {
-          positionTooltip(e);
-        }
+        if (els.tooltip.style.opacity === '1') positionTooltip(e);
       });
 
       document.addEventListener('mouseout', (e) => {
-        if (e.target.closest('.has-tooltip')) {
-          els.tooltip.style.opacity = '0';
-        }
+        if (e.target.closest('.has-tooltip')) els.tooltip.style.opacity = '0';
       });
 
       function positionTooltip(e) {
@@ -2643,38 +3724,41 @@
         let left = e.clientX + pad;
         let top = e.clientY + pad;
 
-        if (left + ttRect.width > window.innerWidth - 10) {
-          left = e.clientX - ttRect.width - pad;
-        }
-        if (top + ttRect.height > window.innerHeight - 10) {
-          top = e.clientY - ttRect.height - pad;
-        }
+        if (left + ttRect.width > window.innerWidth - 10) left = e.clientX - ttRect.width - pad;
+        if (top + ttRect.height > window.innerHeight - 10) top = e.clientY - ttRect.height - pad;
 
         els.tooltip.style.left = `${Math.max(8, left)}px`;
         els.tooltip.style.top = `${Math.max(8, top)}px`;
       }
 
-      // При старте проверяем кэш Справочника МТРиО (актуален не более 7 дней)
+      // =========================================================================
+      // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ (ВОССТАНОВЛЕНИЕ ОБЕИХ БАЗ ИЗ INDEXEDDB)
+      // =========================================================================
       (async () => {
-        const cached = await loadRefFromCache();
-        if (!cached || !cached.rows || !cached.savedAt) return;
-
-        const ageMs = Date.now() - cached.savedAt;
-        if (ageMs > REF_CACHE_TTL_MS) {
-          // Срок хранения 7 дней истёк — очищаем кэш
-          await clearRefCache();
-          state.ref.cacheNotice = `Срок хранения справочника «${cached.fileName || 'МТРиО'}» в кэше (7 дней) истёк — кэш очищен. Загрузите актуальную версию.`;
-          renderFilePreview('ref');
-          return;
+        // 1. Восстанавливаем Справочник МТРиО (если в кэше не более 7 дней)
+        const cachedMtrio = await dbGet(STORE_MTRIO, 'mtrio_latest');
+        if (cachedMtrio && cachedMtrio.rows && cachedMtrio.savedAt) {
+          const ageMs = Date.now() - cachedMtrio.savedAt;
+          if (ageMs > MTRIO_CACHE_TTL_MS) {
+            await dbDelete(STORE_MTRIO, 'mtrio_latest');
+            state.mtrio.cacheNotice = `Срок хранения справочника «${cachedMtrio.fileName || 'МТРиО'}» в кэше (7 дней) истёк — кэш очищен. Загрузите актуальный файл.`;
+            renderPreviewBlock('mtrio');
+          } else {
+            state.mtrio.fileName = cachedMtrio.fileName;
+            state.mtrio.sheetName = cachedMtrio.sheetName;
+            state.mtrio.rows = cachedMtrio.rows;
+            state.mtrio.savedAt = cachedMtrio.savedAt;
+            state.mtrio.fromCache = true;
+            renderPreviewBlock('mtrio');
+          }
         }
 
-        // Кэш актуален — восстанавливаем справочник
-        state.ref.fileName = cached.fileName;
-        state.ref.sheetName = cached.sheetName;
-        state.ref.rows = cached.rows;
-        state.ref.savedAt = cached.savedAt;
-        state.ref.fromCache = true;
-        renderFilePreview('ref');
+        // 2. Восстанавливаем Справочник соответствий МДМ <-> ФСБЦ
+        const cachedFsbc = await dbGet(STORE_FSBC, 'fsbc_latest');
+        if (cachedFsbc && cachedFsbc.rows && cachedFsbc.rows.length) {
+          state.fsbc = cachedFsbc;
+          updateFsbcUI();
+        }
       })();
     })();
   </script>
