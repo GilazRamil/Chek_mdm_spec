@@ -220,6 +220,12 @@
       filter: brightness(0.95);
     }
 
+    button.btn-xs {
+      padding: 3px 9px;
+      font-size: 11.5px;
+      border-radius: 7px;
+    }
+
     button:disabled {
       opacity: 0.45;
       cursor: not-allowed;
@@ -256,6 +262,13 @@
       flex-wrap: wrap;
     }
 
+    .card-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .card-title {
       font-size: 14.5px;
       font-weight: 700;
@@ -289,15 +302,27 @@
       border-color: var(--danger-border);
     }
 
+    .badge.info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-color: var(--info-border);
+    }
+
     .file-meta {
       font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 10px;
       word-break: break-word;
+      line-height: 1.45;
     }
 
     .file-meta strong {
       color: var(--text);
+    }
+
+    .cache-notice {
+      color: var(--warn-text);
+      font-weight: 600;
     }
 
     .dropzone {
@@ -946,7 +971,7 @@
           </svg>
           <h1>Сравнение спецификации со справочником МТРиО</h1>
         </div>
-        <p>Локальная сверка кодов, наименований и единиц измерения с интеллектуальной нормализацией текста</p>
+        <p>Локальная сверка кодов, наименований и единиц измерения с кэшированием справочника на 7 дней</p>
       </div>
 
       <div class="header-controls">
@@ -962,9 +987,12 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title">1. Справочник МТРиО</span>
-          <span id="refBadge" class="badge warn">Не загружен</span>
+          <div class="card-header-right">
+            <span id="refBadge" class="badge warn">Не загружен</span>
+            <button id="btnClearRefCache" class="btn-xs" title="Удалить сохранённый справочник из кэша браузера" disabled>Очистить кэш</button>
+          </div>
         </div>
-        <div id="refMeta" class="file-meta">Загрузите файл справочника (.xlsx, .xls, .csv)</div>
+        <div id="refMeta" class="file-meta">Загрузите файл справочника (.xlsx, .xls, .csv) — он сохранится в кэше браузера на 7 дней</div>
 
         <div class="dropzone" id="refDropzone">
           <input type="file" id="refFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" />
@@ -1167,11 +1195,110 @@
       });
 
       // =========================================================================
+      // ЛОКАЛЬНЫЙ КЭШ СПРАВОЧНИКА МТРиО В INDEXEDDB (СРОК ХРАНЕНИЯ — 7 ДНЕЙ)
+      // =========================================================================
+      const REF_CACHE_DB = 'MtrioRefCacheDB_v1';
+      const REF_CACHE_STORE = 'reference';
+      const REF_CACHE_KEY = 'mtrio_latest';
+      const REF_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // Ровно 7 суток
+
+      function openRefCacheDB() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') {
+            reject(new Error('IndexedDB не поддерживается браузером'));
+            return;
+          }
+          const req = indexedDB.open(REF_CACHE_DB, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(REF_CACHE_STORE)) {
+              db.createObjectStore(REF_CACHE_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveRefToCache(payload) {
+        try {
+          const db = await openRefCacheDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(REF_CACHE_STORE, 'readwrite');
+            tx.objectStore(REF_CACHE_STORE).put(payload, REF_CACHE_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+          return true;
+        } catch (err) {
+          console.warn('Не удалось сохранить справочник в кэш IndexedDB:', err);
+          return false;
+        }
+      }
+
+      async function loadRefFromCache() {
+        try {
+          const db = await openRefCacheDB();
+          const record = await new Promise((resolve, reject) => {
+            const tx = db.transaction(REF_CACHE_STORE, 'readonly');
+            const req = tx.objectStore(REF_CACHE_STORE).get(REF_CACHE_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          db.close();
+          return record;
+        } catch (err) {
+          console.warn('Не удалось прочитать справочник из кэша IndexedDB:', err);
+          return null;
+        }
+      }
+
+      async function clearRefCache() {
+        try {
+          const db = await openRefCacheDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(REF_CACHE_STORE, 'readwrite');
+            tx.objectStore(REF_CACHE_STORE).delete(REF_CACHE_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch (err) {
+          console.warn('Ошибка очистки кэша IndexedDB:', err);
+        }
+      }
+
+      function formatDateTime(ts) {
+        const d = new Date(ts);
+        return d.toLocaleString('ru-RU', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      // =========================================================================
       // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
       // =========================================================================
       const state = {
-        ref: { fileName: null, sheetName: null, rows: null, error: null },
-        spec: { fileName: null, sheetName: null, rows: null, error: null },
+        ref: {
+          fileName: null,
+          sheetName: null,
+          rows: null,
+          error: null,
+          savedAt: null,
+          fromCache: false,
+          cacheNotice: null
+        },
+        spec: {
+          fileName: null,
+          sheetName: null,
+          rows: null,
+          error: null
+        },
         comparison: [],
         onlyInRef: [],
         stats: { total: 0, match: 0, diff: 0, missing: 0, empty: 0, onlyref: 0 },
@@ -1191,6 +1318,7 @@
         refBadge: document.getElementById('refBadge'),
         refMeta: document.getElementById('refMeta'),
         refPreview: document.getElementById('refPreview'),
+        btnClearRefCache: document.getElementById('btnClearRefCache'),
 
         specDropzone: document.getElementById('specDropzone'),
         specFileInput: document.getElementById('specFileInput'),
@@ -1642,6 +1770,10 @@
         const metaEl = type === 'ref' ? els.refMeta : els.specMeta;
         const previewEl = type === 'ref' ? els.refPreview : els.specPreview;
 
+        if (type === 'ref') {
+          els.btnClearRefCache.disabled = !Boolean(fileState.rows || fileState.savedAt);
+        }
+
         if (fileState.error) {
           badgeEl.textContent = 'Ошибка чтения';
           badgeEl.className = 'badge err';
@@ -1656,9 +1788,15 @@
         if (!fileState.rows) {
           badgeEl.textContent = type === 'ref' ? 'Не загружен' : 'Ожидание файла';
           badgeEl.className = type === 'ref' ? 'badge warn' : 'badge';
-          metaEl.textContent = type === 'ref'
-            ? 'Загрузите файл справочника (.xlsx, .xls, .csv)'
-            : 'Загрузите файл спецификации (.xlsx, .xls, .csv)';
+
+          if (type === 'ref' && fileState.cacheNotice) {
+            metaEl.innerHTML = `<span class="cache-notice">${escapeHtml(fileState.cacheNotice)}</span>`;
+          } else {
+            metaEl.textContent = type === 'ref'
+              ? 'Загрузите файл справочника (.xlsx, .xls, .csv) — он сохранится в кэше браузера на 7 дней'
+              : 'Загрузите файл спецификации (.xlsx, .xls, .csv)';
+          }
+
           previewEl.innerHTML = '<div class="preview-empty">Загрузите файл для предпросмотра структуры</div>';
           updateActionButtons();
           return;
@@ -1674,13 +1812,29 @@
           }
         }
 
-        badgeEl.textContent = 'Загружен';
-        badgeEl.className = 'badge ok';
-        metaEl.innerHTML = `
-          Файл: <strong>${escapeHtml(fileState.fileName)}</strong>
-          (лист «${escapeHtml(fileState.sheetName)}») —
-          распознано строк: <strong>${dataRowCount.toLocaleString('ru-RU')}</strong>
-        `;
+        if (type === 'ref' && fileState.savedAt) {
+          const expiresAt = fileState.savedAt + REF_CACHE_TTL_MS;
+          const expiresShort = new Date(expiresAt).toLocaleDateString('ru-RU');
+          badgeEl.textContent = fileState.fromCache
+            ? `Из кэша (до ${expiresShort})`
+            : `Загружен (кэш до ${expiresShort})`;
+          badgeEl.className = fileState.fromCache ? 'badge info' : 'badge ok';
+
+          metaEl.innerHTML = `
+            Файл: <strong>${escapeHtml(fileState.fileName)}</strong>
+            (лист «${escapeHtml(fileState.sheetName)}») —
+            распознано строк: <strong>${dataRowCount.toLocaleString('ru-RU')}</strong><br/>
+            <span style="font-size:11.5px;">Сохранён в кэше: ${escapeHtml(formatDateTime(fileState.savedAt))} • Актуален до: <strong>${escapeHtml(formatDateTime(expiresAt))}</strong></span>
+          `;
+        } else {
+          badgeEl.textContent = 'Загружен';
+          badgeEl.className = 'badge ok';
+          metaEl.innerHTML = `
+            Файл: <strong>${escapeHtml(fileState.fileName)}</strong>
+            (лист «${escapeHtml(fileState.sheetName)}») —
+            распознано строк: <strong>${dataRowCount.toLocaleString('ru-RU')}</strong>
+          `;
+        }
 
         const previewRows = fileState.rows.slice(0, 8);
         let maxCols = 0;
@@ -1730,11 +1884,31 @@
         state[type].fileName = file.name;
         state[type].error = null;
         state[type].rows = null;
+        if (type === 'ref') {
+          state.ref.savedAt = null;
+          state.ref.fromCache = false;
+          state.ref.cacheNotice = null;
+        }
 
         try {
           const { sheetName, rows } = await readExcelFile(file);
           state[type].sheetName = sheetName;
           state[type].rows = rows;
+
+          // Если загружен Справочник МТРиО — сохраняем его в локальный кэш IndexedDB на 7 дней
+          if (type === 'ref') {
+            const savedAt = Date.now();
+            const ok = await saveRefToCache({
+              fileName: file.name,
+              sheetName,
+              rows,
+              savedAt
+            });
+            if (ok) {
+              state.ref.savedAt = savedAt;
+              state.ref.fromCache = false;
+            }
+          }
         } catch (err) {
           state[type].error = err.message || 'Неизвестная ошибка чтения файла.';
         }
@@ -2341,7 +2515,7 @@
       }
 
       // =========================================================================
-      // ОБРАБОТЧИКИ СОБЫТИЙ И ТУЛТИПЫ
+      // ОБРАБОТЧИКИ СОБЫТИЙ, ТУЛТИПЫ И ИНИЦИАЛИЗАЦИЯ КЭША
       // =========================================================================
 
       function setupDropzone(dropzoneEl, inputEl, type) {
@@ -2370,6 +2544,21 @@
 
       setupDropzone(els.refDropzone, els.refFileInput, 'ref');
       setupDropzone(els.specDropzone, els.specFileInput, 'spec');
+
+      // Кнопка ручной очистки кэша справочника
+      els.btnClearRefCache.addEventListener('click', async () => {
+        await clearRefCache();
+        state.ref = {
+          fileName: null,
+          sheetName: null,
+          rows: null,
+          error: null,
+          savedAt: null,
+          fromCache: false,
+          cacheNotice: 'Кэш справочника очищен. Загрузите новый файл.'
+        };
+        renderFilePreview('ref');
+      });
 
       function onSettingChange(type) {
         if (type) renderFilePreview(type);
@@ -2464,6 +2653,29 @@
         els.tooltip.style.left = `${Math.max(8, left)}px`;
         els.tooltip.style.top = `${Math.max(8, top)}px`;
       }
+
+      // При старте проверяем кэш Справочника МТРиО (актуален не более 7 дней)
+      (async () => {
+        const cached = await loadRefFromCache();
+        if (!cached || !cached.rows || !cached.savedAt) return;
+
+        const ageMs = Date.now() - cached.savedAt;
+        if (ageMs > REF_CACHE_TTL_MS) {
+          // Срок хранения 7 дней истёк — очищаем кэш
+          await clearRefCache();
+          state.ref.cacheNotice = `Срок хранения справочника «${cached.fileName || 'МТРиО'}» в кэше (7 дней) истёк — кэш очищен. Загрузите актуальную версию.`;
+          renderFilePreview('ref');
+          return;
+        }
+
+        // Кэш актуален — восстанавливаем справочник
+        state.ref.fileName = cached.fileName;
+        state.ref.sheetName = cached.sheetName;
+        state.ref.rows = cached.rows;
+        state.ref.savedAt = cached.savedAt;
+        state.ref.fromCache = true;
+        renderFilePreview('ref');
+      })();
     })();
   </script>
 </body>
