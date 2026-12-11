@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Сверка спецификации: МТРиО + ФСБЦ</title>
+  <meta name="application-version" content="2.1.0" />
+  <meta name="description" content="Комплексная проверка спецификаций по справочникам МТРиО и МДМ-ФСБЦ с контролем исключений и экспортом отчётов." />
+  <title>Сверка спецификации: МТРиО + ФСБЦ — версия 2.1</title>
   <!-- Иконка приложения (Favicon): МТРиО + Спецификация + лупа сканирования -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23162B4D'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='url(%23bg)'/%3E%3Cg transform='rotate(-6 23 28)'%3E%3Crect x='11' y='11' width='24' height='32' rx='3.5' fill='%23F8FAFC'/%3E%3Cpath d='M11 14.5A3.5 3.5 0 0 1 14.5 11h17A3.5 3.5 0 0 1 35 14.5V18H11v-3.5z' fill='%2316A34A'/%3E%3Crect x='14' y='22' width='18' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3Crect x='14' y='27' width='18' height='2.2' rx='1' fill='%2386EFAC'/%3E%3Crect x='14' y='32' width='14' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3C/g%3E%3Cg transform='rotate(5 41 35)'%3E%3Crect x='28' y='18' width='25' height='33' rx='3.5' fill='%23FFFFFF'/%3E%3Cpath d='M28 21.5A3.5 3.5 0 0 1 31.5 18h18A3.5 3.5 0 0 1 53 21.5V25H28v-3.5z' fill='%232563EB'/%3E%3Crect x='31' y='29' width='19' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3Crect x='31' y='34' width='19' height='2.2' rx='1' fill='%23FDA4AF'/%3E%3Crect x='31' y='39' width='15' height='2.2' rx='1' fill='%23CBD5E1'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='10.5' fill='%2338BDF8' fill-opacity='0.22' stroke='%23E2E8F0' stroke-width='2.6'/%3E%3Cline x1='39.5' y1='39.5' x2='45.5' y2='45.5' stroke='%23E2E8F0' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='28' r='7.5' fill='%2316A34A' stroke='%23162B4D' stroke-width='1.8'/%3E%3Cpolyline points='10.8,28.2 13,30.4 17.4,25.8' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='48' r='8' fill='%23F43F5E' stroke='%23162B4D' stroke-width='1.8'/%3E%3Cline x1='46.6' y1='46.2' x2='53.4' y2='46.2' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='46.6' y1='49.8' x2='53.4' y2='49.8' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='52' y1='44' x2='48' y2='52' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
   <!-- SheetJS с поддержкой стилей при экспорте в Excel -->
@@ -41,7 +43,7 @@
       --ok-border: #bbf7d0;
 
       --neutral-bg: #f1f5f9;
-      --neutral-text: #475569;
+      --neutral-text: #111827;
       --neutral-border: #cbd5e1;
 
       /* Розовая подсветка строк с явным несовпадением */
@@ -762,7 +764,7 @@
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 10px;
-      max-height: 70vh;
+      max-height: none;
     }
 
     table.results-table {
@@ -1026,9 +1028,7 @@
     }
 
     .pagination-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: none !important;
     }
 
     .empty-state {
@@ -1147,6 +1147,31 @@
       font-size: 13.5px;
       color: var(--muted);
       line-height: 1.5;
+    }
+
+    /* Улучшенная адаптивность и читаемость */
+    @media (max-width: 760px) {
+      body { padding: 10px; }
+      header { padding: 14px; }
+      .header-controls { width: 100%; }
+      .header-controls > * { flex: 1 1 100%; }
+      .settings-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .exceptions-bar { align-items: stretch; }
+      .exceptions-bar label, .exceptions-bar input { min-width: 100%; }
+      .search-input { min-width: 100%; width: 100%; }
+      .table-wrap { max-height: none; overflow-y: visible; }
+    }
+
+    .exception-kper-note {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 6px;
+      border: 1px solid var(--info-border);
+      border-radius: 6px;
+      background: var(--info-bg);
+      color: var(--info-text);
+      font-size: 10.5px;
+      font-weight: 700;
     }
 
     .hidden {
@@ -1343,6 +1368,7 @@
       <label for="stopWordsInput">Слова-исключения при сравнении с МТРиО:</label>
       <input type="text" id="stopWordsInput" value="электропайп" placeholder="Введите слова через запятую..." />
       <span class="exceptions-hint">Эти слова игнорируются в наименованиях и не вызывают расхождений</span>
+      <span class="exceptions-hint" title="Для МДМ 34925 и 68332 коэффициент перевода сохраняется из спецификации">Отдельное правило Кпер: МДМ 34925 и 68332 — брать из спецификации</span>
     </div>
 
     <!-- KPI сводка по обоим справочникам -->
@@ -1758,6 +1784,10 @@
       function isReferenceFileFresh(file, label) {
         if (!file || !file.lastModified) return true;
         const ageMs = Date.now() - file.lastModified;
+        if (ageMs < -5 * 60 * 1000) {
+          alert(`У файла «${file.name}» дата изменения находится в будущем. Проверьте дату файла и повторите загрузку.`);
+          return false;
+        }
         if (ageMs > MAX_FILE_AGE_MS) {
           showStaleFileWarning(file, label);
           return false;
@@ -1879,6 +1909,10 @@
         if (!arrayBuffer || arrayBuffer.byteLength === 0) {
           throw new Error('Файл пуст (0 байт).');
         }
+        const MAX_WORKBOOK_BYTES = 100 * 1024 * 1024;
+        if (arrayBuffer.byteLength > MAX_WORKBOOK_BYTES) {
+          throw new Error('Размер файла превышает безопасный лимит 100 МБ. Разделите книгу на несколько файлов и повторите загрузку.');
+        }
         try {
           return XLSX.read(arrayBuffer, { type: 'array', dense: true, cellDates: false });
         } catch (err) {
@@ -1930,6 +1964,13 @@
         s = s.replace(/[\s\u00A0]+/g, '');
         if (!s) return null;
         return /^\d+$/.test(s) ? s.padStart(10, '0') : s;
+      }
+
+      // Специальное правило: для этих МДМ Кпер берётся только из спецификации.
+      // Справочник ФСБЦ не должен подменять или пересчитывать коэффициент.
+      const SPEC_KPER_EXCEPTION_CODES = new Set(['34925', '68332']);
+      function isSpecKperException(rawMdmCode) {
+        return SPEC_KPER_EXCEPTION_CODES.has(normalizeCode(rawMdmCode));
       }
 
       const LATIN_TO_CYR_MAP = {
@@ -2645,6 +2686,7 @@
           const specFsbcCode = colMap.idxFsbcCode >= 0 ? getCellString(row, colMap.idxFsbcCode) : '';
           const specUnitFsbc = colMap.idxUnitFsbc >= 0 ? getCellString(row, colMap.idxUnitFsbc) : '';
           const specKperRaw = colMap.idxKper >= 0 ? row[colMap.idxKper] : null;
+          const preserveSpecKper = isSpecKperException(rawCode);
 
           // --- ПРОВЕРКА А: СПРАВОЧНИК МТРиО ---
           let mtrioStatus = 'unloaded';
@@ -2671,6 +2713,7 @@
                 let foundFullMatch = false;
                 let bestScore = -1;
                 let bestJaccard = 0;
+                let bestScoreCount = 0;
 
                 for (const refEntry of candidates) {
                   const namesEqual = areWordSetsEqual(normName.wordsSet, refEntry.wordsSet);
@@ -2691,6 +2734,9 @@
                     bestJaccard = pct;
                     bestMtrioEntry = refEntry;
                     mtrioUnitMismatch = !unitsEqual;
+                    bestScoreCount = 1;
+                  } else if (score === bestScore) {
+                    bestScoreCount++;
                   }
                 }
 
@@ -2706,6 +2752,9 @@
                   const diffs = getWordDifferences(normName.wordsSet, bestMtrioEntry.wordsSet);
                   diffOnlyInSpec = diffs.onlyInSpec;
                   diffOnlyInMtrio = diffs.onlyInRef;
+                  if (bestScoreCount > 1) {
+                    diffOnlyInMtrio.push(`Внимание: найдено ${bestScoreCount} равнозначных кандидата МТРиО; требуется ручная проверка.`);
+                  }
                 }
               }
             }
@@ -2753,8 +2802,9 @@
                 const m = fsbcMatches[fsbcMatches.length - 1];
                 refFsbcRow = m;
                 refFsbcCode = m.fsbcCode || '-';
-                calcQtyK = (qty !== null && m.kPer !== null && m.kPer !== 0)
-                  ? Number((qty / m.kPer).toFixed(6))
+                const kperForCalc = preserveSpecKper ? parseNum(specKperRaw) : m.kPer;
+                calcQtyK = (qty !== null && kperForCalc !== null && kperForCalc !== 0)
+                  ? Number((qty / kperForCalc).toFixed(6))
                   : '-';
 
                 fsbcStatus = 'FILL_FSBC';
@@ -2782,9 +2832,9 @@
                   const sK = parseNum(specKperRaw);
                   const rK = m.kPer;
                   let kDiff = false;
-                  if ((sK === null) !== (rK === null)) {
+                  if (!preserveSpecKper && (sK === null) !== (rK === null)) {
                     kDiff = true;
-                  } else if (sK !== null && rK !== null) {
+                  } else if (!preserveSpecKper && sK !== null && rK !== null) {
                     const rel = Math.abs(sK - rK) / Math.max(Math.abs(rK), 1e-12);
                     if (rel > 0.005) kDiff = true;
                   }
@@ -2811,8 +2861,9 @@
                   const { m, codeDiff, diffs } = bestEval;
                   refFsbcRow = m;
                   refFsbcCode = m.fsbcCode || '-';
-                  calcQtyK = (qty !== null && m.kPer !== null && m.kPer !== 0)
-                    ? Number((qty / m.kPer).toFixed(6))
+                  const kperForCalc = preserveSpecKper ? parseNum(specKperRaw) : m.kPer;
+                  calcQtyK = (qty !== null && kperForCalc !== null && kperForCalc !== 0)
+                    ? Number((qty / kperForCalc).toFixed(6))
                     : '-';
 
                   if (codeDiff) {
@@ -2863,6 +2914,7 @@
             specFsbcName,
             specUnitFsbc,
             specKperRaw,
+            preserveSpecKper,
             refFsbcRow,
             fsbcDiffs,
             calcQtyK,
@@ -2909,12 +2961,27 @@
 
       function renderStats() {
         const s = state.stats;
-        document.getElementById('statTotal').textContent = s.total.toLocaleString('ru-RU');
-        document.getElementById('statMtrioMatch').textContent = s.mtrioMatch.toLocaleString('ru-RU');
-        document.getElementById('statMtrioDiff').textContent = s.mtrioDiff.toLocaleString('ru-RU');
-        document.getElementById('statMtrioMissing').textContent = s.mtrioMissing.toLocaleString('ru-RU');
-        document.getElementById('statMtrioEmpty').textContent = s.mtrioEmpty.toLocaleString('ru-RU');
-        document.getElementById('statOnlyMtrio').textContent = s.onlyMtrio.toLocaleString('ru-RU');
+        // Нулевые и нейтральные показатели — чёрные; совпадения — зелёные;
+        // отклонения — красные.
+        const setStat = (id, value, tone = 'neutral') => {
+          const el = document.getElementById(id);
+          el.textContent = value.toLocaleString('ru-RU');
+          el.style.color = value === 0 || tone === 'neutral'
+            ? 'var(--neutral-text)'
+            : tone === 'match' ? 'var(--ok-text)' : 'var(--danger-text)';
+        };
+        setStat('statTotal', s.total);
+        setStat('statMtrioMatch', s.mtrioMatch, 'match');
+        setStat('statMtrioDiff', s.mtrioDiff, 'diff');
+        setStat('statMtrioMissing', s.mtrioMissing, 'diff');
+        setStat('statMtrioEmpty', s.mtrioEmpty);
+        setStat('statOnlyMtrio', s.onlyMtrio);
+        setStat('statAnyIssue', s.anyIssue, 'diff');
+        setStat('statFsbcOk', s.fsbcOk, 'match');
+        setStat('statFsbcReplace', s.fsbcReplace, 'diff');
+        setStat('statFsbcFill', s.fsbcFill);
+        setStat('statFsbcRemove', s.fsbcRemove, 'diff');
+        setStat('statFsbcAttrs', s.fsbcAttrs, 'diff');
 
         document.getElementById('statMtrioMatchPct').textContent = pctText(s.mtrioMatch, s.total);
         document.getElementById('statMtrioDiffPct').textContent = pctText(s.mtrioDiff, s.total);
@@ -3009,6 +3076,9 @@
 
         if (item.hasFsbcIssue && item.fsbcDiffs.length > 0) {
           reasons.push(`[ФСБЦ: ${item.fsbcGroupLabel}] ${item.fsbcDiffs.join('; ')}`);
+        }
+        if (item.preserveSpecKper) {
+          reasons.push(`Исключение Кпер: для МДМ ${item.rawCode} сохраняется значение из спецификации (${item.specKperRaw ?? 'пусто'})`);
         }
 
         const actual = getActualFsbcInfo(item);
@@ -3106,7 +3176,7 @@
           const codeInfo = item.specFsbcCode
             ? `<div class="fsbc-codes muted">${escapeHtml(item.specFsbcCode)}</div>`
             : '';
-          return `<span class="status-tag st-match">${escapeHtml(item.fsbcGroupLabel)}</span>${codeInfo}`;
+          return `<span class="status-tag st-match">${escapeHtml(item.fsbcGroupLabel)}</span>${codeInfo}${item.preserveSpecKper ? `<div class="fsbc-sub">Кпер по спецификации: <strong>${escapeHtml(item.specKperRaw ?? '—')}</strong></div><span class="exception-kper-note">Исключение: не заменять Кпер</span>` : ''}`;
         }
 
         const badgeMap = {
@@ -3120,7 +3190,8 @@
         return `
           <span class="status-tag ${cls}">${escapeHtml(item.fsbcGroupLabel)}</span>
           <div class="fsbc-codes">${escapeHtml(item.specFsbcCode || '—')} → <strong>${escapeHtml(item.refFsbcCode || '—')}</strong></div>
-          ${item.refFsbcRow ? `<div class="fsbc-sub">ФСБЦ: ${escapeHtml(item.refFsbcRow.unitFsbc || '-')} / Кпер: ${escapeHtml(item.refFsbcRow.kPer ?? '-')}</div>` : ''}
+          ${item.refFsbcRow ? `<div class="fsbc-sub">ФСБЦ: ${escapeHtml(item.refFsbcRow.unitFsbc || '-')} / Кпер: ${escapeHtml(item.preserveSpecKper ? (item.specKperRaw ?? '-') : (item.refFsbcRow.kPer ?? '-'))}</div>` : ''}
+          ${item.preserveSpecKper ? `<span class="exception-kper-note" title="Для МДМ ${escapeHtml(item.rawCode)} коэффициент сохраняется из спецификации">Кпер из спецификации — исключение</span>` : ''}
         `;
       }
 
@@ -3192,11 +3263,10 @@
       function renderResultsTable() {
         const items = getFilteredItems();
         const totalItems = items.length;
-        const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
-        if (state.page > totalPages) state.page = totalPages;
-
-        const startIdx = (state.page - 1) * state.pageSize;
-        const pageItems = items.slice(startIdx, startIdx + state.pageSize);
+        // Все строки текущего фильтра показываются сразу, без пагинации.
+        state.page = 1;
+        const startIdx = 0;
+        const pageItems = items;
 
         if (state.activeFilter === 'only_mtrio') {
           els.resultsThead.innerHTML = `
@@ -3297,12 +3367,10 @@
           }).join('');
         }
 
-        const shownFrom = totalItems === 0 ? 0 : startIdx + 1;
-        const shownTo = Math.min(startIdx + state.pageSize, totalItems);
-        els.paginationInfo.textContent = `Показано ${shownFrom}–${shownTo} из ${totalItems.toLocaleString('ru-RU')}`;
-        els.pageIndicator.textContent = `Стр. ${state.page} / ${totalPages}`;
-        els.btnPrevPage.disabled = state.page <= 1;
-        els.btnNextPage.disabled = state.page >= totalPages;
+        els.paginationInfo.textContent = `Показано ${totalItems.toLocaleString('ru-RU')} из ${totalItems.toLocaleString('ru-RU')}`;
+        els.pageIndicator.textContent = '';
+        els.btnPrevPage.disabled = true;
+        els.btnNextPage.disabled = true;
       }
 
       function setActiveFilter(filter) {
@@ -3391,6 +3459,9 @@
           'Код ФСБЦ (спец.)',
           'Код ФСБЦ (актуальный)',
           'Наименование ФСБЦ (актуальное)',
+          'Кпер в спецификации (исходный)',
+          'Кпер по справочнику',
+          'Правило Кпер',
           'Кол-во с Кпер. (расчёт)',
           'Что не совпадает'
         ];
@@ -3418,6 +3489,9 @@
             item.specFsbcCode,
             item.hasFsbcIssue ? item.refFsbcCode : '',
             (item.hasFsbcIssue && item.refFsbcRow) ? (item.refFsbcRow.fsbcName || item.refFsbcRow.mdmName || '') : '',
+            item.specKperRaw ?? '',
+            item.refFsbcRow ? (item.refFsbcRow.kPerRaw ?? item.refFsbcRow.kPer ?? '') : '',
+            item.preserveSpecKper ? 'ИСКЛЮЧЕНИЕ: сохранять Кпер из спецификации' : 'По справочнику МДМ ↔ ФСБЦ',
             item.calcQtyK,
             formatUnifiedReasonsText(item)
           ]);
@@ -3435,7 +3509,7 @@
         const ws1 = buildStyledSheet(
           headers1,
           rows1,
-          [9, 8, 15, 14, 38, 12, 38, 12, 18, 13, 22, 18, 18, 38, 15, 52],
+          [9, 8, 15, 14, 38, 12, 38, 12, 18, 13, 22, 18, 18, 38, 18, 18, 34, 15, 52],
           colors1
         );
         XLSX.utils.book_append_sheet(wb, ws1, 'Сравнение');
@@ -3456,19 +3530,23 @@
             'Группа ФСБЦ', 'Строка Excel', 'Поз.', 'Код МДМ',
             'Наименование в спецификации', 'Кол-во',
             'Код ФСБЦ (спец.)', 'Код ФСБЦ (актуальный)',
-            'Наименование ФСБЦ (актуальное)', 'Кол-во с Кпер.', 'Причина отклонения ФСБЦ'
+            'Наименование ФСБЦ (актуальное)', 'Кпер в спецификации', 'Кпер по справочнику',
+            'Правило Кпер', 'Кол-во с Кпер.', 'Причина отклонения ФСБЦ'
           ];
           const rows3 = fsbcIssues.map(r => [
             r.fsbcGroupLabel, r.rowNum, r.pos, r.mdm10 || r.rawCode,
             r.rawName, r.qty !== null ? r.qty : '',
             r.specFsbcCode, r.refFsbcCode,
             r.refFsbcRow ? (r.refFsbcRow.fsbcName || r.refFsbcRow.mdmName || '-') : '-',
+            r.specKperRaw ?? '',
+            r.refFsbcRow ? (r.refFsbcRow.kPerRaw ?? r.refFsbcRow.kPer ?? '') : '',
+            r.preserveSpecKper ? 'Сохранять из спецификации' : 'По справочнику',
             r.calcQtyK, r.fsbcDiffs.join('; ')
           ]);
           const ws3 = buildStyledSheet(
             headers3,
             rows3,
-            [24, 12, 8, 15, 36, 12, 20, 20, 38, 15, 44],
+            [24, 12, 8, 15, 36, 12, 20, 20, 38, 18, 18, 28, 15, 44],
             rows3.map(() => 'FFE4E6')
           );
           XLSX.utils.book_append_sheet(wb, ws3, 'Отклонения ФСБЦ');
@@ -3492,6 +3570,7 @@
           ['', '', ''],
           ['Контрольная дата ФСБЦ', controlDateInput.value, ''],
           ['Слова-исключения', els.stopWordsInput.value || '—', ''],
+          ['Исключения Кпер', 'МДМ 34925 и 68332', 'Коэффициент сохраняется из спецификации; не заменяется значением справочника'],
           ['Справочник МТРиО', state.mtrio.fileName || 'Не загружен', ''],
           ['Справочник МДМ ↔ ФСБЦ', state.fsbc.fileName || 'Не загружен', ''],
           ['Спецификация', state.spec.fileName || '', `Дата отчёта: ${new Date().toLocaleString('ru-RU')}`]
@@ -3745,7 +3824,8 @@
       });
 
       els.btnNextPage.addEventListener('click', () => {
-        state.page++;
+        const totalPages = Math.max(1, Math.ceil(getFilteredItems().length / state.pageSize));
+        state.page = Math.min(totalPages, state.page + 1);
         renderResultsTable();
       });
 
@@ -3790,7 +3870,7 @@
         const cachedMtrio = await dbGet(STORE_MTRIO, 'mtrio_latest');
         if (cachedMtrio && cachedMtrio.rows && cachedMtrio.savedAt) {
           const ageMs = Date.now() - cachedMtrio.savedAt;
-          if (ageMs > CACHE_TTL_MS) {
+          if (ageMs < 0 || ageMs > CACHE_TTL_MS) {
             await dbDelete(STORE_MTRIO, 'mtrio_latest');
             state.mtrio.cacheNotice = `Срок хранения справочника «${cachedMtrio.fileName || 'МТРиО'}» в кэше (7 дней) истёк — кэш сброшен. Загрузите актуальный файл (не старше 3 дней).`;
             renderPreviewBlock('mtrio');
@@ -3809,7 +3889,7 @@
         const cachedFsbc = await dbGet(STORE_FSBC, 'fsbc_latest');
         if (cachedFsbc && cachedFsbc.rows && cachedFsbc.rows.length && cachedFsbc.savedAt) {
           const ageMs = Date.now() - cachedFsbc.savedAt;
-          if (ageMs > CACHE_TTL_MS) {
+          if (ageMs < 0 || ageMs > CACHE_TTL_MS) {
             await dbDelete(STORE_FSBC, 'fsbc_latest');
             state.fsbc.cacheNotice = `Срок хранения справочника «${cachedFsbc.fileName || 'МДМ ↔ ФСБЦ'}» в кэше (7 дней) истёк — кэш сброшен. Загрузите актуальный файл (не старше 3 дней).`;
             updateFsbcUI();
