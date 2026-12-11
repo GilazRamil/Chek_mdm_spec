@@ -252,15 +252,15 @@
       cursor: not-allowed;
     }
 
-    /* Сетка из 3 карточек источников */
-    .grid-3 {
+    /* Сетка из 2 окон загрузки */
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    @media (max-width: 1260px) {
-      .grid-3 {
+    @media (max-width: 1120px) {
+      .grid-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -269,14 +269,72 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
       display: flex;
       flex-direction: column;
     }
 
-    .card.dragover {
+    /* Кликабельные и перетаскиваемые карточки по всей площади */
+    .upload-window {
+      position: relative;
+      cursor: pointer;
+      border: 2px dashed var(--border);
+    }
+
+    .upload-window:hover {
+      border-color: var(--primary);
+    }
+
+    .upload-window.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    .window-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .window-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .window-hint {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Вложенные секции двух справочников внутри левого окна */
+    .ref-subcard {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ref-subcard:last-child {
+      margin-bottom: 0;
+    }
+
+    .ref-subcard:hover,
+    .ref-subcard.dragover {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
@@ -285,7 +343,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -298,7 +356,7 @@
     }
 
     .card-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
     }
 
@@ -308,7 +366,7 @@
       padding: 2px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--muted);
     }
 
@@ -339,7 +397,7 @@
     .file-meta {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       word-break: break-word;
       line-height: 1.45;
     }
@@ -349,73 +407,38 @@
     }
 
     .cache-notice {
-      color: var(--warn-text);
+      color: var(--danger-text);
       font-weight: 600;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: block;
+      margin-top: 4px;
     }
 
-    .dropzone {
-      position: relative;
-      border: 2px dashed var(--border);
+    .spec-drop-hero {
+      border: 1px dashed var(--border);
       border-radius: 10px;
-      padding: 14px 12px;
+      padding: 16px 14px;
       text-align: center;
       background: var(--surface-2);
-      cursor: pointer;
+      margin-bottom: 12px;
       transition: all 0.15s ease;
-      margin-bottom: 10px;
     }
 
-    .dropzone:hover,
-    .dropzone.dragover {
+    .upload-window:hover .spec-drop-hero {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
 
-    .dropzone input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      width: 100%;
-      height: 100%;
-    }
-
-    .dropzone p {
-      font-size: 12.5px;
+    .spec-drop-hero p {
+      font-size: 13px;
       color: var(--muted);
     }
 
-    .dropzone strong {
+    .spec-drop-hero strong {
       color: var(--primary);
-    }
-
-    .url-preview {
-      font-size: 11.5px;
-      color: var(--muted);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 9px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      word-break: break-all;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .diag-note {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: auto;
     }
 
     .settings-row {
@@ -423,6 +446,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 10px;
+      cursor: default;
     }
 
     .field label {
@@ -440,13 +464,12 @@
       border-radius: 7px;
       font-size: 12px;
       color: var(--text);
-      background: var(--surface-2);
+      background: var(--surface);
       outline: none;
     }
 
     .field input:focus {
       border-color: var(--primary);
-      background: var(--surface);
     }
 
     /* Панель слов-исключений */
@@ -497,7 +520,7 @@
       border-radius: 9px;
       overflow: hidden;
       background: var(--surface);
-      margin-top: auto;
+      cursor: default;
     }
 
     .preview-title {
@@ -536,7 +559,7 @@
     }
 
     .preview-empty {
-      padding: 16px;
+      padding: 14px;
       text-align: center;
       color: var(--muted);
       font-size: 12px;
@@ -1054,7 +1077,7 @@
       color: #e2e8f0;
     }
 
-    /* Модальное окно ссылки на справочник ФСБЦ */
+    /* Модальные окна уведомлений */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1063,7 +1086,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 200;
       backdrop-filter: blur(2px);
     }
 
@@ -1075,65 +1098,55 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      max-width: 580px;
+      max-width: 460px;
       width: 100%;
-      padding: 20px 22px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      padding: 24px 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 14px;
     }
 
-    .modal-header {
+    .modal-icon-ok {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 2px solid var(--ok-border);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-header h2 {
-      font-size: 16px;
+      justify-content: center;
+      font-size: 28px;
       font-weight: 700;
     }
 
-    .modal-field {
+    .modal-icon-warn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 2px solid var(--danger-border);
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
     }
 
-    .modal-field label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .modal-field input[type="url"] {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+    .modal-box h2 {
+      font-size: 19px;
+      font-weight: 700;
       color: var(--text);
-      font-size: 13px;
-      outline: none;
     }
 
-    .modal-field input[type="url"]:focus {
-      border-color: var(--primary);
-    }
-
-    .modal-hint {
-      font-size: 12px;
+    .modal-box p {
+      font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 4px;
+      line-height: 1.5;
     }
 
     .hidden {
@@ -1181,7 +1194,7 @@
           </svg>
           <h1>Комплексная проверка спецификации: МТРиО + ФСБЦ</h1>
         </div>
-        <p>Единая сверка наименований и ед. изм. по Справочнику МТРиО (кэш 7 дней) и кодов ФСБЦ по справочнику МДМ ↔ ФСБЦ</p>
+        <p>Единая сверка по Справочнику МТРиО и Справочнику МДМ ↔ ФСБЦ (актуальность файла не более 3 дней, кэш в браузере 7 дней)</p>
       </div>
 
       <div class="header-controls">
@@ -1196,98 +1209,98 @@
       </div>
     </header>
 
-    <!-- 3 блока источников: 1. Справочник МТРиО, 2. Справочник МДМ ↔ ФСБЦ, 3. Спецификация -->
-    <div class="grid-3">
-      <!-- 1. Справочник МТРиО (кэш 7 дней) -->
-      <div class="card" id="mtrioCard">
-        <div class="card-header">
-          <span class="card-title">1. Справочник МТРиО</span>
-          <div class="card-header-right">
-            <span id="mtrioBadge" class="badge warn">Не загружен</span>
-            <button id="btnClearMtrioCache" class="btn-xs" title="Очистить кэш справочника МТРиО" disabled>Очистить кэш</button>
-          </div>
-        </div>
-        <div id="mtrioMeta" class="file-meta">Загрузите справочник МТРиО (.xlsx) — он сохранится в кэше браузера на 7 дней</div>
+    <!-- Два окна загрузки: 1. Левое окно — оба справочника; 2. Правое окно — спецификация -->
+    <div class="grid-2">
+      <!-- ОКНО 1: ОБА СПРАВОЧНИКА (МТРиО + МДМ <-> ФСБЦ) -->
+      <div class="card upload-window" id="refsWindowCard" title="Перетащите любой справочник (.xlsx) в любое место этого окна">
+        <input type="file" id="mtrioFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" class="hidden" />
+        <input type="file" id="fsbcFileInput" accept=".xlsx,.xls,.xlsm,.xlsb" class="hidden" />
 
-        <div class="dropzone" id="mtrioDropzone">
-          <input type="file" id="mtrioFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" />
-          <p>Перетащите <strong>Справочник МТРиО</strong> сюда или <strong>выберите файл</strong></p>
+        <div class="window-banner">
+          <span class="window-title">1. Справочники (МТРиО и МДМ ↔ ФСБЦ)</span>
+          <span class="window-hint">Перетащите файл в любое место окна или нажмите на блок</span>
         </div>
 
-        <div class="settings-row">
-          <div class="field">
-            <label for="mtrioCodeCol">Код</label>
-            <input type="text" id="mtrioCodeCol" value="A" placeholder="A" />
-          </div>
-          <div class="field">
-            <label for="mtrioNameCol">Наименование</label>
-            <input type="text" id="mtrioNameCol" value="B" placeholder="B" />
-          </div>
-          <div class="field">
-            <label for="mtrioUnitCol">Ед. изм.</label>
-            <input type="text" id="mtrioUnitCol" value="C" placeholder="C" />
-          </div>
-          <div class="field">
-            <label for="mtrioHeaderRows">Шапка</label>
-            <input type="number" id="mtrioHeaderRows" value="2" min="0" max="100" />
-          </div>
-        </div>
-
-        <div class="preview-box">
-          <div class="preview-title">
-            <span>Превью (8 строк)</span>
-            <div class="preview-legend">
-              <span><i class="legend-dot" style="background:var(--info-bg);border:1px solid var(--info-border);"></i>Код</span>
-              <span><i class="legend-dot" style="background:var(--ok-bg);border:1px solid var(--ok-border);"></i>Наим.</span>
-              <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.</span>
+        <!-- Подсекция 1.1: Справочник МТРиО -->
+        <div class="ref-subcard" id="mtrioSubcard" title="Нажмите в любое место блока, чтобы выбрать Справочник МТРиО">
+          <div class="card-header">
+            <span class="card-title">1.1. Справочник МТРиО</span>
+            <div class="card-header-right">
+              <span id="mtrioBadge" class="badge warn">Не загружен</span>
+              <button id="btnSelectMtrio" class="btn-xs btn-primary" type="button">Выбрать файл</button>
+              <button id="btnClearMtrioCache" class="btn-xs" type="button" title="Очистить кэш справочника МТРиО" disabled>Очистить кэш</button>
             </div>
           </div>
-          <div id="mtrioPreview" class="preview-scroll">
-            <div class="preview-empty">Загрузите файл для предпросмотра</div>
+          <div id="mtrioMeta" class="file-meta">
+            Нажмите на этот блок или перетащите <strong>Справочник МТРиО (.xlsx)</strong> в любое место окна (файл не старше 3 дней, кэш 7 дней).
+          </div>
+
+          <div class="settings-row">
+            <div class="field">
+              <label for="mtrioCodeCol">Код</label>
+              <input type="text" id="mtrioCodeCol" value="A" placeholder="A" />
+            </div>
+            <div class="field">
+              <label for="mtrioNameCol">Наименование</label>
+              <input type="text" id="mtrioNameCol" value="B" placeholder="B" />
+            </div>
+            <div class="field">
+              <label for="mtrioUnitCol">Ед. изм.</label>
+              <input type="text" id="mtrioUnitCol" value="C" placeholder="C" />
+            </div>
+            <div class="field">
+              <label for="mtrioHeaderRows">Шапка</label>
+              <input type="number" id="mtrioHeaderRows" value="2" min="0" max="100" />
+            </div>
+          </div>
+
+          <div class="preview-box">
+            <div class="preview-title">
+              <span>Превью МТРиО (первые 6 строк)</span>
+              <div class="preview-legend">
+                <span><i class="legend-dot" style="background:var(--info-bg);border:1px solid var(--info-border);"></i>Код</span>
+                <span><i class="legend-dot" style="background:var(--ok-bg);border:1px solid var(--ok-border);"></i>Наим.</span>
+                <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.</span>
+              </div>
+            </div>
+            <div id="mtrioPreview" class="preview-scroll" style="max-height:135px;">
+              <div class="preview-empty">Загрузите справочник МТРиО для предпросмотра</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Подсекция 1.2: Справочник соответствий МДМ <-> ФСБЦ -->
+        <div class="ref-subcard" id="fsbcSubcard" title="Нажмите в любое место блока, чтобы выбрать Справочник МДМ ↔ ФСБЦ">
+          <div class="card-header">
+            <span class="card-title">1.2. Справочник соответствий МДМ ↔ ФСБЦ</span>
+            <div class="card-header-right">
+              <span id="fsbcBadge" class="badge warn">Не загружен</span>
+              <button id="btnSelectFsbc" class="btn-xs btn-primary" type="button">Выбрать файл</button>
+              <button id="btnClearFsbcCache" class="btn-xs" type="button" title="Очистить кэш справочника МДМ ↔ ФСБЦ" disabled>Очистить кэш</button>
+            </div>
+          </div>
+          <div id="fsbcMeta" class="file-meta">
+            Нажмите на этот блок или перетащите <strong>Справочник МДМ ↔ ФСБЦ (.xlsx)</strong> в любое место окна (файл не старше 3 дней, кэш 7 дней).
           </div>
         </div>
       </div>
 
-      <!-- 2. Справочник соответствий МДМ ↔ ФСБЦ (логика из index 8.html) -->
-      <div class="card" id="fsbcCard">
-        <div class="card-header">
-          <span class="card-title">2. Справочник МДМ ↔ ФСБЦ</span>
-          <span id="fsbcBadge" class="badge warn">Не загружен</span>
-        </div>
-        <div id="fsbcMeta" class="file-meta">
-          Перетащите справочник <strong>.xlsx</strong> сюда, выберите файл или обновите из репозитория (сохраняется в браузере).
-        </div>
+      <!-- ОКНО 2: СПЕЦИФИКАЦИЯ ПРОЕКТА -->
+      <div class="card upload-window" id="specWindowCard" title="Нажмите в любое место окна или перетащите файл Спецификации">
+        <input type="file" id="specFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" class="hidden" />
 
-        <div class="dropzone" id="fsbcDropzone">
-          <input type="file" id="fsbcFileInput" accept=".xlsx,.xls,.xlsm,.xlsb" />
-          <p>Перетащите <strong>Справочник ФСБЦ</strong> сюда или <strong>выберите файл</strong></p>
+        <div class="window-banner">
+          <span class="window-title">2. Спецификация проекта для проверки</span>
+          <div class="card-header-right">
+            <span id="specBadge" class="badge">Ожидание файла</span>
+            <button id="btnSelectSpec" class="btn-xs btn-primary" type="button">Выбрать файл</button>
+          </div>
         </div>
 
-        <div class="url-preview">
-          <span id="activeCloudUrlDisplay" class="mono"></span>
-          <button id="openUrlModalBtn" class="btn-xs">Изменить ссылку</button>
-        </div>
+        <div id="specMeta" class="file-meta">Нажмите в любое место этого окна или перетащите файл спецификации (.xlsx, .xls)</div>
 
-        <div class="btn-row">
-          <button id="uploadFsbcBtn" class="btn-xs btn-primary">Выбрать файл</button>
-          <button id="fetchCloudFsbcBtn" class="btn-xs">Обновить из репозитория</button>
-          <button id="clearFsbcBtn" class="btn-xs" disabled>Очистить базу</button>
-        </div>
-
-        <div id="fsbcDiagNote" class="diag-note"></div>
-      </div>
-
-      <!-- 3. Спецификация проекта -->
-      <div class="card" id="specCard">
-        <div class="card-header">
-          <span class="card-title">3. Спецификация проекта</span>
-          <span id="specBadge" class="badge">Ожидание файла</span>
-        </div>
-        <div id="specMeta" class="file-meta">Загрузите проверяемую спецификацию (.xlsx, .xls)</div>
-
-        <div class="dropzone" id="specDropzone">
-          <input type="file" id="specFileInput" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.ods" />
-          <p>Перетащите файл <strong>Спецификации</strong> сюда или <strong>выберите файл</strong></p>
+        <div class="spec-drop-hero">
+          <p>Перетащите файл <strong>Спецификации (.xlsx)</strong> в любое место правого окна или <strong>нажмите здесь</strong></p>
         </div>
 
         <div class="settings-row">
@@ -1309,17 +1322,17 @@
           </div>
         </div>
 
-        <div class="preview-box">
+        <div class="preview-box" style="margin-top:auto;">
           <div class="preview-title">
-            <span>Превью (8 строк)</span>
+            <span>Превью спецификации (первые 8 строк)</span>
             <div class="preview-legend">
               <span><i class="legend-dot" style="background:var(--info-bg);border:1px solid var(--info-border);"></i>Код</span>
               <span><i class="legend-dot" style="background:var(--ok-bg);border:1px solid var(--ok-border);"></i>Наим.</span>
               <span><i class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple-border);"></i>Ед.</span>
             </div>
           </div>
-          <div id="specPreview" class="preview-scroll">
-            <div class="preview-empty">Загрузите файл для предпросмотра</div>
+          <div id="specPreview" class="preview-scroll" style="max-height:220px;">
+            <div class="preview-empty">Загрузите спецификацию для предпросмотра</div>
           </div>
         </div>
       </div>
@@ -1453,25 +1466,23 @@
     <div class="tt-body" id="normTooltipBody"></div>
   </div>
 
-  <!-- Модальное окно редактирования ссылки на справочник МДМ ↔ ФСБЦ -->
-  <div class="modal-backdrop" id="urlModalBackdrop">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="urlModalTitle">
-      <div class="modal-header">
-        <h2 id="urlModalTitle">Ссылка на справочник МДМ ↔ ФСБЦ</h2>
-        <button id="closeUrlModalBtn" class="btn-xs">✕</button>
-      </div>
-      <div class="modal-field">
-        <label for="cloudUrlInput">Прямая ссылка на справочник (.xlsx, например raw.githubusercontent.com)</label>
-        <input type="url" id="cloudUrlInput" placeholder="https://raw.githubusercontent.com/airatsaid/specification_check/main/spravochnik.xlsx" />
-      </div>
-      <p class="modal-hint">
-        По умолчанию используется <code>raw.githubusercontent.com</code> — при обновлении <code>spravochnik.xlsx</code> в репозитории под тем же именем ссылка не меняется и поддерживает прямой CORS-запрос из браузера.
-      </p>
-      <div class="modal-actions">
-        <button id="resetCloudUrlBtn">Сбросить по умолчанию</button>
-        <button id="saveCloudUrlBtn">Сохранить</button>
-        <button id="saveAndFetchUrlBtn" class="btn-primary">Сохранить и скачать</button>
-      </div>
+  <!-- Модальное окно: «Расхождений не выявлено» -->
+  <div class="modal-backdrop" id="noIssuesModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="noIssuesTitle">
+      <div class="modal-icon-ok">✓</div>
+      <h2 id="noIssuesTitle">Расхождений не выявлено</h2>
+      <p id="noIssuesDesc">Все проверенные позиции спецификации полностью соответствуют загруженным справочникам.</p>
+      <button id="closeNoIssuesBtn" class="btn-primary" type="button">Понятно</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Предупреждение об устаревшем файле справочника (> 3 дней) -->
+  <div class="modal-backdrop" id="staleFileModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="staleFileTitle">
+      <div class="modal-icon-warn">!</div>
+      <h2 id="staleFileTitle">Справочник не актуален</h2>
+      <p id="staleFileDesc">Загружаемый файл справочника старше 3 дней. Пожалуйста, выгрузите свежую версию справочника.</p>
+      <button id="closeStaleFileBtn" class="btn-primary" type="button">Закрыть</button>
     </div>
   </div>
 
@@ -1484,17 +1495,17 @@
       window.addEventListener('drop', (e) => e.preventDefault());
 
       // =========================================================================
-      // КОНСТАНТЫ И ТЕМА ОФОРМЛЕНИЯ
+      // КОНСТАНТЫ, СРОКИ АКТУАЛЬНОСТИ И ТЕМА ОФОРМЛЕНИЯ
       // =========================================================================
-      const DEFAULT_CLOUD_REF_URL = 'https://raw.githubusercontent.com/airatsaid/specification_check/main/spravochnik.xlsx';
-      const STORAGE_KEY_URL = 'fsbc_checker_repo_url_v1';
-      const STORAGE_KEY_THEME = 'mtrio_fsbc_unified_theme_v2';
+      const STORAGE_KEY_THEME = 'mtrio_fsbc_unified_theme_v3';
 
-      // Настройки IndexedDB (отдельные хранилища для Справочника МТРиО с TTL 7 дней и Справочника ФСБЦ)
-      const DB_NAME = 'UnifiedSpecCheckerDB_v2';
+      // IndexedDB для обоих справочников
+      const DB_NAME = 'UnifiedSpecCheckerDB_v3';
       const STORE_MTRIO = 'mtrioStore';
       const STORE_FSBC = 'fsbcStore';
-      const MTRIO_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // Ровно 7 дней
+
+      const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;      // Срок хранения обоих справочников в кэше — 7 дней
+      const MAX_FILE_AGE_MS = 3 * 24 * 60 * 60 * 1000;   // Максимальный возраст загружаемого справочника — 3 дня
 
       // Переключение светлой / тёмной темы
       const themeBtn = document.getElementById('themeBtn');
@@ -1518,30 +1529,8 @@
       }
       controlDateInput.value = getTodayLocalISO();
 
-      // URL репозитория для справочника ФСБЦ
-      function getCloudUrl() {
-        const saved = localStorage.getItem(STORAGE_KEY_URL);
-        return (saved && saved.trim()) ? saved.trim() : DEFAULT_CLOUD_REF_URL;
-      }
-
-      function setCloudUrl(url) {
-        const clean = (url || '').trim();
-        if (!clean || clean === DEFAULT_CLOUD_REF_URL) {
-          localStorage.removeItem(STORAGE_KEY_URL);
-        } else {
-          localStorage.setItem(STORAGE_KEY_URL, clean);
-        }
-        renderCloudUrlDisplay();
-      }
-
-      function renderCloudUrlDisplay() {
-        const el = document.getElementById('activeCloudUrlDisplay');
-        if (el) el.textContent = getCloudUrl();
-      }
-      renderCloudUrlDisplay();
-
       // =========================================================================
-      // INDEXEDDB ДЛЯ ХРАНЕНИЯ ОБЕИХ БАЗ
+      // INDEXEDDB ДЛЯ ХРАНЕНИЯ ОБЕИХ БАЗ НА 7 ДНЕЙ
       // =========================================================================
       function openAppDB() {
         return new Promise((resolve, reject) => {
@@ -1619,12 +1608,16 @@
           rows: null,
           error: null,
           savedAt: null,
+          fileModifiedAt: null,
           fromCache: false,
           cacheNotice: null
         },
         fsbc: {
           fileName: null,
-          uploadedAt: null,
+          savedAt: null,
+          fileModifiedAt: null,
+          fromCache: false,
+          cacheNotice: null,
           rows: null
         },
         spec: {
@@ -1658,9 +1651,12 @@
       };
 
       const els = {
+        // Окно 1: Справочники
+        refsWindowCard: document.getElementById('refsWindowCard'),
+        mtrioSubcard: document.getElementById('mtrioSubcard'),
+        fsbcSubcard: document.getElementById('fsbcSubcard'),
+
         // МТРиО
-        mtrioCard: document.getElementById('mtrioCard'),
-        mtrioDropzone: document.getElementById('mtrioDropzone'),
         mtrioFileInput: document.getElementById('mtrioFileInput'),
         mtrioCodeCol: document.getElementById('mtrioCodeCol'),
         mtrioNameCol: document.getElementById('mtrioNameCol'),
@@ -1669,22 +1665,18 @@
         mtrioBadge: document.getElementById('mtrioBadge'),
         mtrioMeta: document.getElementById('mtrioMeta'),
         mtrioPreview: document.getElementById('mtrioPreview'),
+        btnSelectMtrio: document.getElementById('btnSelectMtrio'),
         btnClearMtrioCache: document.getElementById('btnClearMtrioCache'),
 
         // ФСБЦ
-        fsbcCard: document.getElementById('fsbcCard'),
-        fsbcDropzone: document.getElementById('fsbcDropzone'),
         fsbcFileInput: document.getElementById('fsbcFileInput'),
         fsbcBadge: document.getElementById('fsbcBadge'),
         fsbcMeta: document.getElementById('fsbcMeta'),
-        fsbcDiagNote: document.getElementById('fsbcDiagNote'),
-        uploadFsbcBtn: document.getElementById('uploadFsbcBtn'),
-        fetchCloudFsbcBtn: document.getElementById('fetchCloudFsbcBtn'),
-        clearFsbcBtn: document.getElementById('clearFsbcBtn'),
+        btnSelectFsbc: document.getElementById('btnSelectFsbc'),
+        btnClearFsbcCache: document.getElementById('btnClearFsbcCache'),
 
-        // Спецификация
-        specCard: document.getElementById('specCard'),
-        specDropzone: document.getElementById('specDropzone'),
+        // Окно 2: Спецификация
+        specWindowCard: document.getElementById('specWindowCard'),
         specFileInput: document.getElementById('specFileInput'),
         specCodeCol: document.getElementById('specCodeCol'),
         specNameCols: document.getElementById('specNameCols'),
@@ -1693,6 +1685,7 @@
         specBadge: document.getElementById('specBadge'),
         specMeta: document.getElementById('specMeta'),
         specPreview: document.getElementById('specPreview'),
+        btnSelectSpec: document.getElementById('btnSelectSpec'),
 
         stopWordsInput: document.getElementById('stopWordsInput'),
 
@@ -1713,7 +1706,15 @@
         btnNextPage: document.getElementById('btnNextPage'),
 
         tooltip: document.getElementById('normTooltip'),
-        tooltipBody: document.getElementById('normTooltipBody')
+        tooltipBody: document.getElementById('normTooltipBody'),
+
+        noIssuesModal: document.getElementById('noIssuesModal'),
+        noIssuesDesc: document.getElementById('noIssuesDesc'),
+        closeNoIssuesBtn: document.getElementById('closeNoIssuesBtn'),
+
+        staleFileModal: document.getElementById('staleFileModal'),
+        staleFileDesc: document.getElementById('staleFileDesc'),
+        closeStaleFileBtn: document.getElementById('closeStaleFileBtn')
       };
 
       // =========================================================================
@@ -1737,6 +1738,31 @@
           hour: '2-digit',
           minute: '2-digit'
         });
+      }
+
+      function showStaleFileWarning(file, label) {
+        const modStr = file && file.lastModified ? formatDateTime(file.lastModified) : 'неизвестно';
+        const ageDays = file && file.lastModified
+          ? ((Date.now() - file.lastModified) / (24 * 60 * 60 * 1000)).toFixed(1)
+          : 'более 3';
+        els.staleFileDesc.innerHTML = `
+          Файл <strong>«${escapeHtml(file ? file.name : label)}»</strong> (дата изменения: <strong>${escapeHtml(modStr)}</strong>, возраст: <strong>${ageDays} дн.</strong>) превышает допустимый срок актуальности <strong>3 дня</strong>.<br/><br/>
+          Загрузка отклонена. Пожалуйста, используйте свежий справочник.
+        `;
+        els.staleFileModal.classList.add('open');
+      }
+
+      /**
+       * Проверяет, что загружаемый справочник не старше 3 дней.
+       */
+      function isReferenceFileFresh(file, label) {
+        if (!file || !file.lastModified) return true;
+        const ageMs = Date.now() - file.lastModified;
+        if (ageMs > MAX_FILE_AGE_MS) {
+          showStaleFileWarning(file, label);
+          return false;
+        }
+        return true;
       }
 
       function colLetterToIndex(letter) {
@@ -1860,14 +1886,7 @@
         }
       }
 
-      async function readFirstNonEmptySheet(file) {
-        let arrayBuffer;
-        try {
-          arrayBuffer = await file.arrayBuffer();
-        } catch (err) {
-          throw new Error('Не удалось прочитать файл с диска.');
-        }
-
+      async function readFirstNonEmptySheetFromBuffer(arrayBuffer) {
         const workbook = readWorkbookFromArrayBuffer(arrayBuffer);
         if (!workbook || !Array.isArray(workbook.SheetNames) || workbook.SheetNames.length === 0) {
           throw new Error('В книге Excel не найдено ни одного листа.');
@@ -1883,7 +1902,7 @@
           }
 
           if (rows.some(isRowNotEmpty)) {
-            return { sheetName, rows };
+            return { workbook, sheetName, rows };
           }
         }
 
@@ -1893,11 +1912,6 @@
       // =========================================================================
       // НОРМАЛИЗАЦИЯ КОДОВ, НАИМЕНОВАНИЙ И ЕДИНИЦ ИЗМЕРЕНИЯ (МТРиО + ФСБЦ)
       // =========================================================================
-
-      /**
-       * Нормализация кода МДМ для сопоставления с МТРиО:
-       * удаляем пробелы (\u00A0), хвостовые ".0" и ведущие нули ("0000081124" -> "81124").
-       */
       function normalizeCode(rawValue) {
         if (rawValue === null || rawValue === undefined) return '';
         let code = String(rawValue).replace(/[\s\u00A0]+/g, '');
@@ -1909,10 +1923,6 @@
         return code;
       }
 
-      /**
-       * Нормализация кода МДМ для справочника МДМ <-> ФСБЦ из index 8.html
-       * (10-значное дополнение нулями для цифровых кодов).
-       */
       function normMdm10(val) {
         if (val === null || val === undefined || val === '') return null;
         let s = String(val).trim();
@@ -1948,16 +1958,6 @@
         return set;
       }
 
-      /**
-       * Умная нормализация наименования для сравнения со Справочником МТРиО как множества слов:
-       * - нижний регистр, ё -> е, очистка пробелов (\u00A0)
-       * - унификация омоглифов (x -> х, c -> с и др.)
-       * - отделение пробелом стандартов перед цифрами (ГОСТ30136 -> гост 30136)
-       * - отделение пробелом приклеенных к числам ед. изм. (2380х400х580мм -> 2380х400х580 мм)
-       * - замена дефисов на пробел (15-150-СКАТ <-> 15-150 СКАТ)
-       * - обрезка пунктуации только по краям слов (сохраняя 3х2,5)
-       * - фильтрация слов-исключений (электропайп)
-       */
       function normalizeName(rawValue, stopWordsSet = new Set()) {
         if (rawValue === null || rawValue === undefined) {
           return { wordsSet: new Set(), sortedString: '' };
@@ -2061,7 +2061,6 @@
         return { onlyInSpec, onlyInRef };
       }
 
-      // Вспомогательные функции для проверки ФСБЦ (из index 8.html)
       function stripFsbcPrefix(val) {
         if (val === null || val === undefined || val === '') return null;
         const s = String(val).trim();
@@ -2132,7 +2131,7 @@
       }
 
       // =========================================================================
-      // БЛОК 1: СПРАВОЧНИК МТРиО (ПРЕВЬЮ + КЭШ 7 ДНЕЙ)
+      // СЕКЦИЯ 1.1: СПРАВОЧНИК МТРиО (ПРЕВЬЮ + КЭШ 7 ДНЕЙ + АКТУАЛЬНОСТЬ 3 ДНЯ)
       // =========================================================================
       function getPreviewSettings(type) {
         if (type === 'mtrio') {
@@ -2179,12 +2178,14 @@
           if (type === 'mtrio' && fileState.cacheNotice) {
             metaEl.innerHTML = `<span class="cache-notice">${escapeHtml(fileState.cacheNotice)}</span>`;
           } else {
-            metaEl.textContent = type === 'mtrio'
-              ? 'Загрузите справочник МТРиО (.xlsx) — он сохранится в кэше браузера на 7 дней'
-              : 'Загрузите проверяемую спецификацию (.xlsx, .xls)';
+            metaEl.innerHTML = type === 'mtrio'
+              ? 'Нажмите на этот блок или перетащите <strong>Справочник МТРиО (.xlsx)</strong> в любое место окна (файл не старше 3 дней, кэш 7 дней).'
+              : 'Нажмите в любое место этого окна или перетащите файл спецификации (.xlsx, .xls)';
           }
 
-          previewEl.innerHTML = '<div class="preview-empty">Загрузите файл для предпросмотра</div>';
+          previewEl.innerHTML = type === 'mtrio'
+            ? '<div class="preview-empty">Загрузите справочник МТРиО для предпросмотра</div>'
+            : '<div class="preview-empty">Загрузите спецификацию для предпросмотра</div>';
           updateActionButtons();
           return;
         }
@@ -2198,7 +2199,7 @@
         }
 
         if (type === 'mtrio' && fileState.savedAt) {
-          const expiresAt = fileState.savedAt + MTRIO_CACHE_TTL_MS;
+          const expiresAt = fileState.savedAt + CACHE_TTL_MS;
           const expiresShort = new Date(expiresAt).toLocaleDateString('ru-RU');
           badgeEl.textContent = fileState.fromCache
             ? `Кэш до ${expiresShort}`
@@ -2219,7 +2220,8 @@
           `;
         }
 
-        const previewRows = fileState.rows.slice(0, 8);
+        const previewLimit = type === 'mtrio' ? 6 : 8;
+        const previewRows = fileState.rows.slice(0, previewLimit);
         let maxCols = 0;
         for (const row of previewRows) {
           if (Array.isArray(row) && row.length > maxCols) maxCols = row.length;
@@ -2255,8 +2257,10 @@
         updateActionButtons();
       }
 
-      async function handleMtrioFile(file) {
+      async function handleMtrioFile(file, preloadedBuf = null) {
         if (!file) return;
+        if (!isReferenceFileFresh(file, 'Справочник МТРиО')) return;
+
         state.mtrio.fileName = file.name;
         state.mtrio.error = null;
         state.mtrio.rows = null;
@@ -2265,7 +2269,8 @@
         state.mtrio.cacheNotice = null;
 
         try {
-          const { sheetName, rows } = await readFirstNonEmptySheet(file);
+          const buf = preloadedBuf || await file.arrayBuffer();
+          const { sheetName, rows } = await readFirstNonEmptySheetFromBuffer(buf);
           state.mtrio.sheetName = sheetName;
           state.mtrio.rows = rows;
 
@@ -2274,7 +2279,8 @@
             fileName: file.name,
             sheetName,
             rows,
-            savedAt
+            savedAt,
+            fileModifiedAt: file.lastModified || savedAt
           });
           if (ok) {
             state.mtrio.savedAt = savedAt;
@@ -2289,7 +2295,7 @@
       }
 
       // =========================================================================
-      // БЛОК 2: СПРАВОЧНИК МДМ <-> ФСБЦ (ЛОГИКА ИЗ INDEX 8.HTML)
+      // СЕКЦИЯ 1.2: СПРАВОЧНИК МДМ <-> ФСБЦ (ЛОГИКА INDEX 8 + КЭШ 7 ДНЕЙ)
       // =========================================================================
       function parseFsbcReferenceWorkbook(wb) {
         let bestParsed = [];
@@ -2354,98 +2360,107 @@
       }
 
       function updateFsbcUI() {
+        els.btnClearFsbcCache.disabled = !Boolean(state.fsbc.rows || state.fsbc.savedAt);
+
         if (!state.fsbc.rows || !state.fsbc.rows.length) {
           els.fsbcBadge.textContent = 'Не загружен';
           els.fsbcBadge.className = 'badge warn';
-          els.fsbcMeta.innerHTML = 'Перетащите справочник <strong>.xlsx</strong> сюда, выберите файл или обновите из репозитория (сохраняется в браузере).';
-          els.fsbcDiagNote.textContent = '';
-          els.clearFsbcBtn.disabled = true;
+          if (state.fsbc.cacheNotice) {
+            els.fsbcMeta.innerHTML = `<span class="cache-notice">${escapeHtml(state.fsbc.cacheNotice)}</span>`;
+          } else {
+            els.fsbcMeta.innerHTML = 'Нажмите на этот блок или перетащите <strong>Справочник МДМ ↔ ФСБЦ (.xlsx)</strong> в любое место окна (файл не старше 3 дней, кэш 7 дней).';
+          }
           updateActionButtons();
           return;
         }
 
         const controlDate = controlDateInput.value || getTodayLocalISO();
         const activeCount = getActiveFsbcRows(controlDate).length;
+        const expiresAt = (state.fsbc.savedAt || Date.now()) + CACHE_TTL_MS;
+        const expiresShort = new Date(expiresAt).toLocaleDateString('ru-RU');
 
-        els.fsbcBadge.textContent = 'Загружен';
-        els.fsbcBadge.className = 'badge ok';
+        els.fsbcBadge.textContent = state.fsbc.fromCache
+          ? `Кэш до ${expiresShort}`
+          : `Загружен (кэш до ${expiresShort})`;
+        els.fsbcBadge.className = state.fsbc.fromCache ? 'badge info' : 'badge ok';
+
         els.fsbcMeta.innerHTML = `
-          Источник: <strong>${escapeHtml(state.fsbc.fileName)}</strong><br/>
-          Всего записей: <strong>${state.fsbc.rows.length.toLocaleString('ru-RU')}</strong> • Действующих на ${controlDate}: <strong>${activeCount.toLocaleString('ru-RU')}</strong>
+          Файл: <strong>${escapeHtml(state.fsbc.fileName)}</strong> —
+          записей: <strong>${state.fsbc.rows.length.toLocaleString('ru-RU')}</strong> (действующих на ${controlDate}: <strong>${activeCount.toLocaleString('ru-RU')}</strong>)<br/>
+          <span style="font-size:11px;">В кэше с ${escapeHtml(formatDateTime(state.fsbc.savedAt))} • Актуален до <strong>${escapeHtml(formatDateTime(expiresAt))}</strong></span>
+          ${activeCount === 0 ? '<br/><span style="color:var(--warn-text);font-weight:600;">Внимание: на выбранную контрольную дату действующих записей не найдено.</span>' : ''}
         `;
-        els.fsbcDiagNote.textContent = activeCount === 0
-          ? 'Внимание: на выбранную контрольную дату действующих записей не найдено.'
-          : `Обновлено: ${state.fsbc.uploadedAt}`;
-        els.clearFsbcBtn.disabled = false;
         updateActionButtons();
       }
 
-      async function loadFsbcFromArrayBuffer(buf, fileName) {
+      async function handleFsbcFile(file, preloadedBuf = null) {
+        if (!file) return;
+        if (!isReferenceFileFresh(file, 'Справочник МДМ ↔ ФСБЦ')) return;
+
         try {
+          const buf = preloadedBuf || await file.arrayBuffer();
           const wb = readWorkbookFromArrayBuffer(buf);
           const rows = parseFsbcReferenceWorkbook(wb);
           if (!rows.length) {
             alert('Не удалось распознать позиции в справочнике МДМ ↔ ФСБЦ.');
-            return false;
+            return;
           }
+
+          const savedAt = Date.now();
           state.fsbc = {
-            fileName,
-            uploadedAt: new Date().toLocaleString('ru-RU'),
+            fileName: file.name,
+            savedAt,
+            fileModifiedAt: file.lastModified || savedAt,
+            fromCache: false,
+            cacheNotice: null,
             rows
           };
           await dbPut(STORE_FSBC, 'fsbc_latest', state.fsbc);
           updateFsbcUI();
           if (canRunCheck()) runUnifiedCheck();
-          return true;
         } catch (err) {
           alert(`Ошибка чтения справочника ФСБЦ: ${err.message || err}`);
-          return false;
         }
       }
 
-      async function handleFsbcFile(file) {
+      /**
+       * Автоматическое определение типа справочника при перетаскивании файла в общее левое окно:
+       * - Если в книге 9+ столбцов и в колонке D со 3-й строки встречаются коды ФСБЦ ("ФСБЦ-" / "ОТСУТСТВУЕТ" / ХХ.Х.ХХ.ХХ-ХХХХ) -> это Справочник МДМ <-> ФСБЦ.
+       * - Иначе -> Справочник МТРиО.
+       */
+      async function handleDroppedReferenceFile(file) {
         if (!file) return;
-        const buf = await file.arrayBuffer();
-        await loadFsbcFromArrayBuffer(buf, file.name);
-      }
-
-      async function fetchFsbcFromCloud() {
-        const targetUrl = getCloudUrl();
-        if (!targetUrl) {
-          alert('Ссылка на файл справочника не задана.');
-          return;
-        }
-
-        if (window.location.protocol === 'file:') {
-          alert('Страница открыта с диска (file://) — браузер может блокировать сетевые запросы по политике CORS. Если загрузка не пройдёт, перетащите файл .xlsx вручную.');
-        }
-
-        const prevText = els.fetchCloudFsbcBtn.textContent;
-        els.fetchCloudFsbcBtn.disabled = true;
-        els.fetchCloudFsbcBtn.textContent = 'Загрузка...';
-        els.fsbcDiagNote.textContent = 'Запрос актуального справочника ФСБЦ...';
-
         try {
-          const sep = targetUrl.includes('?') ? '&' : '?';
-          const downloadUrl = `${targetUrl}${sep}_ts=${Date.now()}`;
-          const resp = await fetch(downloadUrl, { cache: 'no-store' });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const buf = await resp.arrayBuffer();
-          const ok = await loadFsbcFromArrayBuffer(buf, targetUrl);
-          if (ok) {
-            els.fsbcDiagNote.textContent = 'Справочник ФСБЦ успешно обновлён из репозитория.';
+          const buf = await file.arrayBuffer();
+          const wb = readWorkbookFromArrayBuffer(buf);
+          let looksLikeFsbc = false;
+
+          for (const sName of wb.SheetNames) {
+            const rows = extractAllRowsFromSheet(wb.Sheets[sName]);
+            if (!rows || rows.length < 3) continue;
+            for (let i = 2; i < Math.min(20, rows.length); i++) {
+              const r = rows[i] || [];
+              const colD = String(r[3] || '').trim().toUpperCase();
+              if (colD.startsWith('ФСБЦ') || colD === 'ОТСУТСТВУЕТ' || /^\d{2}\.\d+\.\d{2}\.\d{2}-\d{4}/.test(colD)) {
+                looksLikeFsbc = true;
+                break;
+              }
+            }
+            if (looksLikeFsbc) break;
+          }
+
+          if (looksLikeFsbc) {
+            await handleFsbcFile(file, buf);
+          } else {
+            await handleMtrioFile(file, buf);
           }
         } catch (err) {
-          els.fsbcDiagNote.textContent = 'Не удалось загрузить по ссылке. Проверьте URL или перетащите .xlsx вручную.';
-          alert(`Не удалось скачать справочник по ссылке:\n${err.message || err}`);
-        } finally {
-          els.fetchCloudFsbcBtn.disabled = false;
-          els.fetchCloudFsbcBtn.textContent = prevText;
+          alert(`Ошибка чтения файла: ${err.message || err}`);
         }
       }
 
       // =========================================================================
-      // БЛОК 3: СПЕЦИФИКАЦИЯ ПРОЕКТА
+      // ОКНО 2: СПЕЦИФИКАЦИЯ ПРОЕКТА
       // =========================================================================
       function findColIndex(headers, patterns) {
         for (let i = 0; i < headers.length; i++) {
@@ -2488,7 +2503,8 @@
         state.spec.rows = null;
 
         try {
-          const { sheetName, rows } = await readFirstNonEmptySheet(file);
+          const buf = await file.arrayBuffer();
+          const { sheetName, rows } = await readFirstNonEmptySheetFromBuffer(buf);
           state.spec.sheetName = sheetName;
           state.spec.rows = rows;
 
@@ -2609,7 +2625,6 @@
           const row = state.spec.rows[r];
           if (!isRowNotEmpty(row)) continue;
 
-          // Пропускаем служебную строку нумерации столбцов ("1", "2", "3"...), если она стоит сразу после шапки
           if (r === specCfg.headerRows && String(row[0] || '').trim() === '1' && String(row[1] || '').trim() === '2') {
             continue;
           }
@@ -2625,7 +2640,6 @@
           const rawUnit = getCellString(row, specCfg.unitColIdx);
           const normUnit = normalizeUnit(rawUnit);
 
-          // Дополнительные поля спецификации для проверки ФСБЦ
           const qty = colMap.idxQty >= 0 ? parseNum(row[colMap.idxQty]) : null;
           const specFsbcName = colMap.idxFsbcName >= 0 ? getCellString(row, colMap.idxFsbcName) : '';
           const specFsbcCode = colMap.idxFsbcCode >= 0 ? getCellString(row, colMap.idxFsbcCode) : '';
@@ -2698,7 +2712,7 @@
           }
 
           // --- ПРОВЕРКА Б: СПРАВОЧНИК МДМ <-> ФСБЦ ---
-          let fsbcStatus = 'skip'; // 'skip' | 'unloaded' | 'ok' | 'REPLACE_CODE' | 'FILL_FSBC' | 'REMOVE_FSBC' | 'ATTRS'
+          let fsbcStatus = 'skip';
           let fsbcGroupLabel = '';
           let refFsbcCode = '-';
           let refFsbcRow = null;
@@ -2834,7 +2848,6 @@
             normUnit,
             qty,
 
-            // МТРиО
             mtrioStatus,
             similarity,
             mtrioRefEntries,
@@ -2843,7 +2856,6 @@
             diffOnlyInSpec,
             diffOnlyInMtrio,
 
-            // ФСБЦ
             fsbcStatus,
             fsbcGroupLabel,
             specFsbcCode,
@@ -2855,7 +2867,6 @@
             fsbcDiffs,
             calcQtyK,
 
-            // Общий флаг несовпадения (для розовой подсветки всей строки)
             hasMtrioIssue,
             hasFsbcIssue,
             hasAnyIssue
@@ -2880,6 +2891,12 @@
 
         renderStats();
         renderResultsTable();
+
+        // Если расхождений не выявлено — показываем модальное окно
+        if (stats.anyIssue === 0 && stats.total > 0) {
+          els.noIssuesDesc.textContent = `Проверено строк: ${stats.total.toLocaleString('ru-RU')}. Замечаний по загруженным справочникам не обнаружено.`;
+          els.noIssuesModal.classList.add('open');
+        }
       }
 
       // =========================================================================
@@ -2933,9 +2950,12 @@
       }
 
       /**
-       * Возвращает актуальные код ФСБЦ и наименование позиции из справочника для отображения в 8-м столбце.
+       * Возвращает актуальные код ФСБЦ и наименование позиции ТОЛЬКО если по ФСБЦ есть отклонение.
+       * Если ФСБЦ совпадает (fsbcStatus === 'ok'), возвращает null, чтобы блок не дублировался.
        */
       function getActualFsbcInfo(item) {
+        if (!item.hasFsbcIssue) return null;
+
         const ref = item.refFsbcRow;
         if (!ref) return null;
 
@@ -2967,9 +2987,6 @@
         return null;
       }
 
-      /**
-       * Формирует текстовое описание всех расхождений и актуального кода ФСБЦ для поиска и Excel.
-       */
       function formatUnifiedReasonsText(item) {
         if (!item.hasAnyIssue) return '';
         const reasons = [];
@@ -3109,7 +3126,7 @@
 
       /**
        * Рендер 8-го столбца «Что не совпадает»:
-       * причины расхождений + актуальный код ФСБЦ и наименование позиции.
+       * причины расхождений + актуальный код ФСБЦ и наименование (только при расхождении ФСБЦ).
        */
       function renderUnifiedDiffCell(item) {
         if (!item.hasAnyIssue) {
@@ -3156,7 +3173,7 @@
           `);
         }
 
-        // 3. Актуальный код ФСБЦ и наименование позиции из действующего справочника
+        // 3. Актуальный код ФСБЦ и наименование — ТОЛЬКО если есть расхождение по ФСБЦ
         const actual = getActualFsbcInfo(item);
         if (actual) {
           blocks.push(`
@@ -3192,7 +3209,7 @@
             </tr>
           `;
         } else {
-          // Строгий порядок столбцов 1..8:
+          // Порядок столбцов 1..8:
           // 1. № стр. | 2. Код МДМ | 3. Наименование в спецификации | 4. Ед. изм. |
           // 5. Наименование в справочнике МТРиО | 6. Статус МТРиО | 7. Проверка ФСБЦ | 8. Что не совпадает
           els.resultsThead.innerHTML = `
@@ -3348,7 +3365,6 @@
         return ws;
       }
 
-      // Экспорт 1: Полный отчёт сверки
       els.btnExportReport.addEventListener('click', () => {
         if (!state.unifiedRows.length || typeof XLSX === 'undefined') return;
 
@@ -3360,7 +3376,6 @@
           unloaded: 'МТРиО не загружен'
         };
 
-        // Порядок столбцов соответствует таблице на экране (Статус МТРиО -> Проверка ФСБЦ -> Что не совпадает)
         const headers1 = [
           '№ стр.',
           'Поз.',
@@ -3377,7 +3392,7 @@
           'Код ФСБЦ (актуальный)',
           'Наименование ФСБЦ (актуальное)',
           'Кол-во с Кпер. (расчёт)',
-          'Что не совпадает (причина + актуальный ФСБЦ)'
+          'Что не совпадает'
         ];
 
         const rows1 = [];
@@ -3401,14 +3416,14 @@
             item.similarity !== null ? item.similarity : '',
             item.fsbcGroupLabel || (item.fsbcStatus === 'unloaded' ? 'Не загружен' : '—'),
             item.specFsbcCode,
-            item.refFsbcCode,
-            item.refFsbcRow ? (item.refFsbcRow.fsbcName || item.refFsbcRow.mdmName || '') : '',
+            item.hasFsbcIssue ? item.refFsbcCode : '',
+            (item.hasFsbcIssue && item.refFsbcRow) ? (item.refFsbcRow.fsbcName || item.refFsbcRow.mdmName || '') : '',
             item.calcQtyK,
             formatUnifiedReasonsText(item)
           ]);
 
           if (item.hasAnyIssue) {
-            colors1.push('FFE4E6'); // Розовая подсветка строки при любом расхождении
+            colors1.push('FFE4E6');
           } else if (item.mtrioStatus === 'match') {
             colors1.push('F0FDF4');
           } else {
@@ -3425,7 +3440,6 @@
         );
         XLSX.utils.book_append_sheet(wb, ws1, 'Сравнение');
 
-        // Лист 2: Только в МТРиО
         const headers2 = ['№ стр.', 'Код (исх.)', 'Код (норм.)', 'Наименование в справочнике МТРиО', 'Ед. изм.'];
         const rows2 = state.onlyInMtrio.map(x => [x.rowNum, x.rawCode, x.normCode, x.rawName, x.rawUnit]);
         const ws2 = XLSX.utils.aoa_to_sheet([headers2, ...rows2]);
@@ -3436,7 +3450,6 @@
         }
         XLSX.utils.book_append_sheet(wb, ws2, 'Только в МТРиО');
 
-        // Лист 3: Отклонения ФСБЦ
         const fsbcIssues = state.unifiedRows.filter(x => x.hasFsbcIssue);
         if (fsbcIssues.length > 0) {
           const headers3 = [
@@ -3461,7 +3474,6 @@
           XLSX.utils.book_append_sheet(wb, ws3, 'Отклонения ФСБЦ');
         }
 
-        // Лист 4: Сводка
         const s = state.stats;
         const headers4 = ['Показатель', 'Значение', 'Примечание'];
         const rows4 = [
@@ -3491,7 +3503,6 @@
         XLSX.writeFile(wb, `Отчёт_сверки_${baseName}.xlsx`);
       });
 
-      // Экспорт 2: Исходная спецификация с розовой подсветкой проблемных строк
       els.btnExportMarked.addEventListener('click', () => {
         if (!state.spec.rows || !state.unifiedRows.length || typeof XLSX === 'undefined') return;
 
@@ -3547,49 +3558,105 @@
       });
 
       // =========================================================================
-      // СОБЫТИЯ ИНТЕРФЕЙСА, МОДАЛЬНОЕ ОКНО URL И ТУЛТИПЫ
+      // ИНТЕРАКТИВНЫЕ ОКНА ЗАГРУЗКИ (КЛИК И ПЕРЕТАСКИВАНИЕ В ЛЮБОЕ МЕСТО ОКНА)
       // =========================================================================
-      function setupDropzone(dropzoneEl, cardEl, inputEl, handlerFn) {
-        inputEl.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (file) handlerFn(file);
-          inputEl.value = '';
-        });
 
-        [dropzoneEl, cardEl].forEach(el => {
-          el.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropzoneEl.classList.add('dragover');
-          });
-          el.addEventListener('dragleave', (e) => {
-            if (!el.contains(e.relatedTarget)) {
-              dropzoneEl.classList.remove('dragover');
-            }
-          });
-          el.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropzoneEl.classList.remove('dragover');
-            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-            if (file) handlerFn(file);
-          });
-        });
-      }
-
-      setupDropzone(els.mtrioDropzone, els.mtrioCard, els.mtrioFileInput, handleMtrioFile);
-      setupDropzone(els.fsbcDropzone, els.fsbcCard, els.fsbcFileInput, handleFsbcFile);
-      setupDropzone(els.specDropzone, els.specCard, els.specFileInput, handleSpecFile);
-
-      els.uploadFsbcBtn.addEventListener('click', () => els.fsbcFileInput.click());
-      els.fetchCloudFsbcBtn.addEventListener('click', fetchFsbcFromCloud);
-
-      els.clearFsbcBtn.addEventListener('click', async () => {
-        await dbDelete(STORE_FSBC, 'fsbc_latest');
-        state.fsbc = { fileName: null, uploadedAt: null, rows: null };
-        updateFsbcUI();
-        if (canRunCheck()) runUnifiedCheck();
+      // Клик по любому месту подсекции Справочника МТРиО (кроме инпутов, кнопок и превью)
+      els.mtrioSubcard.addEventListener('click', (e) => {
+        if (e.target.closest('button, input, label, .preview-box')) return;
+        els.mtrioFileInput.click();
       });
 
-      els.btnClearMtrioCache.addEventListener('click', async () => {
+      // Клик по любому месту подсекции Справочника МДМ <-> ФСБЦ (кроме кнопок)
+      els.fsbcSubcard.addEventListener('click', (e) => {
+        if (e.target.closest('button, input, label')) return;
+        els.fsbcFileInput.click();
+      });
+
+      // Клик по любому месту Левого окна вне подсекций — открывает выбор МТРиО (если не загружен) или ФСБЦ
+      els.refsWindowCard.addEventListener('click', (e) => {
+        if (e.target.closest('.ref-subcard, button, input, label, .preview-box')) return;
+        if (!state.mtrio.rows) {
+          els.mtrioFileInput.click();
+        } else {
+          els.fsbcFileInput.click();
+        }
+      });
+
+      // Перетаскивание файла в любое место Левого окна (автоопределение МТРиО / ФСБЦ)
+      els.refsWindowCard.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        els.refsWindowCard.classList.add('dragover');
+      });
+      els.refsWindowCard.addEventListener('dragleave', (e) => {
+        if (!els.refsWindowCard.contains(e.relatedTarget)) {
+          els.refsWindowCard.classList.remove('dragover');
+        }
+      });
+      els.refsWindowCard.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        els.refsWindowCard.classList.remove('dragover');
+        const files = e.dataTransfer && e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
+        for (const f of files) {
+          await handleDroppedReferenceFile(f);
+        }
+      });
+
+      // Клик и перетаскивание в любое место Правого окна (Спецификация)
+      els.specWindowCard.addEventListener('click', (e) => {
+        if (e.target.closest('button, input, label, .preview-box')) return;
+        els.specFileInput.click();
+      });
+      els.specWindowCard.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        els.specWindowCard.classList.add('dragover');
+      });
+      els.specWindowCard.addEventListener('dragleave', (e) => {
+        if (!els.specWindowCard.contains(e.relatedTarget)) {
+          els.specWindowCard.classList.remove('dragover');
+        }
+      });
+      els.specWindowCard.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        els.specWindowCard.classList.remove('dragover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) await handleSpecFile(file);
+      });
+
+      // Кнопки выбора файлов и очистки кэша
+      els.btnSelectMtrio.addEventListener('click', (e) => {
+        e.stopPropagation();
+        els.mtrioFileInput.click();
+      });
+      els.btnSelectFsbc.addEventListener('click', (e) => {
+        e.stopPropagation();
+        els.fsbcFileInput.click();
+      });
+      els.btnSelectSpec.addEventListener('click', (e) => {
+        e.stopPropagation();
+        els.specFileInput.click();
+      });
+
+      els.mtrioFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleMtrioFile(file);
+        els.mtrioFileInput.value = '';
+      });
+
+      els.fsbcFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleFsbcFile(file);
+        els.fsbcFileInput.value = '';
+      });
+
+      els.specFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleSpecFile(file);
+        els.specFileInput.value = '';
+      });
+
+      els.btnClearMtrioCache.addEventListener('click', async (e) => {
+        e.stopPropagation();
         await dbDelete(STORE_MTRIO, 'mtrio_latest');
         state.mtrio = {
           fileName: null,
@@ -3597,13 +3664,41 @@
           rows: null,
           error: null,
           savedAt: null,
+          fileModifiedAt: null,
           fromCache: false,
-          cacheNotice: 'Кэш справочника МТРиО очищен. Загрузите новый файл.'
+          cacheNotice: 'Кэш справочника МТРиО очищен. Загрузите актуальный файл (не старше 3 дней).'
         };
         renderPreviewBlock('mtrio');
         if (canRunCheck()) runUnifiedCheck();
       });
 
+      els.btnClearFsbcCache.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        await dbDelete(STORE_FSBC, 'fsbc_latest');
+        state.fsbc = {
+          fileName: null,
+          savedAt: null,
+          fileModifiedAt: null,
+          fromCache: false,
+          cacheNotice: 'Кэш справочника МДМ ↔ ФСБЦ очищен. Загрузите актуальный файл (не старше 3 дней).',
+          rows: null
+        };
+        updateFsbcUI();
+        if (canRunCheck()) runUnifiedCheck();
+      });
+
+      // Закрытие модальных окон
+      els.closeNoIssuesBtn.addEventListener('click', () => els.noIssuesModal.classList.remove('open'));
+      els.noIssuesModal.addEventListener('click', (e) => {
+        if (e.target === els.noIssuesModal) els.noIssuesModal.classList.remove('open');
+      });
+
+      els.closeStaleFileBtn.addEventListener('click', () => els.staleFileModal.classList.remove('open'));
+      els.staleFileModal.addEventListener('click', (e) => {
+        if (e.target === els.staleFileModal) els.staleFileModal.classList.remove('open');
+      });
+
+      // Настройки колонок и фильтры
       function onSettingChange(previewType) {
         if (previewType) renderPreviewBlock(previewType);
         if (canRunCheck()) runUnifiedCheck();
@@ -3625,7 +3720,6 @@
 
       els.btnCompare.addEventListener('click', runUnifiedCheck);
 
-      // Фильтры-пилюли и клики по KPI
       els.filterPills.addEventListener('click', (e) => {
         const btn = e.target.closest('.pill');
         if (btn && btn.dataset.filter) setActiveFilter(btn.dataset.filter);
@@ -3637,7 +3731,6 @@
         });
       });
 
-      // Поиск и пагинация
       els.searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         state.page = 1;
@@ -3654,48 +3747,6 @@
       els.btnNextPage.addEventListener('click', () => {
         state.page++;
         renderResultsTable();
-      });
-
-      // Модальное окно настройки URL справочника ФСБЦ
-      const urlModalBackdrop = document.getElementById('urlModalBackdrop');
-      const cloudUrlInput = document.getElementById('cloudUrlInput');
-
-      function openUrlModal() {
-        cloudUrlInput.value = getCloudUrl();
-        urlModalBackdrop.classList.add('open');
-        cloudUrlInput.focus();
-      }
-
-      function closeUrlModal() {
-        urlModalBackdrop.classList.remove('open');
-      }
-
-      document.getElementById('openUrlModalBtn').addEventListener('click', openUrlModal);
-      document.getElementById('closeUrlModalBtn').addEventListener('click', closeUrlModal);
-      urlModalBackdrop.addEventListener('click', (e) => {
-        if (e.target === urlModalBackdrop) closeUrlModal();
-      });
-      document.getElementById('resetCloudUrlBtn').addEventListener('click', () => {
-        cloudUrlInput.value = DEFAULT_CLOUD_REF_URL;
-      });
-      document.getElementById('saveCloudUrlBtn').addEventListener('click', () => {
-        const val = cloudUrlInput.value.trim();
-        if (!val) {
-          alert('Укажите ссылку или нажмите «Сбросить по умолчанию».');
-          return;
-        }
-        setCloudUrl(val);
-        closeUrlModal();
-      });
-      document.getElementById('saveAndFetchUrlBtn').addEventListener('click', async () => {
-        const val = cloudUrlInput.value.trim();
-        if (!val) {
-          alert('Укажите ссылку или нажмите «Сбросить по умолчанию».');
-          return;
-        }
-        setCloudUrl(val);
-        closeUrlModal();
-        await fetchFsbcFromCloud();
       });
 
       // Плавающий тултип нормализации
@@ -3739,25 +3790,40 @@
         const cachedMtrio = await dbGet(STORE_MTRIO, 'mtrio_latest');
         if (cachedMtrio && cachedMtrio.rows && cachedMtrio.savedAt) {
           const ageMs = Date.now() - cachedMtrio.savedAt;
-          if (ageMs > MTRIO_CACHE_TTL_MS) {
+          if (ageMs > CACHE_TTL_MS) {
             await dbDelete(STORE_MTRIO, 'mtrio_latest');
-            state.mtrio.cacheNotice = `Срок хранения справочника «${cachedMtrio.fileName || 'МТРиО'}» в кэше (7 дней) истёк — кэш очищен. Загрузите актуальный файл.`;
+            state.mtrio.cacheNotice = `Срок хранения справочника «${cachedMtrio.fileName || 'МТРиО'}» в кэше (7 дней) истёк — кэш сброшен. Загрузите актуальный файл (не старше 3 дней).`;
             renderPreviewBlock('mtrio');
           } else {
             state.mtrio.fileName = cachedMtrio.fileName;
             state.mtrio.sheetName = cachedMtrio.sheetName;
             state.mtrio.rows = cachedMtrio.rows;
             state.mtrio.savedAt = cachedMtrio.savedAt;
+            state.mtrio.fileModifiedAt = cachedMtrio.fileModifiedAt;
             state.mtrio.fromCache = true;
             renderPreviewBlock('mtrio');
           }
         }
 
-        // 2. Восстанавливаем Справочник соответствий МДМ <-> ФСБЦ
+        // 2. Восстанавливаем Справочник соответствий МДМ <-> ФСБЦ (если в кэше не более 7 дней)
         const cachedFsbc = await dbGet(STORE_FSBC, 'fsbc_latest');
-        if (cachedFsbc && cachedFsbc.rows && cachedFsbc.rows.length) {
-          state.fsbc = cachedFsbc;
-          updateFsbcUI();
+        if (cachedFsbc && cachedFsbc.rows && cachedFsbc.rows.length && cachedFsbc.savedAt) {
+          const ageMs = Date.now() - cachedFsbc.savedAt;
+          if (ageMs > CACHE_TTL_MS) {
+            await dbDelete(STORE_FSBC, 'fsbc_latest');
+            state.fsbc.cacheNotice = `Срок хранения справочника «${cachedFsbc.fileName || 'МДМ ↔ ФСБЦ'}» в кэше (7 дней) истёк — кэш сброшен. Загрузите актуальный файл (не старше 3 дней).`;
+            updateFsbcUI();
+          } else {
+            state.fsbc = {
+              fileName: cachedFsbc.fileName,
+              savedAt: cachedFsbc.savedAt,
+              fileModifiedAt: cachedFsbc.fileModifiedAt,
+              fromCache: true,
+              cacheNotice: null,
+              rows: cachedFsbc.rows
+            };
+            updateFsbcUI();
+          }
         }
       })();
     })();
