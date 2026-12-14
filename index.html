@@ -2814,9 +2814,7 @@
                 refFsbcRow = m;
                 refFsbcCode = m.fsbcCode || '-';
                 const kperForCalc = preserveSpecKper ? parseNum(specKperRaw) : m.kPer;
-                calcQtyK = (qty !== null && kperForCalc !== null && kperForCalc !== 0)
-                  ? Number((qty / kperForCalc).toFixed(6))
-                  : '-';
+                calcQtyK = qtyKResult.value;
 
                 fsbcStatus = 'FILL_FSBC';
                 fsbcGroupLabel = 'Заполнить ФСБЦ';
@@ -2873,9 +2871,7 @@
                   refFsbcRow = m;
                   refFsbcCode = m.fsbcCode || '-';
                   const kperForCalc = preserveSpecKper ? parseNum(specKperRaw) : m.kPer;
-                  calcQtyK = (qty !== null && kperForCalc !== null && kperForCalc !== 0)
-                    ? Number((qty / kperForCalc).toFixed(6))
-                    : '-';
+                  calcQtyK = qtyKResult.value;
 
                   if (codeDiff) {
                     fsbcStatus = 'REPLACE_CODE';
@@ -3187,16 +3183,16 @@
 
       function renderFsbcCell(item) {
         if (item.fsbcStatus === 'skip') {
-          return '<span class="muted">—</span>';
+          return item.qtyKNeedsReview ? '<span class="status-tag st-diff">Требует проверки: Кол-во с Кпер = 0</span>' : '<span class="muted">—</span>';
         }
         if (item.fsbcStatus === 'unloaded') {
-          return '<span class="muted" style="font-size:11px;">Справ. ФСБЦ не загружен</span>';
+          return `<span class="muted" style="font-size:11px;">Справ. ФСБЦ не загружен</span>${item.qtyKNeedsReview ? '<div class="status-tag st-diff">Требует проверки: Кол-во с Кпер = 0</div>' : ''}`;
         }
         if (item.fsbcStatus === 'ok') {
           const codeInfo = item.specFsbcCode
             ? `<div class="fsbc-codes muted">${escapeHtml(item.specFsbcCode)}</div>`
             : '';
-          return `<span class="status-tag st-match">${escapeHtml(item.fsbcGroupLabel)}</span>${codeInfo}${item.preserveSpecKper ? `<div class="fsbc-sub">Кпер по спецификации: <strong>${escapeHtml(item.specKperRaw ?? '—')}</strong></div><span class="exception-kper-note">Исключение: не заменять Кпер</span>` : ''}`;
+          return `<span class="status-tag st-match">${escapeHtml(item.fsbcGroupLabel)}</span>${codeInfo}${item.preserveSpecKper ? `<div class="fsbc-sub">Кпер по спецификации: <strong>${escapeHtml(item.specKperRaw ?? '—')}</strong></div><span class="exception-kper-note">Исключение: не заменять Кпер</span>` : ''}${item.qtyKNeedsReview ? '<div class="status-tag st-diff">Требует проверки: Кол-во с Кпер = 0</div>' : ''}`;
         }
 
         const badgeMap = {
@@ -3212,6 +3208,7 @@
           <div class="fsbc-codes">${escapeHtml(item.specFsbcCode || '—')} → <strong>${escapeHtml(item.refFsbcCode || '—')}</strong></div>
           ${item.refFsbcRow ? `<div class="fsbc-sub">ФСБЦ: ${escapeHtml(item.refFsbcRow.unitFsbc || '-')} / Кпер: ${escapeHtml(item.preserveSpecKper ? (item.specKperRaw ?? '-') : (item.refFsbcRow.kPer ?? '-'))}</div>` : ''}
           ${item.preserveSpecKper ? `<span class="exception-kper-note" title="Для МДМ ${escapeHtml(item.rawCode)} коэффициент сохраняется из спецификации">Кпер из спецификации — исключение</span>` : ''}
+          ${item.qtyKNeedsReview ? '<div class="status-tag st-diff">Требует проверки: Кол-во с Кпер = 0</div>' : ''}
         `;
       }
 
