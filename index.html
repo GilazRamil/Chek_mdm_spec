@@ -1230,6 +1230,7 @@
         <button id="btnCompare" class="btn-primary" disabled>Проверить спецификацию</button>
         <button id="btnExportReport" class="btn-accent" disabled>Отчёт сверки (.xlsx)</button>
         <button id="btnExportMarked" class="btn-accent" disabled>Исходная СО с подсветкой (.xlsx)</button>
+        <button id="btnExportRtn" class="btn-accent" disabled>Для сверки с РТН</button>
         <button id="themeBtn" title="Переключить тему">Тёмная тема</button>
       </div>
     </header>
@@ -1471,14 +1472,7 @@
         </table>
       </div>
 
-      <div class="pagination">
-        <div id="paginationInfo">Показано 0 из 0</div>
-        <div class="pagination-controls">
-          <button id="btnPrevPage">← Назад</button>
-          <span id="pageIndicator">Стр. 1 / 1</span>
-          <button id="btnNextPage">Вперёд →</button>
-        </div>
-      </div>
+      <div class="pagination"><div id="paginationInfo">Показано 0 из 0</div></div>
     </div>
 
     <footer>
@@ -1650,9 +1644,11 @@
           fileName: null,
           sheetName: null,
           rows: null,
+          workbook: null,
           error: null,
           headerRowIdx: 0,
-          colMap: null
+          colMap: null,
+          traversesWarned: false
         },
         unifiedRows: [],
         onlyInMtrio: [],
@@ -1718,6 +1714,7 @@
         btnCompare: document.getElementById('btnCompare'),
         btnExportReport: document.getElementById('btnExportReport'),
         btnExportMarked: document.getElementById('btnExportMarked'),
+        btnExportRtn: document.getElementById('btnExportRtn'),
 
         summaryCard: document.getElementById('summaryCard'),
         resultsCard: document.getElementById('resultsCard'),
@@ -1727,9 +1724,6 @@
         resultsTbody: document.getElementById('resultsTbody'),
 
         paginationInfo: document.getElementById('paginationInfo'),
-        pageIndicator: document.getElementById('pageIndicator'),
-        btnPrevPage: document.getElementById('btnPrevPage'),
-        btnNextPage: document.getElementById('btnNextPage'),
 
         tooltip: document.getElementById('normTooltip'),
         tooltipBody: document.getElementById('normTooltipBody'),
@@ -1914,7 +1908,7 @@
           throw new Error('Размер файла превышает безопасный лимит 100 МБ. Разделите книгу на несколько файлов и повторите загрузку.');
         }
         try {
-          return XLSX.read(arrayBuffer, { type: 'array', dense: true, cellDates: false });
+          return XLSX.read(arrayBuffer, { type: 'array', dense: true, cellDates: false, cellStyles: true });
         } catch (err) {
           throw new Error(`Ошибка парсинга Excel: ${err.message || 'повреждённый формат файла'}`);
         }
@@ -2545,9 +2539,11 @@
 
         try {
           const buf = await file.arrayBuffer();
-          const { sheetName, rows } = await readFirstNonEmptySheetFromBuffer(buf);
+          const { workbook, sheetName, rows } = await readFirstNonEmptySheetFromBuffer(buf);
+          state.spec.workbook = workbook;
           state.spec.sheetName = sheetName;
           state.spec.rows = rows;
+          state.spec.traversesWarned = false;
 
           const defaultHeaders = Math.max(0, parseInt(els.specHeaderRows.value, 10) || 1);
           const detected = detectSpecFsbcColumns(rows, defaultHeaders);
@@ -2570,6 +2566,17 @@
 
       function updateActionButtons() {
         els.btnCompare.disabled = !canRunCheck();
+      }
+
+      // Количество с Кпер: округление до 3 знаков, затем 4 и 5.
+      function calculateQtyWithKper(quantity, kper) {
+        if (quantity === null || kper === null || kper === 0) return { value: '-', needsReview: false, precision: null };
+        const raw = quantity / kper;
+        for (const precision of [3, 4, 5]) {
+          const rounded = Number(raw.toFixed(precision));
+          if (rounded !== 0) return { value: rounded, needsReview: false, precision };
+        }
+        return { value: 0, needsReview: true, precision: 5 };
       }
 
       // =========================================================================
@@ -2766,7 +2773,11 @@
           let refFsbcCode = '-';
           let refFsbcRow = null;
           let fsbcDiffs = [];
-          let calcQtyK = '-';
+          const qtyForM = parseNum(row[6]);
+          const kperForM = parseNum(row[11]);
+          const qtyKResult = calculateQtyWithKper(qtyForM, kperForM);
+          let calcQtyK = qtyKResult.value;
+          const qtyKNeedsReview = qtyKResult.needsReview;
 
           if (normCode !== '') {
             if (!hasFsbc) {
@@ -2883,7 +2894,7 @@
 
           const hasMtrioIssue = (mtrioStatus === 'diff' || mtrioStatus === 'missing');
           const hasFsbcIssue = ['REPLACE_CODE', 'FILL_FSBC', 'REMOVE_FSBC', 'ATTRS'].includes(fsbcStatus);
-          const hasAnyIssue = hasMtrioIssue || hasFsbcIssue;
+          const hasAnyIssue = hasMtrioIssue || hasFsbcIssue || qtyKNeedsReview;
           if (hasAnyIssue) stats.anyIssue++;
 
           unifiedRows.push({
@@ -2918,11 +2929,20 @@
             refFsbcRow,
             fsbcDiffs,
             calcQtyK,
+            qtyKNeedsReview,
 
             hasMtrioIssue,
             hasFsbcIssue,
             hasAnyIssue
           });
+        }
+
+        if (!state.spec.traversesWarned && state.spec.rows.some(row => {
+          const nameText = (row || []).map(v => String(v ?? '')).join(' ').toLowerCase();
+          return nameText.includes('траверса') || nameText.includes('надставка');
+        })) {
+          state.spec.traversesWarned = true;
+          alert('В спецификации имеются траверсы коэффициент перевода по ним необходимо перепроверить вручную');
         }
 
         // 4. Неиспользованные позиции из Справочника МТРиО
@@ -2940,15 +2960,12 @@
         els.resultsCard.classList.remove('hidden');
         els.btnExportReport.disabled = false;
         els.btnExportMarked.disabled = stats.anyIssue === 0;
+        els.btnExportRtn.disabled = !state.spec.rows;
 
         renderStats();
         renderResultsTable();
 
-        // Если расхождений не выявлено — показываем модальное окно
-        if (stats.anyIssue === 0 && stats.total > 0) {
-          els.noIssuesDesc.textContent = `Проверено строк: ${stats.total.toLocaleString('ru-RU')}. Замечаний по загруженным справочникам не обнаружено.`;
-          els.noIssuesModal.classList.add('open');
-        }
+        // При отсутствии замечаний не открываем модальное окно: интерфейс остаётся чистым.
       }
 
       // =========================================================================
@@ -3080,6 +3097,9 @@
         if (item.preserveSpecKper) {
           reasons.push(`Исключение Кпер: для МДМ ${item.rawCode} сохраняется значение из спецификации (${item.specKperRaw ?? 'пусто'})`);
         }
+        if (item.qtyKNeedsReview) {
+          reasons.push('Требует проверки: Количество с Кпер равно 0 после округления до 5 знаков');
+        }
 
         const actual = getActualFsbcInfo(item);
         if (actual) {
@@ -3205,6 +3225,9 @@
         }
 
         const blocks = [];
+        if (item.qtyKNeedsReview) {
+          blocks.push('<div class="diff-group"><span class="status-tag st-diff">Требует проверки</span><span>Количество с Кпер равно 0 после округления до 5 знаков</span></div>');
+        }
 
         // 1. Причины по МТРиО
         if (item.mtrioStatus === 'missing') {
@@ -3582,6 +3605,57 @@
         XLSX.writeFile(wb, `Отчёт_сверки_${baseName}.xlsx`);
       });
 
+      els.btnExportRtn.addEventListener('click', () => {
+        if (!state.spec.workbook || !state.spec.rows || typeof XLSX === 'undefined') return;
+        const sourceSheet = state.spec.workbook.Sheets[state.spec.sheetName];
+        const sourceData = sourceSheet && Array.isArray(sourceSheet['!data']) ? sourceSheet['!data'] : null;
+        const headerIdx = state.spec.headerRowIdx || 0;
+        const header = [...(state.spec.rows[headerIdx] || [])];
+        const sourceRows = state.spec.rows.map((row, idx) => ({ row, idx })).slice(headerIdx + 1);
+        const grouped = new Map();
+        for (const entry of sourceRows) {
+          const row = entry.row || [];
+          const mnemonic = String(row[0] ?? '').trim();
+          if (!mnemonic) continue;
+          if (!grouped.has(mnemonic)) grouped.set(mnemonic, { row: [...row], sourceIndex: entry.idx, sumG: 0, sumM: 0, hasG: false, hasM: false });
+          const target = grouped.get(mnemonic);
+          const g = parseNum(row[6]);
+          const m = parseNum(row[12]);
+          if (g !== null) { target.sumG += g; target.hasG = true; }
+          if (m !== null) { target.sumM += m; target.hasM = true; }
+        }
+        const records = [...grouped.values()];
+        for (const item of records) {
+          if (item.hasG) item.row[6] = item.sumG;
+          if (item.hasM) item.row[12] = item.sumM;
+        }
+        records.sort((a, b) => String(a.row[1] ?? '').localeCompare(String(b.row[1] ?? ''), 'ru', { sensitivity: 'base', numeric: true }));
+        const outputRows = [header, ...records.map(x => x.row)];
+        const ws = XLSX.utils.aoa_to_sheet(outputRows);
+        if (sourceSheet && sourceSheet['!cols']) ws['!cols'] = sourceSheet['!cols'].map(c => c ? { ...c } : c);
+        if (sourceSheet && sourceSheet['!merges']) ws['!merges'] = sourceSheet['!merges'].filter(m => m.s.r <= headerIdx);
+        const copyStyle = (targetCell, sourceCell) => {
+          if (targetCell && sourceCell && sourceCell.s) targetCell.s = JSON.parse(JSON.stringify(sourceCell.s));
+        };
+        for (let c = 0; c < header.length; c++) {
+          const dst = XLSX.utils.encode_cell({ r: 0, c });
+          const src = sourceData ? sourceData[headerIdx]?.[c] : sourceSheet?.[XLSX.utils.encode_cell({ r: headerIdx, c })];
+          copyStyle(ws[dst], src);
+        }
+        records.forEach((item, index) => {
+          for (let c = 0; c < item.row.length; c++) {
+            const dst = XLSX.utils.encode_cell({ r: index + 1, c });
+            const src = sourceData ? sourceData[item.sourceIndex]?.[c] : sourceSheet?.[XLSX.utils.encode_cell({ r: item.sourceIndex, c })];
+            copyStyle(ws[dst], src);
+          }
+        });
+        ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(0, outputRows.length - 1), c: Math.max(0, header.length - 1) } }) };
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Для сверки с РТН');
+        const baseName = (state.spec.fileName || 'спецификация').replace(/\.(xlsx|xls|csv)$/i, '');
+        XLSX.writeFile(wb, `Для_сверки_с_РТН_${baseName}.xlsx`, { cellStyles: true });
+      });
+
       els.btnExportMarked.addEventListener('click', () => {
         if (!state.spec.rows || !state.unifiedRows.length || typeof XLSX === 'undefined') return;
 
@@ -3813,19 +3887,6 @@
       els.searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         state.page = 1;
-        renderResultsTable();
-      });
-
-      els.btnPrevPage.addEventListener('click', () => {
-        if (state.page > 1) {
-          state.page--;
-          renderResultsTable();
-        }
-      });
-
-      els.btnNextPage.addEventListener('click', () => {
-        const totalPages = Math.max(1, Math.ceil(getFilteredItems().length / state.pageSize));
-        state.page = Math.min(totalPages, state.page + 1);
         renderResultsTable();
       });
 
